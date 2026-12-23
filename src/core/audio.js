@@ -1,5 +1,5 @@
 // All sound is synthesised at boot: effects, voices, and the score (cimbalom, music box, bowed drones).
-import { rng, clamp } from './util.js';
+import { rng, clamp } from './util.js'; import { openPack } from './dub.js';
 const SR = 22050, TAU = Math.PI * 2;
 const R = rng('snd');
 const buf = s => new Float32Array(Math.ceil(s * SR));
@@ -63,7 +63,7 @@ const FX = {
   sting: () => { const o = buf(3.4); for (const n of [61, 62, 67, 68, 73]) mix(o, bow(n, 3, .04, 2200, 7), 0, .42); mix(o, lp(gen(1, t => Math.sin(TAU * 42 * t) * env(t, .002, .4)), 200), 0, 1.3); return verb(o, 2.4, .4); }, stingLow: () => { const o = buf(4.5); for (const n of [36, 37, 43]) mix(o, bow(n, 4, 1.2, 420, 3), 0, .6); mix(o, cimb(56, 3), .6, .5); mix(o, cimb(55, 3), .95, .4); return verb(o, 3, .5); }, heart: () => { const o = buf(.8); for (const [t, g] of [[0, 1], [.24, .7]]) mix(o, gen(.2, u => Math.sin(TAU * (54 - 40 * u) * u) * env(u, .004, .06)), t, g); return o; },
   bell: () => { const o = buf(6); for (const [m, g, d] of [[1, 1, 2.4], [2, .6, 1.6], [2.4, .5, 1.2], [3, .35, .9], [4.5, .2, .5], [.5, .6, 3]]) mix(o, gen(6, t => Math.sin(TAU * 196 * m * t) * Math.exp(-t / d) * Math.min(1, t * 200)), 0, g * .4); return o; }, ping: () => { const o = buf(.5); mix(o, box(81, .4), 0, .5); mix(o, box(86, .4), .08, .5); return o; }, wheelstart: () => mix(mix(buf(1.4), FX.creak(), 0, .8), FX.breaker(), .1, .3), whimper: () => norm(lp(speak('é í', 260, .5, .4), 1600), .5),
   // loops
-  wheel: () => { const o = buf(4); const T = 1; for (let k = 0; k < 4; k++) { mixWrap(o, bp(gen(.5, t => ((t * (105 + 25 * Math.sin(t * 6))) % 1 - .5) * env(t, .12, .14)), 640, 5), k * T, .55); mixWrap(o, lp(gen(.1, t => (noise() + Math.sin(TAU * 180 * t)) * env(t, .001, .014)), 1700), k * T + .5, .6); mixWrap(o, lp(gen(.1, t => (noise() + Math.sin(TAU * 140 * t)) * env(t, .001, .018)), 1300), k * T + .02, .7); } const w = loopify(gen(4.4, t => ((t * 61) % 1 - .5) * .22 + noise() * .1 * (1 + .6 * Math.sin(TAU * t))), .4); bp(w, 500, 1.2); mix(o, w, 0, .9); return norm(o, .8); },
+  wheel: () => { const o = buf(4); const T = 1; for (let k = 0; k < 4; k++) { mixWrap(o, bp(gen(.5, t => ((t * (105 + 25 * Math.sin(t * 6))) % 1 - .5) * env(t, .12, .14)), 640, 5), k * T, .55); mixWrap(o, lp(gen(.1, t => (noise() + Math.sin(TAU * 180 * t)) * env(t, .001, .014)), 1700), k * T + .5, .6); mixWrap(o, lp(gen(.1, t => (noise() + Math.sin(TAU * 140 * t)) * env(t, .001, .018)), 1300), k * T + .02, .7); } const w = loopify(gen(4.4, t => ((t * 61) % 1 - .5) * .22 + noise() * .1 * (1 + .6 * Math.sin(TAU * t))), .4); bp(w, 500, 1.2); mix(o, w, 0, .9); norm(o, 1); for (let i = 0; i < o.length; i++) o[i] = Math.tanh(o[i] * 2); return norm(o, .85); },
   wind: () => { let b = gen(12.6, () => noise()); b = bp(b, t => 330 + 190 * Math.sin(t * TAU / 12) + 90 * Math.sin(t * TAU / 4 + 1), 2.6); for (let i = 0; i < b.length; i++) b[i] *= .55 + .45 * Math.sin(i / SR * TAU / 6); return norm(loopify(b, .6), .7); }, room: () => { let b = gen(8.4, t => noise() * .5 + Math.sin(TAU * 50 * t) * .05); lp(lp(b, 170), 240); return norm(loopify(b, .4), .5); }, hum: () => gen(2, t => Math.sin(TAU * 50 * t) * .4 + Math.sin(TAU * 100 * t) * .3 + Math.sin(TAU * 150 * t) * .12 + Math.sin(TAU * 300 * t) * .05), fire: () => { const b = loopify(lp(gen(5.4, t => noise() * (.6 + .4 * Math.sin(t * 7) * Math.sin(t * 3.1))), 330), .4); for (let i = 0; i < 40; i++) mixWrap(b, hp(gen(.02, t => noise() * env(t, .001, .004)), 1800), R() * 5, .5 * R()); return norm(b, .7); },
   loom: () => { const o = buf(2); for (let k = 0; k < 8; k++) { mixWrap(o, lp(gen(.12, t => (noise() + Math.sin(TAU * (k % 2 ? 160 : 110) * t)) * env(t, .001, .02)), 2100), k * .25, .8); mixWrap(o, bp(gen(.1, t => noise() * env(t, .01, .02)), 3000, 2), k * .25 + .12, .5); } mix(o, bp(gen(2, t => ((t * 98) % 1 - .5) * .5 + ((t * 147) % 1 - .5) * .3), 600, 1), 0, .6); return norm(o, .7); },
   mill: () => { const o = buf(4); for (let k = 0; k < 16; k++) mixWrap(o, lp(gen(.2, t => (noise() * .5 + Math.sin(TAU * 60 * t)) * env(t, .003, .05)), 330), k * .25, k % 2 ? .6 : 1); return norm(o, .6); }, ring: () => { const o = buf(4); mix(o, gen(1.2, t => (Math.sin(TAU * 1050 * t) + Math.sin(TAU * 1330 * t)) * (Math.sin(TAU * 22 * t) > 0 ? 1 : .15) * Math.min(1, (1.2 - t) * 8) * .4), 0); return verb(o, .7, .2); },
@@ -87,7 +87,13 @@ const MUS = {
   radio: () => { const o = MUS.pa(); return norm(lp(o, 1600), .6); }, knocks: () => mix(buf(8.5), FX.knock(), 0),
 };
 
-export const synth = k => (FX[k] || MUS[k])();
+// last touches: no standing offset, and nothing that plays once may end in the middle of a wave
+const LOOPS = new Set(['wheel', 'wind', 'room', 'hum', 'fire', 'loom', 'mill', 'steamloop', 'ring']);
+function finish(d, once) { if (once) hp(d, 18); let m = 0; for (const v of d) m += v; m /= d.length; for (let i = 0; i < d.length; i++) d[i] -= m; if (once) { const n = Math.min(d.length >> 2, SR * .03 | 0); for (let i = 0; i < n; i++) d[d.length - 1 - i] *= i / n; } return d; }
+export const synth = k => finish((FX[k] || MUS[k])(), !!FX[k] && !LOOPS.has(k));
+// everything ends here: a gentle squeeze, then a wall, so a scream on top of a chase never tears
+export function output(c, to) { const i = c.createGain(), a = c.createDynamicsCompressor(), g = c.createGain(), l = c.createDynamicsCompressor(); a.threshold.value = -14; a.ratio.value = 5; g.gain.value = .62; l.threshold.value = -5; l.knee.value = 0; l.ratio.value = 20; l.attack.value = .001; l.release.value = .12; i.connect(a); a.connect(g); g.connect(l); l.connect(to); return i; }
+const SOFT = (() => { const c = new Float32Array(257); for (let i = 0; i < 257; i++) c[i] = Math.tanh((i / 128 - 1) * 2.2) / Math.tanh(2.2); return c; })();
 const line = (text, phone) => { const d = speak(text, phone ? 92 : 104, 1.02, phone ? .3 : .13); return norm(phone ? phoneFx(d) : radioFx(norm(d, .6)), .5); };
 export const voice = k => line(k.slice(1), k[0] === 'p');
 const ORDER = ['menu', 'amb1', 'safe', 'pa', 'radio', 'knocks', 'hunt', 'chase']; // the score in the order a player meets it
@@ -96,8 +102,8 @@ export class Audio {
   constructor() { this.b = {}; this.loops = new Map(); this.music = {}; this.vol = { master: .9, music: .7, sfx: 1 }; this.ready = false; }
   async init(progress) {
     this.ctx = new (window.AudioContext || window.webkitAudioContext)(); const c = this.ctx;
-    this.master = c.createGain(); const comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 5; this.master.connect(comp); comp.connect(c.destination);
-    this.sfx = c.createGain(); this.sfx.connect(this.master); this.mus = c.createGain(); this.mus.connect(this.master); this.send = c.createGain(); this.conv = c.createConvolver(); this.send.connect(this.conv); this.conv.connect(this.sfx);
+    this.master = output(c, c.destination);
+    this.sfx = c.createGain(); this.sfx.connect(this.master); this.mus = c.createGain(); this.duck = c.createGain(); this.mus.connect(this.duck); this.duck.connect(this.master); this.vox = c.createGain(); this.vox.connect(this.master); this.send = c.createGain(); this.conv = c.createConvolver(); this.send.connect(this.conv); this.conv.connect(this.sfx);
     const R = c.sampleRate; const ir = c.createBuffer(2, R * 1.8 | 0, R); for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k); let y = 0; for (let i = 0; i < d.length; i++) { y += (noise() - y) * .4; d[i] = y * Math.exp(-i / R * 3.6); } } this.conv.buffer = ir;
     this.ready = true; this.setVol(); const fx = Object.keys(FX), left = [...fx, ...ORDER, ...Object.keys(MUS).filter(k => !ORDER.includes(k))], total = fx.length; let done = 0, open; const effects = new Promise(r => open = r);
     const got = (k, d) => { if (this.b[k]) return; const b = c.createBuffer(1, d.length, SR); b.copyToChannel(d, 0); this.b[k] = b; if (FX[k]) { progress && progress(++done / total); if (done === total) open(); } if (this.want && this.want[0] === k) this.song(...this.want); };
@@ -112,7 +118,7 @@ export class Audio {
     } catch { }
     if (!alive) here(); await effects;
   }
-  setVol() { if (!this.ctx) return; this.master.gain.value = this.vol.master; this.mus.gain.value = this.vol.music * .8; this.sfx.gain.value = this.vol.sfx; }
+  setVol() { if (!this.ctx) return; this.master.gain.value = this.vol.master; this.mus.gain.value = this.vol.music * .8; this.sfx.gain.value = this.vol.sfx; this.vox.gain.value = this.vol.voice ?? 1; }
   resume() { if (this.ctx && this.ctx.state !== 'running') this.ctx.resume(); }
   listen(x, y, z, yaw) { const l = this.ctx.listener, fx = -Math.sin(yaw), fz = -Math.cos(yaw), t = this.ctx.currentTime; if (l.positionX) { l.positionX.setTargetAtTime(x, t, .03); l.positionY.setTargetAtTime(y, t, .03); l.positionZ.setTargetAtTime(z, t, .03); l.forwardX.setTargetAtTime(fx, t, .03); l.forwardZ.setTargetAtTime(fz, t, .03); l.forwardY.value = 0; l.upY.value = 1; } else { l.setPosition(x, y, z); l.setOrientation(fx, 0, fz, 0, 1, 0); } }
   chain(o) { // {x,z,y,vol,ref,verb,cut}
@@ -137,7 +143,20 @@ export class Audio {
     const k = kind[0] + text, S = this.lines || (this.lines = new Map()); if (S.has(k)) return !!S.get(k); if (this.vw === null) return true;
     try { if (!this.vw) { const w = this.vw = new Worker(new URL('./synth.js', import.meta.url), { type: 'module' }); w.onmessage = e => S.set(e.data.k, e.data.d); w.onerror = e => { e.preventDefault && e.preventDefault(); this.vw = null; }; } S.set(k, null); this.vw.postMessage({ say: k }); return false; } catch { this.vw = null; return true; }
   }
-  say(text, kind = 'radio') { if (!this.ready) return 2; const k = kind[0] + text, d = (this.lines && this.lines.get(k)) || voice(k); this.lines && this.lines.delete(k); const b = this.ctx.createBuffer(1, d.length, SR); b.copyToChannel(d, 0); if (this.v) try { this.v.stop(); } catch { } const s = this.v = this.ctx.createBufferSource(); s.buffer = b; const g = this.ctx.createGain(); g.gain.value = .55; s.connect(g); g.connect(this.sfx); s.start(); return b.duration; }
+  say(text, kind = 'radio') { if (!this.ready) return 2; const k = kind[0] + text, d = (this.lines && this.lines.get(k)) || voice(k); this.lines && this.lines.delete(k); const b = this.ctx.createBuffer(1, d.length, SR); b.copyToChannel(d, 0); if (this.v) try { this.v.stop(); } catch { } const s = this.v = this.ctx.createBufferSource(); s.buffer = b; const g = this.ctx.createGain(); g.gain.value = .55; s.connect(g); g.connect(this.vox); s.start(); return b.duration; }
   // the broadcast: a voice big enough for a whole village
   broadcast(text) { if (!this.ready) return; let d = verb(bp(speak(text, 175, .62, .16), 1250, .9), 3, .6); norm(d, .9); const b = this.ctx.createBuffer(1, d.length + SR * 2, SR); b.copyToChannel(d, 0); const s = this.ctx.createBufferSource(); s.buffer = b; const dl = this.ctx.createDelay(1); dl.delayTime.value = .42; const g = this.ctx.createGain(); g.gain.value = .45; s.connect(this.sfx); s.connect(dl); dl.connect(g); g.connect(this.sfx); s.start(); return b.duration; }
+  // recorded voices. lang '' keeps the old mumble in the ether
+  dub(lang) { if (this.dl === lang) return; this.dl = lang; this.pack = null; if (lang) fetch(`${import.meta.env.BASE_URL}voice/${lang}.bin`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then(b => { if (this.dl === lang) this.pack = openPack(b); }).catch(() => { if (this.dl === lang) this.dl = null; }); }
+  waiting() { return !!this.dl && !this.pack; }
+  spoken(key, kind) { // radio, phone, speaker (the whole village), near; returns seconds, or 0 when there is no recording
+    const l = this.ready && this.pack && this.pack.line(key); if (!l) return 0; const c = this.ctx, b = c.createBuffer(1, l.d.length, l.rate); b.copyToChannel(l.d, 0); this.hush(); const s = c.createBufferSource(), t = c.currentTime + (kind === 'radio' ? .12 : .03), end = t + b.duration, out = c.createGain(), kill = [s]; s.buffer = b; let at = s;
+    const add = n => { at.connect(n); at = n; return n; }, filt = (type, f, q = .7) => { const n = add(c.createBiquadFilter()); n.type = type; n.frequency.value = f; n.Q.value = q; };
+    if (kind !== 'near') { const [lo, hi, drive] = { radio: [330, 3000, .9], phone: [420, 2500, .5], speaker: [300, 3400, 1] }[kind]; filt('highpass', lo); filt('highpass', lo); add(c.createGain()).gain.value = 1.5 * drive; add(c.createWaveShaper()).curve = SOFT; filt('lowpass', hi); filt('lowpass', hi); if (kind !== 'speaker') filt('peaking', 1500, .8); }
+    add(out); out.gain.value = { radio: .6, phone: .68, speaker: .7, near: 1.05 }[kind]; out.connect(this.vox);
+    if (kind === 'radio' || kind === 'phone') { const h = c.createBufferSource(), g = c.createGain(), f = c.createBiquadFilter(); h.buffer = this.hiss || (this.hiss = (() => { const x = c.createBuffer(1, SR * 3, SR), d = x.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = noise() * (Math.random() < .0008 ? 4 : 1) * .25; return x; })()); h.loop = true; f.type = 'bandpass'; f.frequency.value = 1700; f.Q.value = .6; h.connect(f); f.connect(g); g.connect(this.vox); const n = kind === 'radio' ? .07 : .035, t0 = c.currentTime; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(kind === 'radio' ? .5 : n, t0 + .02); g.gain.setTargetAtTime(n, t0 + .07, .02); if (kind === 'radio') g.gain.setTargetAtTime(.45, end + .02, .008); g.gain.setTargetAtTime(0, end + .08, .02); h.start(c.currentTime, Math.random() * 2); h.stop(end + .3); kill.push(h); }
+    if (kind === 'speaker') for (const [dt, v] of [[.31, .3], [.74, .17]]) { const d = c.createDelay(1), g = c.createGain(); d.delayTime.value = dt; g.gain.value = v; out.connect(d); d.connect(g); g.connect(this.vox); g.connect(this.send); } if (kind === 'speaker' || kind === 'near') { const g = c.createGain(); g.gain.value = kind === 'near' ? .06 : .35; out.connect(g); g.connect(this.send); }
+    this.duck.gain.cancelScheduledValues(t); this.duck.gain.setTargetAtTime(.45, t, .12); this.duck.gain.setTargetAtTime(1, end + .25, .5); s.start(t); this.talking = { kill, out, end }; return end - c.currentTime;
+  }
+  hush() { const v = this.talking; if (!v || !this.ctx) return; this.talking = null; const t = this.ctx.currentTime; if (v.end < t) return; v.out.gain.setTargetAtTime(0, t, .03); for (const s of v.kill) try { s.stop(t + .15); } catch { } this.duck.gain.cancelScheduledValues(t); this.duck.gain.setTargetAtTime(1, t, .3); }
 }

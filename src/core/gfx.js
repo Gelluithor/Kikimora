@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu';
-import { Fn, attribute, uniform, texture, uv, vec2, vec3, vec4, float, cameraProjectionMatrix, modelViewMatrix, positionLocal, pass, renderOutput, screenCoordinate, screenUV, fract, sin, dot, floor, mix, smoothstep, clamp as tclamp, select, mod, time, positionGeometry, cameraPosition, cameraWorldMatrix, luminance, varying, positionView, positionWorld, normalize, fog } from 'three/tsl';
-import { tex } from './tex.js';
+import { Fn, attribute, uniform, texture, uv, vec2, vec3, vec4, float, cameraProjectionMatrix, modelViewMatrix, positionLocal, pass, renderOutput, screenCoordinate, screenUV, fract, sin, dot, floor, mix, smoothstep, clamp as tclamp, select, mod, time, positionGeometry, cameraPosition, cameraWorldMatrix, luminance, varying, positionView, positionWorld, normalize, fog, abs, max, If, normalWorldGeometry, dFdx, dFdy } from 'three/tsl';
+import { tex, layOf, cleanTex, marksTex, patchTex, MARKS } from './tex.js';
 
 export const U = {
   power: uniform(0), snap: uniform(new THREE.Vector2(480, 270)), snapOn: uniform(1),
@@ -28,13 +28,31 @@ const snapped = Fn(() => {
 });
 
 const mats = new Map();
+// The same brick never lies twice in the same place: every element picks its own look, marks fall by where the surface stands in the world.
+const h2 = p => { const q = fract(p.xyx.mul(vec3(.1031, .103, .0973))).toVar(), r = q.add(dot(q, q.yzx.add(33.33))).toVar(); return fract(r.xx.add(r.yz).mul(r.zy)); };
+function placed(name, lay) {
+  const t = cleanTex(name), n = abs(normalWorldGeometry), P = positionWorld, up = n.y.greaterThan(.7), side = n.x.greaterThan(.7), flat = max(n.x, max(n.y, n.z)).greaterThan(.999);
+  const at = select(up, P.xz, select(side, P.zy, P.xy)).toVar(), deep = select(flat, floor(select(up, P.y, select(side, P.x, P.z)).mul(4).add(.37)), float(0)).toVar(), o = uv().toVar(), gx = dFdx(o).toVar(), gy = dFdy(o).toVar(); let q = o;
+  if (lay.shift) { const c = floor(o), px = vec2(...lay.size); q = o.add(floor(h2(c.add(vec2(deep.mul(7), deep.mul(3))).mul(vec2(...(lay.shift[0] && lay.shift[1] ? [1, 1] : [lay.shift[0], lay.shift[1]])))).mul(px)).div(px).mul(vec2(...lay.shift))); }
+  else if (lay.boards) { const g = lay.grid[0], b = floor(o.x.mul(g)), y = o.y.add(h2(vec2(b, deep.add(5))).x), pick = floor(h2(vec2(b, floor(y).add(deep.mul(11)))).y.mul(g)); q = vec2(pick.add(fract(o.x.mul(g))).div(g), y); }
+  else if (lay.grid) { const g = vec2(...lay.grid), e = o.mul(g).toVar(), row = floor(e.y), s = lay.bond ? mod(row, 2).mul(.5) : float(0), c = vec2(floor(e.x.sub(s)), row), k = lay.even || lay.bond ? 2 : 1, r = h2(c.add(vec2(deep.mul(13), deep.mul(5)))), step = vec2(lay.bond ? 1 : k, k); q = o.add(floor(r.mul(g.div(step))).mul(step).div(g)); }
+  const col = texture(t, q).grad(gx, gy).rgb.toVar();
+  const pt = patchTex(), a = texture(pt, at.mul(.137).add(deep.mul(.31))).r, b = texture(pt, at.yx.mul(.047).add(deep.mul(.17))).r; col.mulAssign(mix(lay.marks ? .62 : .84, 1.08, a.mul(.55).add(b.mul(.45)).smoothstep(.2, .72)));
+  if (lay.marks) {
+    const m = marksTex(), S = lay.twice ? 2.6 : 2, ax = dFdx(at).div(S).toVar(), ay = dFdy(at).div(S).toVar(); for (const layer of lay.twice ? [0, 1] : [0]) { // ice is a web of two sheets
+      const w = at.div(S).add(layer * .5).toVar(), cx = floor(w.x), y = w.y.add(h2(vec2(cx, deep.add(17 + layer * 31))).x), cell = vec2(cx, floor(y)), r = h2(cell.add(vec2(deep.mul(19).add(layer * 57), deep.mul(23)))).toVar(); If(r.x.lessThan(lay.often), () => { const r2 = h2(cell.add(vec2(101.5, 47.5).add(deep.mul(3)))).toVar();
+      let f = fract(vec2(w.x, y)).toVar(); const flip = r2.x.greaterThan(.5); f = vec2(select(flip, f.x.oneMinus(), f.x), lay.flat ? select(r2.y.greaterThan(.5), f.y.oneMinus(), f.y) : f.y); if (lay.flat || lay.twice) f = select(fract(r2.y.mul(7)).greaterThan(.5), f.yx, f); f = vec2(f.x, f.y.oneMinus());
+      const w0 = fract(r.x.mul(13.7)).mul(lay.marks.length); let row = float(lay.marks[0]); for (let k = 1; k < lay.marks.length; k++) row = select(w0.greaterThan(k), float(lay.marks[k]), row); const colm = floor(fract(r.y.mul(9.3)).mul(8)), g = vec2(1 / MARKS[0], 1 / MARKS[1]), d = texture(m, vec2(colm, row).add(tclamp(f, .01, .99)).mul(g)).grad(ax.mul(g), ay.mul(g)); col.assign(mix(col, d.rgb, d.a)); }); }
+  }
+  return col;
+}
 // static world: two baked vertex light sets, one always on and one that follows the mains
-export function worldMat(name) {
-  const k = 'w:' + name; if (mats.has(k)) return mats.get(k);
+export function worldMat(name, moves = false) { // a thing that moves keeps its painted marks, they would slide over it
+  const k = (moves ? 'm:' : 'w:') + name; if (mats.has(k)) return mats.get(k);
   const t = tex(name), m = new THREE.MeshLambertNodeMaterial();
-  const s = texture(t, uv()), tint = attribute('tint', 'vec3'), la = attribute('la', 'vec3'), lp = attribute('lp', 'vec3');
-  m.colorNode = vec4(s.rgb.mul(tint), 1);
-  m.emissiveNode = s.rgb.mul(tint).mul(la.add(lp.mul(U.power)));
+  const lay = moves ? null : layOf(name), s = lay ? null : texture(t, uv()), c = lay ? Fn(() => placed(name, lay))().toVar() : s.rgb, tint = attribute('tint', 'vec3'), la = attribute('la', 'vec3'), lp = attribute('lp', 'vec3');
+  m.colorNode = vec4(c.mul(tint), 1);
+  m.emissiveNode = c.mul(tint).mul(la.add(lp.mul(U.power)));
   m.vertexNode = snapped();
   if (t.userData.alpha) { m.opacityNode = s.a; m.alphaTest = .5; m.side = THREE.DoubleSide; m.transparent = false; }
   mats.set(k, m); return m;

@@ -20,7 +20,9 @@ const hex = s => [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), pars
 const css = (r, g, b, a = 1) => `rgba(${r | 0},${g | 0},${b | 0},${a})`;
 
 // per-pixel grain + blotches: the thing that makes flat colours read as a surface
+let clean = false; // the walls and floors of the world are painted without marks; those are laid over them by place, so none comes back (see worldMat)
 function dirty(x, w, h, R, grain = 14, blot = 5, dark = 0.18) {
+  if (clean) blot = 0;
   for (let i = 0; i < blot; i++) {
     const bx = R() * w, by = R() * h, r = (0.12 + R() * 0.35) * w;
     for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) {
@@ -34,6 +36,7 @@ function dirty(x, w, h, R, grain = 14, blot = 5, dark = 0.18) {
   x.putImageData(d, 0, 0);
 }
 function cracks(x, w, h, R, n, col = 'rgba(20,16,12,.55)') {
+  if (clean) return;
   x.strokeStyle = col; x.lineWidth = 1;
   for (let i = 0; i < n; i++) { let px = R() * w, py = R() * h, a = R() * 6.3; x.beginPath(); x.moveTo(px, py); for (let k = 0; k < 9; k++) { a += (R() - 0.5) * 1.4; px += Math.cos(a) * 5; py += Math.sin(a) * 5; x.lineTo(px, py); } x.stroke(); }
 }
@@ -45,7 +48,7 @@ const P = {
     x.fillStyle = c; x.fillRect(0, 0, w, h);
     x.fillStyle = d; x.fillRect(0, h * .5, w, h * .5);
     x.fillStyle = '#26261f'; x.fillRect(0, h * .5 - 1, w, 2);
-    for (let i = 0; i < 9; i++) { x.fillStyle = `rgba(150,142,120,${.35 * R()})`; x.fillRect(R() * w, h * (.55 + R() * .42), 2 + R() * 6, 1 + R() * 4); }
+    if (!clean) for (let i = 0; i < 9; i++) { x.fillStyle = `rgba(150,142,120,${.35 * R()})`; x.fillRect(R() * w, h * (.55 + R() * .42), 2 + R() * 6, 1 + R() * 4); }
     if (R() < .6) cracks(x, w, h, R, 1, 'rgba(20,16,12,.3)'); dirty(x, w, h, R, 13, 8, .34);
     const g = x.createLinearGradient(0, h * .8, 0, h); g.addColorStop(0, 'rgba(10,8,6,0)'); g.addColorStop(1, 'rgba(10,8,6,.6)'); x.fillStyle = g; x.fillRect(0, 0, w, h);
   },
@@ -64,7 +67,7 @@ const P = {
     for (let i = 0; i < n; i++) {
       const k = .75 + R() * .45; x.fillStyle = css(r * k, g * k, b * k); x.fillRect(i * pw, 0, pw, h);
       for (let j = 0; j < 5; j++) { x.fillStyle = `rgba(15,8,4,${.12 + R() * .2})`; x.fillRect(i * pw + R() * pw, 0, 1, h); }
-      x.fillStyle = 'rgba(8,5,3,.85)'; x.fillRect(i * pw, 0, 1, h); const s = R() * h; x.fillRect(i * pw, s, pw, 1);
+      x.fillStyle = 'rgba(8,5,3,.85)'; x.fillRect(i * pw, 0, 1, h); const s = clean ? 0 : R() * h; x.fillRect(i * pw, s, pw, 1);
       x.fillStyle = 'rgba(8,6,4,.9)'; x.fillRect(i * pw + 3, s + 2, 1, 1); x.fillRect(i * pw + pw - 3, s + 2, 1, 1);
     }
     dirty(x, w, h, R, 13, 5, .3);
@@ -74,13 +77,13 @@ const P = {
   lino(x, w, h, R, a = '#5c5a48', b = '#494a3e') { for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { x.fillStyle = (i + j) % 2 ? a : b; x.fillRect(i * w / 4, j * h / 4, w / 4, h / 4); } x.fillStyle = 'rgba(0,0,0,.35)'; for (let i = 0; i < 4; i++) { x.fillRect(i * w / 4, 0, 1, h); x.fillRect(0, i * h / 4, w, 1); } dirty(x, w, h, R, 13, 8, .4); },
   tiles(x, w, h, R, c = '#8e948a', n = 4) { const [r, g, b] = hex(c); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = .84 + R() * .2 - (R() < .07 ? .35 : 0); x.fillStyle = css(r * k, g * k, b * k); x.fillRect(i * w / n, j * h / n, w / n, h / n); } x.fillStyle = '#2f302b'; for (let i = 0; i < n; i++) { x.fillRect(i * w / n, 0, 1, h); x.fillRect(0, i * h / n, w, 1); } dirty(x, w, h, R, 9, 7, .42); },
   brick(x, w, h, R, c = '#5d3428') { x.fillStyle = '#2f2823'; x.fillRect(0, 0, w, h); const [r, g, b] = hex(c), rh = h / 8; for (let j = 0; j < 8; j++) for (let i = -1; i < 4; i++) { const k = .65 + R() * .55; x.fillStyle = css(r * k, g * k, b * k); x.fillRect(i * w / 4 + (j % 2 ? w / 8 : 0) + 1, j * rh + 1, w / 4 - 1, rh - 1); } dirty(x, w, h, R, 16, 6, .4); },
-  concrete(x, w, h, R, c = '#5b5a55') { x.fillStyle = c; x.fillRect(0, 0, w, h); cracks(x, w, h, R, 4); dirty(x, w, h, R, 20, 9, .35); for (let i = 0; i < 4; i++) { x.fillStyle = `rgba(20,18,14,${.25 * R()})`; x.fillRect(R() * w, 0, 1 + R() * 3, h); } },
+  concrete(x, w, h, R, c = '#5b5a55') { x.fillStyle = c; x.fillRect(0, 0, w, h); cracks(x, w, h, R, 4); dirty(x, w, h, R, 20, 9, .35); if (!clean) for (let i = 0; i < 4; i++) { x.fillStyle = `rgba(20,18,14,${.25 * R()})`; x.fillRect(R() * w, 0, 1 + R() * 3, h); } },
   metal(x, w, h, R, c = '#4b524e') { x.fillStyle = c; x.fillRect(0, 0, w, h); for (let i = 0; i < 12; i++) { x.fillStyle = `rgba(96,48,20,${.5 * R()})`; x.fillRect(R() * w, R() * h, 1 + R() * 7, 1 + R() * 9); } x.fillStyle = 'rgba(255,255,255,.08)'; x.fillRect(0, 0, w, 1); x.fillRect(0, 0, 1, h); x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(0, h - 1, w, 1); x.fillRect(w - 1, 0, 1, h); dirty(x, w, h, R, 12, 5, .3); },
   machine(x, w, h, R) { P.metal(x, w, h, R, '#3f5148'); x.fillStyle = '#1a1f1c'; for (let i = 0; i < 4; i++) x.fillRect(6 + i * 15, 22, 9, 26); x.fillStyle = '#8a7a2a'; x.fillRect(4, 6, 22, 7); x.fillStyle = '#7b1f18'; x.fillRect(50, 7, 5, 5); dirty(x, w, h, R, 8, 3, .3); },
   snow(x, w, h, R) { x.fillStyle = '#9aa5b4'; x.fillRect(0, 0, w, h); for (let i = 0; i < 90; i++) { x.fillStyle = R() < .5 ? 'rgba(200,212,226,.35)' : 'rgba(90,102,126,.25)'; x.fillRect(R() * w, R() * h, 1 + R() * 4, 1 + R() * 2); } dirty(x, w, h, R, 14, 6, .08); },
   road(x, w, h, R) { P.snow(x, w, h, R); for (const tx of [.2, .72]) { x.fillStyle = 'rgba(52,54,60,.55)'; x.fillRect(tx * w, 0, w * .11, h); for (let i = 0; i < 40; i++) { x.fillStyle = `rgba(30,30,34,${R() * .5})`; x.fillRect(tx * w + R() * w * .1, R() * h, 2, 2); } } x.save(); x.beginPath(); x.rect(w * .16, 0, w * .7, h); x.clip(); dirty(x, w, h, R, 9, 5, .13); x.restore(); },
   path(x, w, h, R) { P.snow(x, w, h, R); for (let i = 0; i < 26; i++) { x.fillStyle = `rgba(56,58,66,${.2 + R() * .35})`; x.fillRect(R() * w, R() * h, 3 + R() * 5, 2 + R() * 3); } dirty(x, w, h, R, 14, 6, .22); },
-  ice(x, w, h, R) { x.fillStyle = '#4b6070'; x.fillRect(0, 0, w, h); cracks(x, w, h, R, 9, 'rgba(180,205,220,.5)'); for (let i = 0; i < 6; i++) { x.fillStyle = 'rgba(160,180,196,.25)'; x.fillRect(R() * w, R() * h, 10 + R() * 20, 4 + R() * 6); } dirty(x, w, h, R, 12, 7, .4); },
+  ice(x, w, h, R) { x.fillStyle = '#4b6070'; x.fillRect(0, 0, w, h); cracks(x, w, h, R, 9, 'rgba(180,205,220,.5)'); if (!clean) for (let i = 0; i < 6; i++) { x.fillStyle = 'rgba(160,180,196,.25)'; x.fillRect(R() * w, R() * h, 10 + R() * 20, 4 + R() * 6); } dirty(x, w, h, R, 12, 7, .4); },
   linen(x, w, h, R, c = '#9d917a') { const [r, g, b] = hex(c); x.fillStyle = css(r * .55, g * .55, b * .55); x.fillRect(0, 0, w, h); for (let i = 0; i < 150; i++) { const k = .6 + R() * .6; x.strokeStyle = css(r * k, g * k, b * k, .85); x.lineWidth = 1; x.beginPath(); const y = R() * h * 1.4 - h * .2; x.moveTo(-2, y); x.lineTo(w + 2, y + (R() - .5) * 26); x.stroke(); } dirty(x, w, h, R, 16, 5, .4); },
   flax(x, w, h, R) { x.fillStyle = '#54472f'; x.fillRect(0, 0, w, h); for (let i = 0; i < 170; i++) { const k = .5 + R() * .7; x.strokeStyle = css(170 * k, 148 * k, 102 * k, .9); x.beginPath(); const px = R() * w; x.moveTo(px, 0); x.quadraticCurveTo(px + (R() - .5) * 20, h / 2, px + (R() - .5) * 14, h); x.stroke(); } dirty(x, w, h, R, 14, 4, .4); },
   cloth(x, w, h, R, c = '#4a2323', d) { x.fillStyle = c; x.fillRect(0, 0, w, h); for (let i = 0; i < w; i += 2) { x.fillStyle = 'rgba(0,0,0,.13)'; x.fillRect(i, 0, 1, h); x.fillRect(0, i, w, 1); } if (d) { x.fillStyle = d; for (let i = 0; i < w; i += 16) { x.fillRect(i, 0, 3, h); x.fillRect(0, i, w, 3); } } dirty(x, w, h, R, 12, 4, .35); },
@@ -104,7 +107,7 @@ const P = {
   },
   door(x, w, h, R, c = '#4d3a26') { const [r, g, b] = hex(c); x.fillStyle = c; x.fillRect(0, 0, w, h); for (let i = 0; i < 50; i++) { x.fillStyle = `rgba(0,0,0,${R() * .16})`; x.fillRect(R() * w, 0, 1, h); } const pn = (a, b2, c2, d) => { x.fillStyle = css(r * .55, g * .55, b * .55); x.fillRect(a, b2, c2, d); x.fillStyle = css(r * 1.12, g * 1.12, b * 1.12); x.fillRect(a + 2, b2 + 2, c2 - 3, d - 3); }; pn(7, 8, w - 14, h * .36); pn(7, h * .52, w - 14, h * .4); x.fillStyle = '#8d8262'; x.fillRect(w - 9, h * .47, 5, 3); x.fillRect(w - 8, h * .47, 3, 9); dirty(x, w, h, R, 11, 4, .35); },
   metaldoor(x, w, h, R, c = '#46534f') { P.metal(x, w, h, R, c); x.strokeStyle = 'rgba(0,0,0,.6)'; x.strokeRect(3.5, 3.5, w - 7, h - 7); x.fillStyle = '#1b1d1b'; x.fillRect(w - 13, h * .46, 8, 4); for (const y of [8, h - 9]) for (let i = 7; i < w; i += 9) { x.fillStyle = '#23292a'; x.fillRect(i, y, 2, 2); } },
-  facade(x, w, h, R, c = '#6e6a5c') { P.plaster(x, w, h, R, c); for (let i = 0; i < 4; i++) { x.fillStyle = 'rgba(74,42,30,.75)'; const a = R() * w, b = R() * h * .6 + h * .3; for (let k = 0; k < 4; k++) x.fillRect(a + (k % 2) * 6, b + k * 3, 9, 2); } const g = x.createLinearGradient(0, h * .8, 0, h); g.addColorStop(0, 'rgba(20,20,22,0)'); g.addColorStop(1, 'rgba(20,20,22,.7)'); x.fillStyle = g; x.fillRect(0, 0, w, h); },
+  facade(x, w, h, R, c = '#6e6a5c') { P.plaster(x, w, h, R, c); if (!clean) for (let i = 0; i < 4; i++) { x.fillStyle = 'rgba(74,42,30,.75)'; const a = R() * w, b = R() * h * .6 + h * .3; for (let k = 0; k < 4; k++) x.fillRect(a + (k % 2) * 6, b + k * 3, 9, 2); } const g = x.createLinearGradient(0, h * .8, 0, h); g.addColorStop(0, 'rgba(20,20,22,0)'); g.addColorStop(1, 'rgba(20,20,22,.7)'); x.fillStyle = g; x.fillRect(0, 0, w, h); },
   tv(x, w, h) { const cs = ['#777', '#707028', '#287070', '#287028', '#702870', '#702828', '#282870']; cs.forEach((c, i) => { x.fillStyle = c; x.fillRect(i * w / 7, 0, w / 7 + 1, h * .7); }); x.fillStyle = '#111'; x.fillRect(0, h * .7, w, h * .3); x.fillStyle = '#ccc'; x.font = 'bold 9px monospace'; x.fillText('ČST', 22, h - 7); },
   grate(x, w, h) { x.clearRect(0, 0, w, h); x.fillStyle = '#2a2c2b'; for (let i = 0; i < w; i += 8) { x.fillRect(i, 0, 2, h); x.fillRect(0, i, w, 1); } },
   fence(x, w, h, R) { x.clearRect(0, 0, w, h); for (let i = 0; i < 6; i++) { const k = 40 + R() * 24; x.fillStyle = css(k, k * .9, k * .8); const t = R() * 8; x.fillRect(i * w / 6 + 1, 6 + t, w / 6 - 3, h); x.fillStyle = '#aab4c2'; x.fillRect(i * w / 6 + 1, 5 + t, w / 6 - 3, 3); } x.fillStyle = '#2c2621'; x.fillRect(0, h * .35, w, 4); x.fillRect(0, h * .75, w, 4); },
@@ -138,6 +141,35 @@ export function tex(name) {
   if (name === 'winLit') { x.clearRect(0, 0, 64, 64); P.window(x, 64, 64, rng(name), true); }
   const t = toTex(c, ALPHA.has(name)); cache.set(name, t); return t;
 }
+// ---- what makes one place differ from the next. grid: elements that may trade places (bricks, boards, tiles); marks: which rows of the sheet below may land here, and how often
+const LAY = {
+  plaster: { shift: [1, 1], marks: [0, 0, 2, 2, 3], often: .42 }, concrete: { shift: [1, 1], marks: [0, 0, 2], often: .6 }, white: { shift: [1, 1] }, dado: { shift: [1, 0], marks: [0, 0, 0, 1, 2, 3, 4, 4], often: .5 }, facade: { shift: [1, 0], marks: [0, 0, 1, 2, 3, 3], often: .55 },
+  wallpaper: { marks: [2, 3, 4], often: .32 }, planks: { boards: 1, marks: [2, 4], often: .25, flat: 1 }, parquet: { grid: [8, 8], even: 1, marks: [2, 4], often: .22, flat: 1 }, lino: { grid: [4, 4], even: 1, marks: [2, 4], often: .3, flat: 1 }, tiles: { grid: [4, 4], marks: [0, 3], often: .16 },
+  brick: { grid: [4, 8], bond: 1, marks: [2, 3], often: .28 }, snow: { shift: [1, 1] }, roof: { shift: [1, 1] }, path: { shift: [1, 1] }, dirt: { shift: [1, 1] }, coal: { shift: [1, 1] }, road: { shift: [0, 1] }, ice: { shift: [1, 1], marks: [5], often: .95, twice: 1 },
+  wood: { shift: [0, 1] }, metal: { marks: [3], often: .3 }, machine: {}, linen: {}, flax: {}, bark: {},
+};
+export function layOf(name) { const d = DEF[name], l = d && LAY[d[0]]; if (!l) return null; const n = d[0] === 'planks' ? d[4] || 5 : d[0] === 'tiles' ? d[4] || 4 : 0; return { ...l, size: [d[1], d[2]], grid: l.boards ? [n, 1] : n ? [n, n] : l.grid }; }
+export function cleanTex(name) { const k = 'clean:' + name; if (cache.has(k)) return cache.get(k); const d = DEF[name], [c, x] = canvas(d[1], d[2]); clean = true; try { P[d[0]](x, d[1], d[2], rng(name), ...d.slice(3).filter(v => v !== undefined && v !== true)); } finally { clean = false; } const t = toTex(c); cache.set(k, t); return t; }
+// the sheet of marks: 6 rows of 8, none touches its edge. 0 cracks, 1 fallen plaster with brick, 2 damp, 3 running water, 4 chips and scuffs, 5 cracked ice
+export const MARKS = [8, 6];
+export function marksTex() {
+  if (cache.has('marks')) return cache.get('marks'); const N = 64, [c, x] = canvas(N * 8, N * 6), R = rng('marks');
+  const crack = (px, py, a, len, w, col) => { let q = [px, py]; for (let k = 0; k < len; k++) { a += (R() - .5) * 1.1; const n = [q[0] + Math.cos(a) * (2 + R() * 3), q[1] + Math.sin(a) * (2 + R() * 3)]; if (n[0] < 5 || n[1] < 5 || n[0] > 59 || n[1] > 59) break; x.strokeStyle = col(1 - k / len * .7); x.lineWidth = w; x.beginPath(); x.moveTo(...q); x.lineTo(...n); x.stroke(); q = n; if (len > 7 && R() < .16) crack(q[0], q[1], a + (R() < .5 ? 1 : -1) * (.5 + R() * .7), len * .5 | 0, 1, col); } };
+  const blob = (cx, cy, r, f) => { const k = [0, 1, 2, 3].map(() => R() * 6.3); for (let j = 6; j < 58; j++) for (let i = 6; i < 58; i++) { const a = Math.atan2(j - cy, i - cx), e = r * (1 + .28 * Math.sin(a * 2 + k[0]) + .17 * Math.sin(a * 3 + k[1]) + .1 * Math.sin(a * 7 + k[2])), d = Math.hypot(i - cx, j - cy) / e; if (d < 1) f(i, j, d); } };
+  for (let r = 0; r < 6; r++) for (let n = 0; n < 8; n++) {
+    x.save(); x.translate(n * N, r * N); const dark = m => v => `rgba(18,14,10,${m * v})`;
+    if (r === 0) crack(14 + R() * 36, 10 + R() * 14, 1.57 + (R() - .5) * 1.6, 9 + R() * 14 | 0, R() < .3 ? 2 : 1, dark(.62));
+    if (r === 1) { if (n < 4) { blob(32, 32, 9 + R() * 11, (i, j, d) => { const row = j >> 2, m = (i + (row & 1) * 4) % 8 === 0 || j % 4 === 0, k = .8 + ((row * 7 + ((i + (row & 1) * 4) >> 3) * 13) % 5) * .09; x.fillStyle = d > .9 ? 'rgba(120,112,96,.45)' : m ? 'rgba(52,44,38,.95)' : `rgba(${98 * k | 0},${56 * k | 0},${42 * k | 0},.95)`; x.fillRect(i, j, 1, 1); }); } crack(24 + R() * 16, 26 + R() * 12, R() * 6.3, 12, 1, dark(.55)); }
+    if (r === 2) { const q = .16 + R() * .22; blob(32, 32, 11 + R() * 12, (i, j, d) => { x.fillStyle = `rgba(22,17,10,${q * (d > .86 ? 1.1 : 1 - d * .45) * (.8 + R() * .4)})`; x.fillRect(i, j, 1, 1); }); }
+    if (r === 3) for (let k = 2 + R() * 5 | 0; k--;) { const px = 12 + R() * 40 | 0, l = 14 + R() * 36, w = 1 + R() * 3 | 0, m = .14 + R() * .22, rust = R() < .3; for (let j = 0; j < l; j++) { x.fillStyle = rust ? `rgba(74,40,18,${m * (1 - j / l)})` : `rgba(16,14,11,${m * (1 - j / l)})`; x.fillRect(px + (Math.sin(j * .35 + k) * .6 | 0), 7 + j, w, 1); } }
+    if (r === 4) for (let k = 3 + R() * 8 | 0; k--;) { const s = R() < .6; x.fillStyle = s ? `rgba(164,156,134,${.25 + R() * .4})` : `rgba(18,15,12,${.2 + R() * .3})`; const px = 9 + R() * 34 | 0, py = 11 + R() * 40 | 0; if (s) for (let q = 2 + R() * 6 | 0; q--;) x.fillRect(px + R() * 4 | 0, py + R() * 4 | 0, 1 + R() * 2 | 0, 1 + R() * 2 | 0); else x.fillRect(px, py, 4 + R() * 12 | 0, 1); }
+    if (r === 5) for (let k = 2 + R() * 3 | 0, a = R() * 6.3; k--; a += 1.3 + R()) crack(32, 32, a, 18, 1, v => `rgba(190,212,226,${.55 * v})`);
+    x.restore();
+  }
+  const t = toTex(c); t.flipY = false; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; cache.set('marks', t); return t;
+}
+// soft large patches of lighter and darker, sampled at two scales that never meet
+export function patchTex() { if (cache.has('patch')) return cache.get('patch'); const N = 64, R = rng('patch'), a = new Float32Array(N * N); for (const [g, m] of [[8, 1], [16, .6], [32, .35]]) { const v = [...Array(g * g)].map(R); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const s = i * g / N, r = j * g / N, i0 = s | 0, j0 = r | 0, f = t => t * t * (3 - 2 * t), u = f(s - i0), w = f(r - j0), q = (p, o) => v[(o % g) * g + p % g]; a[j * N + i] += m * ((q(i0, j0) * (1 - u) + q(i0 + 1, j0) * u) * (1 - w) + (q(i0, j0 + 1) * (1 - u) + q(i0 + 1, j0 + 1) * u) * w); } } let lo = 9, hi = 0; for (const v of a) { lo = Math.min(lo, v); hi = Math.max(hi, v); } const d = new Uint8Array(N * N * 4); a.forEach((v, i) => { d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = (v - lo) / (hi - lo) * 255; d[i * 4 + 3] = 255; }); const t = new THREE.DataTexture(d, N, N); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; cache.set('patch', t); return t; }
 export function regTex(name, c, alpha = false) { if (!cache.has(name)) cache.set(name, toTex(c, alpha, true)); return name; }
 export const hasTex = n => cache.has(n);
 

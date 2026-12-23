@@ -104,6 +104,7 @@ export function cellar() {
   for (const [x, y] of [[4, 3], [13, 3.4], [5, 7], [13, 7], [4, 10.6], [13, 10.6]]) prop.bulb(z, x, y, 2.4, { drop: .3, i: .85, r: 5.5 }); z.leaflet(5, 11.4, .12, 12.55); z.pick('tea4', 'tea', 6.2, 1.72, 8.45); z.pick('bl2', 'blade', 7.2, .03, 12.2);
   return z.finish();
 }
+const CREWS = F => F['doc:crew75'] && F['doc:crew76'] && F['doc:crew77'] && F['doc:locker41'];
 export function mnv() {
   const z = new Zone('mnv', { amb: [.068, .073, .085], fog: FOG, power: PW, surface: 'lino' });
   z.plan([...Array(6).fill('SSSSSSSJJJJJJJAAAAAARRRRRR'), ...Array(2).fill('C'.repeat(26)), ...Array(6).fill('MMMMMMMMMMMMLLLLLLUUUUUUUU')], { S: { floor: 'parquet', wall: 'dado', dado: 1 }, J: { floor: 'parquet', wall: 'wpGreen', h: 3 }, A: { floor: 'planksG', wall: 'plaster' }, R: { floor: 'linoR', wall: 'dadoB', dado: 1 }, C: { floor: 'lino', wall: 'dado', dado: 1 }, M: { floor: 'parquet', wall: 'dadoR', dado: 1, h: 3.2 }, L: { floor: 'lino', wall: 'dado', dado: 1 }, U: { floor: 'tilesF', wall: 'dadoY', dado: 1 } },
@@ -136,8 +137,11 @@ export function mnv() {
   for (let i = 0; i < 6; i++) z.dyn({ x: 23 + i * .4, y: 1.9, z: .5 }, b => { b.cyl('win', 0, 0, 0, .06, .05, .2, 7); b.box('glow', 0, .04, 0, .03, .1, .03, { tint: [1, .5, .15], lit: 2, noao: true }); }, (m, F) => { m.visible = !!F.ampWarm || !!F.ampOn; });
   prop.desk(z, 22.6, 3.3, 0, { w: 2 }); prop.chair(z, 22.6, 2.5, 0); z.b.limb('metal', [22.6, .79, 3.4], [22.6, 1.15, 3.35], .015, .015, 5); z.b.cyl('metalD', 22.6, 1.13, 3.35, .045, .045, .12, 7); prop.phone(z, 21.9, 3.3, .79); prop.tube(z, 23, 3.4, 0); prop.window(z, 26, 3.6, -HP); prop.portrait(z, 21.2, 0, 0);
   z.use({ id: 'amp', x: 24, y: 1.2, z: .9, hold: 1.2, label: L('Start the amplifier', 'Zapnout zesilovač'), when: F => F.linexOff && !F.ampWarm, act: g => { g.set('ampWarm'); g.say('amp'); g.sfx('powerup', 24, 1); g.fx('timer', { s: 40, t: L('AMPLIFIER WARMING UP', 'ZESILOVAČ SE NAHŘÍVÁ') }); } });
-  z.timer = { from: 'ampWarm', to: 'ampOn', s: 40, act: g => { g.say('major'); g.sfx('ring', 22, 3); } };
+  z.timer = { from: 'ampWarm', to: 'ampOn', s: 40, act: g => { g.say('major'); g.sfx('ring', 22, 3); if (CREWS(g.f)) { g.set('crewsKnown'); g.say('crews'); } } };
   z.use({ id: 'mic', x: 22.6, y: 1.15, z: 3.4, label: L('Speak into the microphone', 'Mluvit do mikrofonu'), when: F => F.ampOn && !F.ending, puzzle: { kind: 'name' }, act: (g, w, a) => { if (a !== 'Anežka Vránová|3. 3. 1959|17') { g.sfx('scream', 22, 3); g.say('wrong'); g.fx('scare', { k: 'wrong' }); return; } g.set('ending', 'name'); g.fx('ending', { k: 'name' }); } });
+  // the third answer: only for those who read what became of the crews before them, and what lies in locker 41
+  z.dyn({ x: 22.2, y: .79, z: 3.55 }, b => { b.box('metalD', 0, 0, 0, .09, .2, .05); b.cyl('metal', .03, .2, 0, .006, .006, .22, 5); b.box('glow', -.02, .16, .026, .015, .015, .006, { tint: [1, .15, .1], lit: 2, noao: true }); }, (m, F) => { m.visible = !!F.ampOn && !!CREWS(F); });
+  z.use({ id: 'radioMic', x: 22.2, y: .92, z: 3.55, hold: 3, label: L('Put the radio to the microphone (hold)', 'Přiložit vysílačku k mikrofonu (držet)'), when: F => F.ampOn && CREWS(F) && !F.ending, act: g => { g.set('ending', 'voice'); g.fx('ending', { k: 'voice' }); } });
   z.doc('offer', 23.2, .8, 3.3, { when: F => F.ampOn }); z.use({ id: 'sign', x: 23.45, y: .85, z: 3.4, hold: 4, label: L('Sign the form (hold)', 'Podepsat formulář (držet)'), when: F => F.ampOn && F['doc:offer'] && !F.ending, act: g => { g.set('ending', 'sign'); g.fx('ending', { k: 'sign' }); } });
   for (const [x, y] of [[15, 12.6], [13, 9], [17, 9], [9, 7], [5, 7], [20, 7], [11, 7]]) z.witnesses.push({ x, z: y, ry: 0, leash: 60, when: F => F.linexOff && !F.ending, wake: F => F.linexOff });
   z.kiki = { when: F => F.safe && !F.seal && !F.marshOut, spin: [22, 38], lvl: 0, first: 14 }; z.nests = [{ x: 14.7, z: 5 }, { x: 1.4, z: 9.2 }]; z.steps([[2, 7], [9, 7], [16, 7], [24, 7], [15, 11], [9, 12.9], [10.5, 4], [4, 4]]);

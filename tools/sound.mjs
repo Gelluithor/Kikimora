@@ -1,0 +1,13 @@
+// Measures every synthesised sound: level, clipping, dead air, clicks at the edges, loop seams, colour. node tools/sound.mjs [part/of]
+import fs from 'node:fs'; import { synth } from '../src/core/audio.js';
+const src = fs.readFileSync(new URL('../src/core/audio.js', import.meta.url), 'utf8'), pick = (a, b) => [...src.slice(src.indexOf(a), src.indexOf(b, src.indexOf(a))).matchAll(/(?:^|[,;{]|\s)\s*([a-z][A-Za-z0-9]*): \(\) =>/g)].map(m => m[1]);
+const fx = pick('const FX = {', '// ---------- music'), mus = pick('const MUS = {', '\n};'), LOOP = new Set(['wheel', 'wind', 'room', 'hum', 'fire', 'loom', 'mill', 'steamloop', ...mus.filter(k => k !== 'knocks')]), all = [...new Set([...fx, ...mus])], [i, n] = (process.argv[2] || '0/1').split('/').map(Number), SR = 22050;
+const db = v => v > 0 ? +(20 * Math.log10(v)).toFixed(1) : -99;
+for (const k of all.filter((_, j) => j % n === i)) {
+  let d; try { d = synth(k); } catch (e) { console.log(k, 'ERROR', e.message); continue; }
+  let pk = 0, dc = 0, sq = 0, bad = 0, flat = 0; for (let j = 0; j < d.length; j++) { const v = d[j]; if (!Number.isFinite(v)) bad++; pk = Math.max(pk, Math.abs(v)); dc += v; sq += v * v; } for (let j = 2; j < d.length; j++) if (Math.abs(d[j]) > .98 * pk && Math.abs(d[j - 1]) > .98 * pk && Math.abs(d[j - 2]) > .98 * pk) flat++;
+  const W = 1024; let act = [], lead = -1, tail = 0; for (let s = 0; s + W <= d.length; s += W) { let e = 0; for (let j = 0; j < W; j++) e += d[s + j] ** 2; const r = Math.sqrt(e / W); if (r > pk * .02) { if (lead < 0) lead = s / SR; tail = (s + W) / SR; act.push(r); } }
+  let cross = 0; for (let j = 1; j < d.length; j++) if (d[j] * d[j - 1] < 0) cross++; const loud = act.length ? Math.sqrt(act.reduce((a, b) => a + b * b, 0) / act.length) : 0;
+  let step = 0; { const g = []; for (let j = 1; j < d.length; j += 7) g.push(Math.abs(d[j] - d[j - 1])); g.sort((a, b) => a - b); step = g[g.length * .99 | 0] || 1e-9; } const seam = Math.abs(d[0] - d[d.length - 1]) / step, w = []; if (pk > 1) w.push('OVER ' + pk.toFixed(2)); if (bad) w.push('NaN ' + bad); if (Math.abs(dc / d.length) > .02) w.push('DC ' + (dc / d.length).toFixed(3)); if (LOOP.has(k)) { if (seam > 2.5) w.push('SEAM x' + seam.toFixed(1)); } else { if (Math.abs(d[d.length - 1]) > .03 * pk) w.push('CUTEND ' + (d[d.length - 1] / pk).toFixed(2)); if (Math.abs(d[0]) > .35 * pk) w.push('CLICK'); if (lead > .15) w.push('LATE ' + lead.toFixed(2)); }
+  if (loud < .02) w.push('QUIET'); console.log(k.padEnd(11), (d.length / SR).toFixed(1).padStart(5) + 's peak', String(db(pk)).padStart(6), 'loud', String(db(loud)).padStart(6), 'zc', String(Math.round(cross / 2 / (d.length / SR))).padStart(5) + 'Hz', w.join(' | '));
+}

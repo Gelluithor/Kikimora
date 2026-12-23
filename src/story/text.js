@@ -655,7 +655,7 @@ export const LEAFLETS = [
 
 const K = 'KOLÁŘ';
 export const TALK = {
-  intro: [[K, 'Dispatch to crew. Do you hear me? ... Good. You are the only car I could get up there.', 'Dispečink pro četu. Slyšíte mě? ... Dobře. Jste jediný vůz, který jsem tam dostal.'], [K, 'It has dropped twenty-five degrees since noon. Half the country is going dark. But Hluchov is... particular.', 'Od poledne spadlo o pětadvacet stupňů. Půlka republiky je po tmě. Ale Hluchov je... zvláštní.'], [K, 'The work order is on the dashboard. Take the pliers from the back. And do not let that torch run down, it is a dynamo: you crank it.', 'Příkaz máte na palubce. Vezměte si zezadu kombinačky. A nenechte zhasnout baterku, je na dynamo: musíte točit.']],
+  intro: [[K, 'Dispatch to crew. Do you hear me? ... Good. You are the only car I could get up there.', 'Tady dispečink. Haló, slyšíte mě? ... Dobře. Jste jediný vůz, který jsem tam dostal.'], [K, 'It has dropped twenty-five degrees since noon. Half the country is going dark. But Hluchov is... particular.', 'Od poledne spadlo o pětadvacet stupňů. Půlka republiky je po tmě. Ale Hluchov je... zvláštní.'], [K, 'The work order is on the dashboard. Take the pliers from the back. And do not let that torch run down, it is a dynamo: you crank it.', 'Příkaz máte na palubce. Vezměte si zezadu kombinačky. A nenechte zhasnout baterku, je na dynamo: musíte točit.']],
   chain: [[K, 'The road is chained? That is... from before. Cut it. I will answer for it.', 'Cesta je na řetěz? To je... ještě z dřívějška. Přestřihněte to. Já si to zodpovím.']],
   village: [[K, 'You will see the square. Left of the linden is the fire station. There is a stove. Light it, or the cold will do the work for anyone else who wants to.', 'Uvidíte náves. Vlevo od lípy je hasičárna, jsou tam kamna. Zatopte, nebo vás zima dostane dřív než cokoli jiného.'], [K, 'And... if somebody knocks, do not go to look. Pipes. Old pipes.', 'A... kdyby někdo klepal, nechoďte se dívat. To jsou trubky. Staré trubky.']],
   power: [[K, 'I see you on the board. Lights in Hluchov. After... well. After a long time.', 'Vidím vás na panelu. V Hluchově se svítí. Po... no. Po dlouhé době.'], [K, 'It is New Year\'s Eve, they will all be at the pub. Go in, tell the chairman to sign your sheet, and you can go home.', 'Je Silvestr, budou všichni v hospodě. Zajděte tam, ať vám předseda podepíše výkaz, a můžete domů.']],
@@ -675,6 +675,7 @@ export const TALK = {
   linexOff: [[K, 'It stopped. Ten years, and it stopped. ... Go to the broadcasting room. Quickly.', 'Zastavilo se to. Deset let, a zastavilo se to. ... Do ústředny. Rychle.']],
   amp: [[K, 'The valves need to warm up. Forty seconds. Watch the door. If you look at them they cannot come in.', 'Elektronky se musí nahřát. Čtyřicet vteřin. Hlídejte dveře. Když se na ně díváte, dovnitř nemůžou.']],
   major: [['TELEFON', 'Good evening. Your van has been pulled out of the snow. The engine is running.', 'Dobrý večer. Vaši dodávku vytáhli ze sněhu. Motor běží.'], ['TELEFON', 'There is a form on the desk. It is a very short form.', 'Na stole je formulář. Velmi krátký formulář.'], ['TELEFON', 'Or you may read out a name that is in no register, to a village that is on no map. As you wish. It is your new year.', 'Nebo můžete přečíst jméno, které není v žádné evidenci, vesnici, která není na žádné mapě. Jak chcete. Je to váš nový rok.']],
+  crews: [[K, 'You found their notebooks. Jirka. The one who rang the works. The one who covered his ears. ... I typed those orders. I never asked what became of them.', 'Našli jste jejich zápisníky. Jirku. Toho, co volal na závod. Toho, co si zacpal uši. ... Ty příkazy jsem psal já. Nikdy jsem se nezeptal, co s nimi bylo.'], [K, 'There is one signature she has not crossed out. Put your radio to the microphone. ... Let me say it myself.', 'Jeden podpis ještě neproškrtla. Přiložte vysílačku k mikrofonu. ... Ať to řeknu sám.']],
   wrong: [['?', '(the loudspeakers howl; that is not her)', '(amplióny zavyjí; to není ona)']],
 };
 
@@ -717,16 +718,23 @@ export const GOALS = [
   { c: 7, f: 'marshOut', z: 'marsh', t: ['Get out through the culvert and cross the frozen retting pond, lantern to lantern.', 'Uteč kanálem a přejdi zamrzlé močidlo, od lucerny k lucerně.'] },
   { c: 8, f: 'linexOff', z: 'trafo', t: ['Cut the LINEX feeder at the transformer station.', 'Odpoj v trafostanici přívod LINEX.'] },
   { c: 8, f: 'ampOn', z: 'mnv', t: ['Broadcasting room (ROZHLAS) in the committee building: start the amplifier.', 'Rozhlasová ústředna na MNV: zapni zesilovač.'] },
-  { c: 8, f: 'ending', z: 'mnv', t: ['Say her name. Or sign.', 'Řekni její jméno. Nebo podepiš.'] },
+  { c: 8, f: 'ending', z: 'mnv', t: ['Say her name. Or sign.', 'Řekni její jméno. Nebo podepiš.'], alt: [F => F.crewsKnown, ['Say her name. Or sign. Or let him say it.', 'Řekni její jméno. Nebo podepiš. Nebo to nech říct jeho.']] },
 ];
 
+// what the foreman says to the whole village, if somebody lets him
+export const SPEECH = [
+  ['This is Jan Kolář. Foreman, shift C.', 'Tady Jan Kolář. Mistr, směna C.'],
+  ['On New Year\'s Eve of sixty-eight I locked dryer number three. There was a child inside. I heard her knocking.', 'Na Silvestra v osmašedesátém jsem zamkl sušárnu číslo tři. Uvnitř bylo dítě. Slyšel jsem ji klepat.'],
+  ['They asked me if anyone was there. I said no. And then I signed it.', 'Zeptali se mě, jestli tam někdo je. Řekl jsem, že ne. A pak jsem to podepsal.'],
+  ['Her name was Anežka Vránová. She was nine years old. There was someone there.', 'Jmenovala se Anežka Vránová. Bylo jí devět let. Byl tam někdo.'],
+];
 export const ENDINGS = {
   name: [
     ['It is midnight. All over the country people are standing by cold radiators with a glass in their hand, and the radio plays the anthem.', 'Je půlnoc. Po celé zemi stojí lidé u studených radiátorů se skleničkou v ruce a rozhlas hraje hymnu.'],
     ['In Hluchov the loudspeakers say a name instead.', 'V Hluchově řeknou amplióny místo toho jméno.'],
     ['Anežka Vránová. Born on the third of March 1959. House number seventeen.', 'Anežka Vránová. Narozena třetího března 1959. Číslo popisné sedmnáct.'],
     ['In the square forty figures turn round, one after another, and for the first time in ten years look in the right direction.', 'Na návsi se čtyřicet postav jedna po druhé otočí a poprvé po deseti letech se dívají správným směrem.'],
-    ['Somebody stops spinning.', 'Někdo přestane příst.'],
+    ['Somebody stops spinning.', 'A někdo přestane příst.'],
     ['In the morning the plough finds you by the linden. The driver says there has never been a village here. You give him the name. You make him write it down.', 'Ráno vás u lípy najde pluh. Řidič tvrdí, že tu nikdy žádná ves nebyla. Řeknete mu to jméno. A počkáte, až si ho zapíše.'],
   ],
   nameSecret: [['You hand him twelve leaflets, folded in three. He reads one. He looks at the road for a while. Then he puts it inside his coat, on the left side.', 'Podáte mu dvanáct letáků přeložených natřikrát. Jeden si přečte. Chvíli se dívá na silnici. Pak si ho strčí pod kabát, na levou stranu.']],
@@ -737,6 +745,14 @@ export const ENDINGS = {
     ['Sometimes at night there is a noise in the pipes. Three short, and a pause.', 'Někdy v noci se ozve něco v trubkách. Třikrát krátce a pauza.'],
     ['Air in the ducts, you say, to nobody.', 'Vzduch v kanálech, řekneš do prázdna.'],
     ['31 December 1979. The phone rings. An old man needs a crew for Hluchov. Behind the stove, somebody begins to spin.', '31. prosince 1979. Zvoní telefon. Starý muž potřebuje četu do Hluchova. Za kamny začne někdo příst.'],
+  ],
+  voice: [
+    ['It is midnight. The loudspeakers crackle, and an old man says his own name first.', 'Je půlnoc. V ampliónech zapraská a starý muž řekne nejdřív vlastní jméno.'],
+    ['In the square forty mouths open and say it with him. They have known the words for ten years.', 'Na návsi se otevře čtyřicet úst a říkají to s ním. Ta slova znají deset let.'],
+    ['The red thread reaches the last signature and stops. Then somebody, very carefully, begins to wind it back.', 'Červená nit dojde k poslednímu podpisu a zastaví se. Pak ji někdo velmi opatrně začne namotávat zpátky.'],
+    ['Far away, a night dispatcher takes off his headphones. There is a car in the yard, and steps on the stairs. He puts on his good coat and unlocks the door for them.', 'Daleko odtud si noční dispečer sundá sluchátka. Na dvoře stojí auto a na schodech jsou slyšet kroky. Oblékne si sváteční kabát a odemkne jim.'],
+    ['On the road out of the village stand three old vans, one behind the other. Somebody has brushed the snow off the windscreens.', 'Na silnici z vesnice stojí tři staré dodávky, jedna za druhou. Někdo jim ometl sníh z předních skel.'],
+    ['A year later, on New Year\'s Eve, the phone does not ring. You stay up anyway. At midnight you knock on the pipe, three times. And somewhere in the building, somebody knocks back.', 'O rok později na Silvestra telefon nezazvoní. Stejně nejdeš spát. O půlnoci třikrát zaklepeš na trubku. A někde v domě někdo zaklepe zpátky.'],
   ],
 };
 TALK.stoveTip = [[K, 'Good, you have fire. There is a time clock by every stove in that village. Punch in. If something happens, that is where I will start looking for you.', 'Dobře, máte oheň. U každých kamen v té vsi visí píchačky. Píchněte si. Kdyby se něco stalo, tam vás začnu hledat.']];

@@ -81,7 +81,7 @@ export class Builder {
   }
   // Every mesh carries two levels of detail in one index buffer: [far only | both | near only]. Far = first two parts, near = last two.
   // `min` is the thickness in metres below which a part disappears in the far one. With `cell` the result is cut into square blocks that own their vertices.
-  build(light, base, cell = 0, min = .16) { // light(x,y,z,nx,ny,nz) -> fills [ar,ag,ab,pr,pg,pb]
+  build(light, base, cell = 0, min = .16, moves = false) { // light(x,y,z,nx,ny,nz) -> fills [ar,ag,ab,pr,pg,pb]
     const g = new THREE.Group(), L = [0, 0, 0, 0, 0, 0], v = V(), n = V(), blocks = new Map(); g.userData.blocks = [];
     for (const [t, q] of this.b) {
       const cnt = q.p.length / 3, la = new Float32Array(cnt * 3), lp = new Float32Array(cnt * 3);
@@ -101,7 +101,7 @@ export class Builder {
         const src = l.flat(), map = new Map(), idx = src.map(i => { let j = map.get(i); if (j === undefined) map.set(i, j = map.size); return j; }), pick = (a, w) => { const o = new Float32Array(map.size * w); let j = 0; for (const i of map.keys()) for (let u = 0; u < w; u++) o[j++] = a[i * w + u]; return new THREE.BufferAttribute(o, w); };
         const e = new THREE.BufferGeometry(); for (const [name, a, w] of [['position', q.p, 3], ['normal', q.n, 3], ['uv', q.u, 2], ['tint', q.c, 3], ...(light ? [['la', la, 3], ['lp', lp, 3]] : [])]) e.setAttribute(name, pick(a, w)); e.setIndex(idx); e.computeBoundingBox(); e.computeBoundingSphere();
         const lo = l[0].length, both = l[1].length; e.userData.lod = [[lo, idx.length - lo], [0, lo + both]]; e.setDrawRange(lo, idx.length - lo);
-        const mesh = new THREE.Mesh(e, light ? worldMat(t) : null); mesh.userData.tex = t; mesh.castShadow = mesh.receiveShadow = true; mesh.visible = idx.length > lo;
+        const mesh = new THREE.Mesh(e, light ? worldMat(t, moves) : null); mesh.userData.tex = t; mesh.castShadow = mesh.receiveShadow = true; mesh.visible = idx.length > lo;
         if (!cell) { g.add(mesh); continue; } let B = blocks.get(k); if (!B) { blocks.set(k, B = { g: new THREE.Group(), box: new THREE.Box3(), on: false, live: false, far: 0 }); B.g.visible = false; g.add(B.g); g.userData.blocks.push(B); } B.g.add(mesh); B.box.union(e.boundingBox);
       }
     }
@@ -210,7 +210,7 @@ export class Zone {
     const w = this.b.build(this.light, null, 14); this.group.add(w); this.blocks = w.userData.blocks; this.b = null; if (this.outdoor && this.lamps.length) this.group.add(this.halos = makeHalos(this.lamps));
     for (const d of this.dyns) {
       const b = new Builder(); d.fn(b); const o = new THREE.Group(); o.position.set(d.at.x, d.at.y, d.at.z); o.rotation.y = d.at.ry; o.updateMatrix();
-      o.add(b.build(this.light, o.matrix)); if (d.noshadow) o.traverse(m => m.castShadow = false); d.obj = o; this.group.add(o);
+      o.add(b.build(this.light, o.matrix, 0, .16, true)); if (d.noshadow) o.traverse(m => m.castShadow = false); d.obj = o; this.group.add(o);
     }
     this.hash(); this.nav(); return this;
   }

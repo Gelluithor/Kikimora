@@ -85,6 +85,6 @@ export class Game {
     const z = b[o]; this.mon.k = z === 255 ? null : { zone: this.zids[z], st: b[o + 1], x: v.getInt16(o + 2, true) / 200, z: v.getInt16(o + 4, true) / 200, yaw: v.getInt16(o + 6, true) / 10000, sp: b[o + 8] / 20 }; o += 9; const nz = b[o++]; this.mon.w = {}; for (let i = 0; i < nz; i++) { const zi = this.zids[b[o++]], c = b[o++], a = []; for (let j = 0; j < c; j++) { a.push({ x: v.getInt16(o, true) / 200, z: v.getInt16(o + 2, true) / 200, yaw: b[o + 4] / 255 * 6.2832 - Math.PI, k: b[o + 5] / 255, on: b[o + 6] }); o += 7; } this.mon.w[zi] = a; }
   }
   monsters() { return this.net.host ? { k: this.dir.k && !this.dir.k.follow ? this.dir.k : null, w: this.dir.w } : this.mon; }
-  goal() { if (!(this.f.ch >= 1)) return null; const opt = ['pubIn', 'doc:guests', 'mnvIn', 'schoolIn', 'doc:hook', 'doc:cert']; for (let i = 0; i < GOALS.length; i++) { const g = GOALS[i]; if (this.f[g.f]) continue; if (opt.includes(g.f) && GOALS.slice(i + 1).some(n => this.f[n.f])) continue; return g; } return null; }
+  goal() { if (!(this.f.ch >= 1)) return null; const opt = ['pubIn', 'doc:guests', 'mnvIn', 'schoolIn', 'doc:hook', 'doc:cert']; for (let i = 0; i < GOALS.length; i++) { const g = GOALS[i]; if (this.f[g.f]) continue; if (opt.includes(g.f) && GOALS.slice(i + 1).some(n => this.f[n.f])) continue; return g.alt && g.alt[0](this.f) ? { ...g, t: g.alt[1] } : g; } return null; }
 }
 export { KS };
