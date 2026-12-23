@@ -131,6 +131,8 @@ export class Audio {
   }
   setVol() { if (!this.ctx) return; this.master.gain.value = this.vol.master; this.mus.gain.value = this.vol.music * .8; this.sfx.gain.value = this.vol.sfx; this.vox.gain.value = this.vol.voice ?? 1; this.talk.gain.value = this.vol.talk ?? 1; }
   resume() { if (this.ctx && this.ctx.state !== 'running') this.ctx.resume(); }
+  // everything of the music goes down to v, for scenes that should be silent
+  hold(v) { if (this.ctx) { this.duck.gain.cancelScheduledValues(this.ctx.currentTime); this.duck.gain.setTargetAtTime(v, this.ctx.currentTime, v < 1 ? .15 : .7); } }
   listen(x, y, z, yaw) { this.ear = { x, y, z }; const l = this.ctx.listener, fx = -Math.sin(yaw), fz = -Math.cos(yaw), t = this.ctx.currentTime; if (l.positionX) { l.positionX.setTargetAtTime(x, t, .03); l.positionY.setTargetAtTime(y, t, .03); l.positionZ.setTargetAtTime(z, t, .03); l.forwardX.setTargetAtTime(fx, t, .03); l.forwardZ.setTargetAtTime(fz, t, .03); l.forwardY.value = 0; l.upY.value = 1; } else { l.setPosition(x, y, z); l.setOrientation(fx, 0, fz, 0, 1, 0); } }
   chain(o) { // {x,z,y,vol,ref,verb,cut}
     const c = this.ctx, g = c.createGain(); g.gain.value = o.vol ?? 1; let out = g; const n = { g }; if (o.cut) { n.f = c.createBiquadFilter(); n.f.type = 'lowpass'; n.f.frequency.value = o.cut; g.connect(n.f); out = n.f; }
