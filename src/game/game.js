@@ -31,22 +31,23 @@ export class Game {
   noise(zone, x, z, r, pid) { this.dir.noise(zone, x, z, r, pid); }
   later(s, fn) { this.timers.push({ s, fn, z: this._z }); }
   chapter(n) { if ((this.f.ch || 0) >= n) return; this.set('ch', n); this.emit({ t: 'chapter', n }); }
-  save(manual) { const p = this._who || this.players.get(1); if (!p || !p.zone) return; const at = { zone: p.zone, x: p.x, z: p.z, yaw: p.yaw }; this.checkpoint = { f: { ...this.f }, at }; try { localStorage.setItem(SAVE, JSON.stringify({ f: this.f, at, diff: this.diff, when: Date.now() })); } catch { } this.emit({ t: 'saved', manual: manual ? 1 : 0 }); if (manual) this.sfx('punch', p.x, p.z); }
+  save(manual) { // the clock takes one card at a time
+    const now = performance.now(); if (manual && now - (this.punched ?? -1e9) < 8000) return; if (manual) this.punched = now; const p = this._who || this.players.get(1); if (!p || !p.zone) return; const at = { zone: p.zone, x: p.x, z: p.z, yaw: p.yaw }; this.checkpoint = { f: { ...this.f }, at }; try { localStorage.setItem(SAVE, JSON.stringify({ f: this.f, at, diff: this.diff, when: Date.now() })); } catch { } this.emit({ t: 'saved', manual: manual ? 1 : 0 }); if (manual) this.sfx('punch', p.x, p.z); }
 
   find(key) { const [z, id] = key.split('/'), Z = this.zones[z]; return [Z, Z && Z.uses.find(u => u.id === id)]; }
   static check(u, F) { if (u.when && !u.when(F)) return { no: 1 }; if (u.door && F[u.door.flag]) return {}; const l = u.lockIf && u.lockIf(F); if (l) return { tip: l }; if (u.need && !F['i:' + u.need]) return { tip: u.lockMsg }; return {}; }
   use(pid, key, arg) {
-    const p = this.players.get(pid); if (!p || p.down > 0 || this.over) return; const [Z, u] = this.find(key); if (!u || p.zone !== Z.id || dist2(p.x, p.z, u.x, u.z) > (u.r || 2.1) + 1.6) return; const c = Game.check(u, this.f); if (c.no) return; this._z = Z.id; this._who = p;
+    const p = this.players.get(pid); if (!p || p.down > 0 || this.over) return; const [Z, u] = this.find(key); if (!u || p.zone !== Z.id || dist2(p.x, p.z, u.x, u.z) > (u.r || 2.1) + 1.6) return; if (u.to && p.loading) return; const c = Game.check(u, this.f); if (c.no) return; this._z = Z.id; this._who = p;
     if (c.tip) { this.sfx('locked', u.x, u.z); return this.emit({ t: 'tip', m: c.tip }, pid); }
     if (u.need && !this.f['used:' + key]) { this.set('used:' + key); }
     if (u.act) u.act(this, pid, arg);
     if (u.door && !u.act) { const F = this.f, D = u.door; if (F[D.flag] && [...this.players.values()].some(q => q.zone === Z.id && Math.abs(q.x - D.cx) < (D.n ? (D.w || 1) / 2 + .3 : .42) && Math.abs(q.z - D.cz) < (D.n ? .42 : (D.w || 1) / 2 + .3))) return; this.set(D.flag, F[D.flag] ? 0 : 1); this.sfx(F[D.flag] ? 'door' : 'doorshut', D.cx, D.cz); this.noise(Z.id, D.cx, D.cz, p.crouch ? 2 : 5.5); }
-    if (u.to) { p.lastExit = { x: u.x, z: u.z, spawn: u.to.spawn }; this.emit({ t: 'goto', zone: u.to.zone, spawn: u.to.spawn, snd: u.surface }, pid); }
+    if (u.to) { const now = performance.now(); if (p.loading || now - (p.went ?? -1e9) < 1200) return; p.went = now; p.lastExit = { x: u.x, z: u.z, spawn: u.to.spawn }; this.emit({ t: 'goto', zone: u.to.zone, spawn: u.to.spawn, snd: u.surface }, pid); }
     this._who = null;
   }
   grab(p, by) {
     if (p.down > 0 || p.safeT > 0 || this.over) return; this.emit({ t: 'fx', n: 'grab', a: { id: p.id, by } }); this.sfxAt(p.zone, 'grab', p.x, p.z); const k = this.dir.k;
-    if ((this.f['n:blade'] || 0) > 0) { this.inc('n:blade', -1); p.safeT = 3.5; p.hidden = 0; this.emit({ t: 'fx', n: 'cutfree', a: { id: p.id } }); if (by === 'k' && k) this.dir.set(k, KS.STUN, [5, 3.5, 2.5][this.diff]), k.cut = 1; return; }
+    if ((this.f['n:blade'] || 0) > 0) { this.inc('n:blade', -1); p.safeT = 3.5; p.hidden = 0; this.emit({ t: 'fx', n: 'cutfree', a: { id: p.id } }); if (by === 'k' && k) this.dir.set(k, KS.STUN, [10, 8, 6][this.diff]), k.t = [10, 8, 6][this.diff], k.cut = 1; return; }
     this.down(p); if (by === 'k' && k) { this.dir.set(k, KS.BACK, 40); k.grace = 9; }
   }
   down(p) { if (p.down > 0) return; p.down = this.solo ? 3 : [80, 60, 45][this.diff]; this.emit({ t: 'down', id: p.id, s: p.down }); this.checkOver(); }
@@ -85,6 +86,8 @@ export class Game {
     const z = b[o]; this.mon.k = z === 255 ? null : { zone: this.zids[z], st: b[o + 1], x: v.getInt16(o + 2, true) / 200, z: v.getInt16(o + 4, true) / 200, yaw: v.getInt16(o + 6, true) / 10000, sp: b[o + 8] / 20 }; o += 9; const nz = b[o++]; this.mon.w = {}; for (let i = 0; i < nz; i++) { const zi = this.zids[b[o++]], c = b[o++], a = []; for (let j = 0; j < c; j++) { a.push({ x: v.getInt16(o, true) / 200, z: v.getInt16(o + 2, true) / 200, yaw: b[o + 4] / 255 * 6.2832 - Math.PI, k: b[o + 5] / 255, on: b[o + 6] }); o += 7; } this.mon.w[zi] = a; }
   }
   monsters() { return this.net.host ? { k: this.dir.k && !this.dir.k.follow ? this.dir.k : null, w: this.dir.w } : this.mon; }
-  goal() { if (!(this.f.ch >= 1)) return null; const opt = ['pubIn', 'doc:guests', 'mnvIn', 'schoolIn', 'doc:hook', 'doc:cert', 'marshIn']; for (let i = 0; i < GOALS.length; i++) { const g = GOALS[i]; if (this.f[g.f]) continue; if (opt.includes(g.f) && GOALS.slice(i + 1).some(n => this.f[n.f])) continue; return g.alt && g.alt[0](this.f) ? { ...g, t: g.alt[1] } : g; } return null; }
+  goal() { if (!(this.f.ch >= 1)) return null; // what can be walked past; and whatever belongs to an earlier part of the night than something already done is over
+    const opt = ['orderRead', 'stove:fire', 'pubIn', 'doc:guests', 'phone1', 'mnvIn', 'schoolIn', 'doc:hook', 'cubby', 'doc:cert', 'marshIn'], F = this.f, gate = ['power', 'mnvOut', 'slides', 'seal', 'punch', 'liftDown', 'doc:cert', 'i:kRadio', 'marshIn', 'marshOut']; let last = 0, from = 0; GOALS.forEach((g, i) => { if (F[g.f]) { last = Math.max(last, g.c); if (gate.includes(g.f)) from = i + 1; } });
+    for (let i = from; i < GOALS.length; i++) { const g = GOALS[i]; if (F[g.f] || g.c < last) continue; if (opt.includes(g.f) && GOALS.slice(i + 1).some(n => F[n.f])) continue; return g.alt && g.alt[0](F) ? { ...g, t: g.alt[1] } : g; } return null; }
 }
 export { KS };

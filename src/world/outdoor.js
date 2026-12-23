@@ -24,7 +24,7 @@ export function road() {
   let pv = null; for (let q = 126; q > 4; q -= 20) { const x = cx(q) + 3.3; prop.pole(z, x, q, .1); if (pv) prop.wires(z, pv[0], pv[1], x, q); pv = [x, q]; }
   // the crew van, nose in the drift, hazard light still alive
   prop.van(z, cx(121) - .4, 121, Math.PI + .18); prop.mound(z, cx(118) - .5, 118.2, 1.6, .8);
-  const vx = cx(121) - .4; z.lamp(vx, 1, 118.3, [1, .8, .5], 1.3, 8, false); z.lamp(vx + 1.2, 1.2, 124, [1, .3, .1], .8, 5, false);
+  const vx = cx(121) - .4; z.lamp(vx, 1, 118.3, [1, .8, .5], 1.3, 8, false); z.lamp(vx + 1.2, 1.2, 124, [1, .3, .1], .8, 5, false).halo = false;
   z.b.box('glow', vx - .55, .6, 118.94, .2, .2, .04, { tint: [1, .85, .6], lit: 1.4 });
   z.b.box('metalR', vx + 1.6, 0, 123.6, .5, .3, .3); z.b.box('metalR', vx + 1.6, .3, 123.6, .06, .06, .2);
   z.spawn('start', vx + 2.2, 124.6, .35); z.spawn('fromVillage', cx(8), 8, Math.PI);
@@ -85,7 +85,7 @@ export function village() {
   // mill
   prop.house(z, 55, 7, 38, 14, { fac: 'brick', h: 11, rows: 3, roof: 0, lit: 0, door: 0, doorT: 'metaldoorR', front: false }); z.b.cyl('brickD', 68, 0, 3, 1.7, 1.1, 30, 9); z.b.card(sign('LINEX', { w: 256, h: 64, bg: '#1d1f1f', fg: '#d8cfae', border: null }), 55, 6.6, 14.1, 9, 2.2, 0); z.b.card(sign('n. p. ZÁVOD 04 HLUCHOV · PLNÍME PLÁN 5. PĚTILETKY', { w: 256, h: 20, bg: '#7a1f1a', fg: '#eadfc4', border: null }), 55, 3.6, 14.1, 11, .7, 0);
   [38.2, 41.4, 44.6, 47.8, 62.2, 65.4, 68.6, 71.8].forEach((x, i) => [1, 4, 7.4].forEach((y, j) => { const on = j && (i * 3 + j) % 5 < 2; z.b.card(on ? 'winLit' : 'win', x, y, 14.08, 1.6, 1.8, 0, on ? { lit: .7, tint: [1, .8, .7] } : { lit: .16 }); })); // clear of both signs
-  z.lamp(55, 4, 17, [1, .45, .25], 1.2, 10, false); prop.fence(z, 36, 17, 51, 17, { h: 1.7 }); prop.fence(z, 59, 17, 74, 17, { h: 1.7 });
+  z.lamp(55, 4, 17, [1, .45, .25], 1.2, 10, false).halo = false; prop.fence(z, 36, 17, 51, 17, { h: 1.7 }); prop.fence(z, 59, 17, 74, 17, { h: 1.7 });
   z.b.board(sign('SE SOVĚTSKÝM SVAZEM NA VĚČNÉ ČASY\nA NIKDY JINAK', { w: 256, h: 48, bg: '#9c2a22', fg: '#efe5c8', border: null }), 45, 1.85, 17.3, 7, 1.3, 0, { d: .06 }); for (const q of [41.9, 45, 48.1]) { z.b.box('woodD', q, 0, 17.2, .12, 3.3, .12); z.b.limb('woodD', [q, 1.7, 17.15], [q, 0, 16.3], .045, .045, 4); } z.b.box('snow', 45, 3.15, 17.28, 7.05, .06, .14);
   // homes
   [[41, 92, 9, 7, HP, 'facA', 4], [69.5, 97, 9, 7, -HP, 'facD', 11], [20, 72, 9, 7, HP, 'facC', 23], [18, 50, 8, 7, HP, 'facA', 31], [88, 44, 9, 7, -HP, 'facB', 9], [45, 33, 8, 6, 0, 'facC', 26], [18, 90, 9, 7, HP, 'facB', 5], [92, 92, 9, 7, Math.PI, 'facA', 14], [61, 28, 7, 6, -HP, 'facD', 28]].forEach(([x, y, w, d, ry, fac, num]) => prop.house(z, x, y, w, d, { ry, fac, num, lit: .3, roof: 2.6 + R() }));
@@ -95,7 +95,7 @@ export function village() {
   z.b.box('woodD', 47, 0, 63.93, .12, 2.06, .12); z.b.box('woodD', 47, 0, 66.47, .12, 2.06, .12); z.b.box('snow', 47, 2, 65.2, .2, .07, 2.42); z.b.box('wood', 47, .8, 65.2, .08, 1.2, 2.5); z.solid(47, 65.2, .2, 2.5, { h: 2 });
   z.b.card(sign('ZVEME VÁS\nNA SILVESTRA\nHostinec U Lípy\n31. 12. v 18 h', { w: 96, h: 128 }), 47.06, .9, 64.6, .75, 1, HP); z.b.card(sign('UHELNÉ\nPRÁZDNINY\nškoly uzavřeny', { w: 96, h: 96, bg: '#a9a287' }), 47.06, 1.05, 65.6, .7, .7, HP);
   z.look('board', 47.1, 1.4, 65.2, 'NEW YEAR\'S EVE AT THE PUB, 18:00. COAL HOLIDAYS, SCHOOLS CLOSED. And under the glass a sheet with 41 thumbprints and no text at all.', 'Silvestr v hospodě, uhelné prázdniny. A pod sklem list se 41 otisky palců a bez jediného slova.');
-  prop.phonebooth(z, 63, 67.5, Math.PI / 1); z.fuse('booth', 63.25, 1.32, 67.9, { r: 2.4 });
+  prop.phonebooth(z, 63, 67.5, Math.PI / 1); z.fuse('booth', 63.3, 1.045, 67.87, { r: 1.9 }); z.look('booth', 62.8, 1.55, 67.95, 'The receiver is warm. No dialling tone, only somebody breathing in, as if about to speak.', 'Sluchátko je teplé. Oznamovací tón žádný, jen se někdo nadechne, jako by chtěl promluvit.', { r: 1.3, when: F => !!F['fuse:booth'] });
   z.b.box('metalB', 50, 0, 93, .08, 2.4, .08); z.b.board(sign('ČSAD\nHLUCHOV\nnáves', { w: 64, h: 64, bg: '#c9b23a' }), 50, 1.8, 93.065, .55, .55, 0, { back: 'metal' }); z.look('bus', 50, 1.6, 93, 'The timetable ends on 31 December 1968. After that somebody has carefully ruled the empty lines.', 'Jízdní řád končí 31. prosince 1968. Pak někdo pečlivě nalinkoval prázdné řádky.');
   // lamps and loudspeakers
   [[51, 100, HP], [59, 86, -HP], [50.6, 76, HP], [45, 57, HP], [65.6, 62, -HP], [59, 45, -HP], [44, 41, HP], [80, 72.4, Math.PI], [60, 24, -HP], [80, 33, .8], [50.5, 26, HP]].forEach(([x, y, a], i) => { prop.lamppost(z, x, y, a, { dead: i === 9 }); if (i % 2 === 1) prop.speaker(z, x, y, 3.6, a + .7); });
@@ -120,7 +120,7 @@ export function village() {
   z.spawn('road', 55, 103, 0); z.spawn('fire', 43, 69.8, -HP); z.spawn('pub', 69, 58, HP); z.spawn('mnv', 40, 54, -HP); z.spawn('trafo', 92, 67.6, Math.PI); z.spawn('school', 30, 34.6, Math.PI); z.spawn('house', 95, 23.6, Math.PI); z.spawn('mill', 55, 16, Math.PI); z.spawn('marsh', 104, 84, HP);
   z.trigger('t-village', 55, 98, 12, 6, g => { g.say('village'); g.save(); });
   z.trigger('t-dog', 55, 78, 16, 3, g => g.fx('glimpse', { zone: 'village', x: 57, z: 63.5, t: 3.2, far: 1 }));
-  z.leaflet(1, 63.1, .14, 68.2); z.leaflet(2, 74.7, .1, 39.9);
+  z.leaflet(1, 62.75, .06, 67.75); z.leaflet(2, 74.7, .1, 39.9);
   // ch8: the forty
   const r2 = rng('forty'); for (let i = 0; i < 26; i++) { const a = i / 26 * 6.28 + r2() * .1, d = 6.5 + (i % 3) * 3.1 + r2(); z.witnesses.push({ x: 55 + Math.cos(a) * d, z: 58 + Math.sin(a) * d, ry: r2() * 6, when: F => F.marshOut && F.linexOff && !F.ending, leash: 24 }); }
   z.kiki = { when: F => (F.phone1 && !F.seal) || (F.marshOut && !F.ampOn), spin: [30, 55], lvl: 0 }; z.nests = [{ x: 36, z: 63.8 }, { x: 84, z: 60 }, { x: 60, z: 36 }, { x: 80, z: 91 }]; z.steps([[55, 90], [55, 72], [47, 60], [62, 52], [84, 70.5], [55, 40], [55, 24], [34, 36], [76, 42], [92, 68]]);

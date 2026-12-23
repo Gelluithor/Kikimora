@@ -1,9 +1,11 @@
 import * as THREE from 'three/webgpu';
+import { abs, dot, float, normalize, normalView, positionView, sin, smoothstep, time, vec3, vec4 } from 'three/tsl';
 import { Builder, setLod } from '../world/kit.js';
 import { dynMat } from '../core/gfx.js';
 import { kikiParts, woundBody, woundArm, HELMET, avatarParts } from './bodies.js';
 import { clamp, angDiff, dist2, damp, lerp } from '../core/util.js';
 
+let gm = null; const ghostMat = () => { if (gm) return gm; const m = gm = new THREE.MeshBasicNodeMaterial(), rim = float(1).sub(abs(dot(normalize(normalView), normalize(positionView.negate())))); m.colorNode = vec4(vec3(1, .62, .22).mul(sin(time.mul(3.2)).mul(.18).add(.82)), smoothstep(.38, .92, rim).mul(.95).add(.06)); m.transparent = true; m.depthTest = m.depthWrite = false; m.fog = false; return m; };
 // ---------- rig: named pivots, each with its own little mesh
 export class Rig {
   constructor(parts, glow = {}) {
@@ -13,6 +15,8 @@ export class Rig {
       (d.in ? this.p[d.in] : this.root).add(g); this.p[n] = g;
     }
   }
+  // the same figure as a glowing edge that shows through walls
+  ghost(part) { const g = this.gh = new THREE.Group(); this.p[part].traverse(o => { if (o.isMesh) { const m = new THREE.Mesh(o.geometry, ghostMat()); m.renderOrder = 50; m.castShadow = m.receiveShadow = false; m.frustumCulled = false; g.add(m); } }); g.visible = false; return g; }
   far(k) { if (k !== this._far) { this._far = k; setLod(this.root, k); } }
   light(c) { this.amb.setRGB(c[0], c[1], c[2]); }
 }
@@ -24,13 +28,16 @@ export class KikiModel extends Rig {
     const w = t * (st === 3 ? 13 : speed > .3 ? 6.4 : 0), run = st === 3;
     if (st === 0) { // spinning
       p.hips.position.y = .62; p.torso.rotation.set(.18 + s(t * 2) * .03, s(t) * .05, 0); p.neck.rotation.x = .3; p.head.rotation.set(.12, s(t * .7) * .12, .08);
-      p.legL.position.y = p.legR.position.y = .6; p.legL.rotation.set(-1.25, .25, 0); p.legR.rotation.set(-1.25 + s(t * 6) * .12, -.25, 0); p.shinL.rotation.x = 1.5; p.shinR.rotation.x = 1.5 - s(t * 6) * .12; p.armR.rotation.set(-1.0 + s(t * 6) * .2, 0, .1); p.foreR.rotation.x = -.9; p.armL.rotation.set(-1.25, 0, -.1); p.foreL.rotation.x = -.7 + s(t * 3) * .15; return;
+      p.legL.position.y = p.legR.position.y = .6; p.legL.rotation.set(-1.25, .25, 0); p.legR.rotation.set(-1.25 + s(t * 6) * .12, -.25, 0); p.shinL.rotation.x = 1.5; p.shinR.rotation.x = 1.5 - s(t * 6) * .12; /* elbows back, hands at the wheel: nothing of her reaches past it */ p.armR.rotation.set(.22 + s(t * 6) * .14, 0, -.12); p.foreR.rotation.set(-1.8 - s(t * 6) * .16, 0, .1); p.handR.rotation.x = .5 + s(t * 6) * .3; p.armL.rotation.set(.1, 0, .12); p.foreL.rotation.set(-1.95 + s(t * 3) * .14, 0, -.12); p.handL.rotation.x = .75 + s(t * 3) * .25; return;
+    }
+    p.foreL.rotation.y = p.foreR.rotation.y = p.foreL.rotation.z = p.foreR.rotation.z = 0;
+    if (st === 5) { // cut: she is down on her haunches, holds her face and shakes. She does not go anywhere
+      p.hips.position.y = .56 + j() * .012; p.legL.position.y = p.legR.position.y = .54; p.torso.rotation.set(.78 + j() * .05, j() * .06, j() * .04); p.neck.rotation.x = .35; p.head.rotation.set(.3, j() * .3, j() * .25); for (const [L, S, y] of [['legL', 'shinL', .3], ['legR', 'shinR', -.3]]) { p[L].rotation.set(-1.75, y, 0); p[S].rotation.x = 2.2; } p.armL.rotation.set(-1.0 + j() * .1, 0, .2); p.armR.rotation.set(-1.0 + j() * .1, 0, -.2); p.foreL.rotation.set(-2.25 + j() * .12, 0, -.3); p.foreR.rotation.set(-2.25 + j() * .12, 0, .3); p.handL.rotation.x = p.handR.rotation.x = -.5 + j() * .3; return;
     }
     p.hips.position.y = 1.12 + (run ? Math.abs(s(w)) * .09 : Math.abs(s(w)) * .03) - (run ? .1 : 0); p.legL.position.y = p.legR.position.y = p.hips.position.y - .02;
     p.torso.rotation.set(run ? .72 : .3 + s(t * 1.3) * .04, s(w) * .12, s(w * .5) * .05); p.neck.rotation.x = run ? -.35 : .05; p.head.rotation.set(run ? -.3 : -.12, st === 4 ? s(t * 2.2) * .9 : j() * .1, (Math.random() < .07 ? 1.1 : .12) * (s(t * .7) > 0 ? 1 : -1));
     for (const [L, S, o] of [['legL', 'shinL', 0], ['legR', 'shinR', Math.PI]]) { p[L].rotation.set(s(w + o) * (run ? .95 : .5) - .22, 0, 0); p[S].rotation.x = Math.max(0, s(w + o + 1.2)) * (run ? 1.1 : .6) + .15; }
     if (run) { p.armL.rotation.set(-1.75 + s(w) * .22, 0, -.12); p.armR.rotation.set(-1.75 - s(w) * .22, 0, .12); p.foreL.rotation.x = -.3 + j() * .2; p.foreR.rotation.x = -.3 + j() * .2; p.handL.rotation.x = p.handR.rotation.x = -.5 + j() * .5; }
-    else if (st === 5) { p.armL.rotation.set(-2.6, 0, -.5); p.armR.rotation.set(-2.6, 0, .5); p.foreL.rotation.x = p.foreR.rotation.x = -1.7; }
     else { p.armL.rotation.set(-.25 + s(w) * .16, 0, .1); p.armR.rotation.set(-.35 - s(w) * .16, 0, -.1); p.foreL.rotation.x = -.35; p.foreR.rotation.x = -.6; p.handL.rotation.x = s(t * 3) * .2; p.handR.rotation.x = s(t * 3.4) * .25; }
   }
 }
@@ -47,8 +54,8 @@ export class Avatar extends Rig {
   constructor(i) { super(avatarParts(i)); this.p.cocoon.visible = false; this.ph = 0; }
   pose(P, dt, sp) {
     const p = this.p, s = Math.sin, down = P.down > 0; p.cocoon.visible = down; for (const k of ['hips', 'legL', 'legR']) p[k].visible = !down; if (down) { p.cocoon.rotation.z = s(performance.now() / 160) * .05; return; }
-    this.ph += dt * sp * 3.1; const w = this.ph, a = clamp(sp / 4, 0, 1), cr = P.crouch ? 1 : 0; this.cr = damp(this.cr || 0, cr, 10, dt); const c = this.cr;
-    p.hips.position.y = .88 - c * .34 + Math.abs(s(w)) * .04 * a; p.legL.position.y = p.legR.position.y = p.hips.position.y - .02; p.torso.rotation.set(.05 + c * .45 + a * .12, s(w) * .08, 0); p.head.rotation.x = -P.pitch * .8 - c * .3;
+    sp = Math.min(sp, 5.2); this.ph += dt * sp * 2.35; const w = this.ph, a = clamp(sp / 4, 0, 1), cr = P.crouch ? 1 : 0; this.cr = damp(this.cr || 0, cr, 10, dt); const c = this.cr;
+    p.hips.position.y = .88 - c * .34 + Math.abs(s(w)) * .04 * a; p.legL.position.y = p.legR.position.y = p.hips.position.y - .02; p.torso.rotation.set(.05 + c * .3 + a * .12, s(w) * .08, 0); p.head.rotation.x = -P.pitch * .8 - c * .34;
     p.legL.rotation.x = s(w) * .75 * a - c * 1.1; p.legR.rotation.x = -s(w) * .75 * a - c * 1.1; p.shinL.rotation.x = Math.max(0, -s(w - .7)) * a + c * 1.75; p.shinR.rotation.x = Math.max(0, s(w - .7)) * a + c * 1.75; p.armL.rotation.set(-s(w) * .6 * a - (P.crank ? 1.1 : 0), 0, .08); p.foreL.rotation.x = -.4 - (P.crank ? .6 + s(performance.now() / 60) * .2 : 0); p.armR.rotation.set((P.torch ? -.75 - P.pitch : s(w) * .6 * a), 0, -.08); p.foreR.rotation.x = P.torch ? -.8 : -.4;
   }
 }
@@ -74,9 +81,11 @@ export class Director {
       if (!here && k.alone > (live.length ? 7 : 60)) { this.k = null; this.cool = 5; } return; }
     if (this.cool > 0 || !live.length) return;
     const cand = live.map(p => p.zone).filter(z => { const Z = g.zones[z]; return Z.kiki && Z.kiki.when(F) && Z.nests.length; }); if (!cand.length) return;
-    const zone = cand[Math.random() * cand.length | 0], Z = g.zones[zone], ps = live.filter(p => p.zone === zone); let best = null, bd = -1; for (const n of Z.nests) { const d = Math.min(...ps.map(p => dist2(p.x, p.z, n.x, n.z))) + Math.random() * 5; if (d > bd) { bd = d; best = n; } }
-    this.enter(zone, best.x, best.z, KS.SPIN, Z.kiki.first || this.spinT(Z)); this.k.nest = best;
+    const zone = cand[Math.random() * cand.length | 0], Z = g.zones[zone], ps = live.filter(p => p.zone === zone); let best = null, bd = -1; for (const n of Z.nests) { if (!this.unseen(Z, n, ps, this.cool < -45 ? 6 : 8)) continue; const d = Math.min(...ps.map(p => dist2(p.x, p.z, n.x, n.z))) + Math.random() * 5; if (d > bd) { bd = d; best = n; } }
+    if (!best) return; /* everybody is looking: she waits */
+    this.enter(zone, best.x, best.z, KS.SPIN, Z.kiki.first || this.spinT(Z)); this.k.nest = best; this.k.yaw = best.ry ?? this.k.yaw;
   }
+  unseen(Z, q, ps, far = 7) { return ps.every(p => dist2(p.x, p.z, q.x, q.z) > far && !Z.los(p.x, p.z, q.x, q.z, this.g.f, 1.2)); }
   // on her rounds she walks round fires and lanterns instead of stopping short of them (if she stands in the light already she may walk out of it)
   dread(Z, k) {
     if (k.brave > 0 || this.safe(Z, k.x, k.z) || !(Z.stoves.length || Z.kiki.lantern)) return null; const N = Z.N, F = this.g.f, id = Z.stoves.map(s => s.lit(F) ? 1 : 0).join(''); if (Z._dread && Z._dread.id === id && Z._dread.N === N) return Z._dread.m;
@@ -87,7 +96,7 @@ export class Director {
   unstick(dt, live) {
     const k = this.k, Z = this.g.zones[k.zone], why = k.follow || k.st === KS.SPIN || k.st === KS.STUN || k.chk || (k.st === KS.LURED && dist2(k.x, k.z, k.lx, k.lz) < 1.2); if (why || k.ax === undefined || dist2(k.ax, k.az, k.x, k.z) > .8) { k.ax = k.x; k.az = k.z; k.at = 0; if (!why && k.moved !== undefined) k.moved += dt; if (k.moved > 3) k.jam = 0; k.brave = Math.max(0, (k.brave || 0) - dt); return; }
     k.brave = Math.max(0, (k.brave || 0) - dt); k.at += dt; if (k.at < (k.st === KS.CHASE ? 2.5 : k.jam ? 1.8 : 4.2)) return; k.at = 0; k.moved = 0; k.jam = (k.jam || 0) + 1; k.barred = 0; k.dw = null; k.pull = null;
-    if (k.jam > 1) { const c = Z.N, seen = live.some(p => p.zone === k.zone && Z.los(p.x, p.z, k.x, k.z, this.g.f)); let b = null, bd = 1e9; for (let j = 0; j < c.h; j++) for (let i = 0; i < c.w; i++) { const q = j * c.w + i, d = dist2(i / 2, j / 2, k.x, k.z); if (!c.g[q] && !c.d.has(q) && c.c[q] >= .45 && d < bd && d > .3) { bd = d; b = { x: i / 2, z: j / 2 }; } } if (!seen && k.jam > 2) b = k.nest; if (b) { k.x = b.x; k.z = b.z; } }
+    if (k.jam > 1) { const c = Z.N, seen = live.some(p => p.zone === k.zone && Z.los(p.x, p.z, k.x, k.z, this.g.f)); let b = null, bd = 1e9; for (let j = 0; j < c.h; j++) for (let i = 0; i < c.w; i++) { const q = j * c.w + i, d = dist2(i / 2, j / 2, k.x, k.z); if (!c.g[q] && !c.d.has(q) && c.c[q] >= .45 && d < bd && d > .3) { bd = d; b = { x: i / 2, z: j / 2 }; } } if (b && bd > .8 && (seen || k.jam < 5)) b = null; if (!seen && k.jam > 6 && this.unseen(Z, k.nest, live.filter(p => p.zone === k.zone))) b = k.nest; if (b) { k.x = b.x; k.z = b.z; } }
     const far = [...Z.patrol, ...Z.nests].filter(p => dist2(p.x, p.z, k.x, k.z) > 5).sort(() => Math.random() - .5); for (const p of [...far.slice(0, 5), ...far.slice(0, 2)].map((p, i) => i === Math.min(5, far.length) ? (k.brave = 9, p) : p)) { const w = Z.path(k.x, k.z, p.x, p.z, this.pass(Z), 9000, .7, this.dread(Z, k)); if (w && w.length > 4) { k.st = KS.HUNT; k.t = Math.max(14, Math.min(40, k.t)); k.chk = null; k.list = []; k.path = null; k.pt = 0; k.gx = p.x; k.gz = p.z; k.arr = 0; k.wait = 1; k.grace = Math.max(k.grace, 1); return; } }
   }
   // and she does not go back to the seat she has just left
@@ -117,18 +126,18 @@ export class Director {
     const base = [4.3, 4.6, 4.85][clamp(C.lvl, 0, 2)] + hard * .25, slow = Z.kiki.lantern ? .74 : rage ? .93 : 1;
     if (tgt && k.st !== KS.STUN && k.st !== KS.LURED) { if (k.st !== KS.CHASE) this.set(k, KS.CHASE, 99); k.tx = tgt.x; k.tz = tgt.z; k.tid = tgt.id; k.lost = 0; }
     switch (k.st) {
-      case KS.SPIN: k.sp = 0; if (heard && k.grace <= 0) { k.tx = heard.x; k.tz = heard.z; this.set(k, KS.INVEST, 12); } else if (k.t <= 0) this.set(k, KS.HUNT, 38 + Math.random() * 25); break;
-      case KS.HUNT: { if (heard) { k.tx = heard.x; k.tz = heard.z; this.set(k, KS.INVEST, 12); break; } if (k.gx === undefined || k.arr) { const near = ps[Math.random() * ps.length | 0], opt = Z.patrol.filter(p => !near || dist2(p.x, p.z, near.x, near.z) < 12); const q = (opt.length ? opt : Z.patrol)[Math.random() * (opt.length || Z.patrol.length) | 0] || k.nest; k.gx = q.x; k.gz = q.z; k.arr = 0; k.wait = 1 + Math.random() * 2; } const r = this.go(k, Z, k.gx, k.gz, 2.1 + C.lvl * .2, dt); if (r !== false) { k.wait -= dt * (r === null ? 4 : 1); if (k.wait < 0) k.arr = 1; } if (k.t <= 0) this.set(k, KS.BACK, 40); break; }
+      case KS.SPIN: k.sp = 0; { const n = k.nest, d = dist2(n.x, n.z, k.x, k.z), s = Math.min(d, dt * 1.1); if (d > .01) { k.x += (n.x - k.x) / d * s; k.z += (n.z - k.z) / d * s; } if (n.ry !== undefined) k.yaw += angDiff(k.yaw, n.ry) * Math.min(1, dt * 5); } if (heard && k.grace <= 0) { k.tx = heard.x; k.tz = heard.z; this.set(k, KS.INVEST, 12); } else if (k.t <= 0) this.set(k, KS.HUNT, 38 + Math.random() * 25); break;
+      case KS.HUNT: { if (heard) { k.tx = heard.x; k.tz = heard.z; this.set(k, KS.INVEST, 12); break; } if (k.gx === undefined || k.arr) { const near = ps[Math.random() * ps.length | 0], away = Z.patrol.filter(p => dist2(p.x, p.z, k.x, k.z) > 2.5), opt = away.filter(p => !near || dist2(p.x, p.z, near.x, near.z) < 12), l = opt.length ? opt : away; const q = l[Math.random() * l.length | 0] || k.nest; k.gx = q.x; k.gz = q.z; k.arr = 0; k.wait = 1 + Math.random() * 2; k.path = null; k.nop = false; k.pt = 0; } const r = this.go(k, Z, k.gx, k.gz, 2.1 + C.lvl * .2, dt); if (r !== false) { if (r && dist2(k.x, k.z, k.gx, k.gz) < 1) k.at = 0; /* there: she stands and listens, that is not being stuck */ k.wait -= dt * (r === null ? 4 : 1); if (k.wait < 0) k.arr = 1; } if (k.t <= 0) this.set(k, KS.BACK, 40); break; }
       case KS.INVEST: { if (heard) { k.tx = heard.x; k.tz = heard.z; k.t = Math.max(k.t, 6); } const r = this.go(k, Z, k.tx, k.tz, 3.3, dt); if (r !== false || k.t <= 0) this.set(k, KS.SEARCH, 7); break; }
-      case KS.CHASE: { const p = g.players.get(k.tid); if (!p || p.down > 0) { this.set(k, KS.BACK, 40); break; } if (p.zone !== k.zone) { if (p.lastExit && !k.follow) k.follow = { t: 2.3 + (Z.climbs && Z.climbs[p.zone] ? 1.5 : 0) + dist2(k.x, k.z, p.lastExit.x, p.lastExit.z) / 4.5, zone: p.zone, spawn: p.lastExit.spawn }; else this.set(k, KS.SEARCH, 5); break; }
+      case KS.CHASE: { const p = g.players.get(k.tid); if (!p || p.down > 0) { this.set(k, KS.BACK, 40); break; } if (p.zone !== k.zone) { if (p.lastExit && !k.follow && !ps.length) k.follow = { t: 2.3 + (Z.climbs && Z.climbs[p.zone] ? 1.5 : 0) + dist2(k.x, k.z, p.lastExit.x, p.lastExit.z) / 4.5, zone: p.zone, spawn: p.lastExit.spawn }; else this.set(k, KS.SEARCH, 5); break; }
         if (!tgt) { k.lost += dt; if (k.lost < 2.2 && !p.hidden) { k.tx = p.x; k.tz = p.z; } if (p.hidden && k.pull !== p.id && k.lost - p.hidT < [1, 1.8, 2.6][g.diff]) { k.pull = p.id; k.path = null; } if (p.hidden && k.pull === p.id) { const h = this.hideOf(Z, p); if (h) { k.tx = h.ox; k.tz = h.oz; } if (dist2(p.x, p.z, k.x, k.z) < 1.4) { this.drag(k, p); break; } } } const r = this.go(k, Z, k.tx, k.tz, base * slow, dt), d = dist2(p.x, p.z, k.x, k.z);
         if (d < 1 && !p.hidden && !p.loading && !this.safe(Z, p.x, p.z, SAFE - .3)) { k.pull = null; g.grab(p, 'k'); break; } if (k.barred > .8 || (!tgt && !p.hidden && this.safe(Z, p.x, p.z) && dist2(p.x, p.z, k.x, k.z) < 5)) { k.barred = 0; this.set(k, KS.SEARCH, 9 + hard * 3); k.list = []; break; } /* at the fire: she walks round it and waits */ if ((r === true || r === null) && !tgt || k.lost > 8) { k.pull = null; this.set(k, KS.SEARCH, 10); } break; }
       case KS.SEARCH: { if (heard) { k.tx = heard.x; k.tz = heard.z; this.set(k, KS.INVEST, 10); break; }
         if (k.chk) { const c = k.chk; k.sp = 0; c.t -= dt; k.yaw += angDiff(k.yaw, c.h.ry + Math.PI) * Math.min(1, dt * 5); if (c.t <= 0) { const q = ps.find(p => p.hidden && dist2(p.x, p.z, c.h.x, c.h.z) < .5); if (q && Math.random() < Math.max(0, (k.hot ? .28 : .07) + hard * .12)) { this.drag(k, q); break; } k.chk = null; } break; }
         if (k.list && k.list.length) { const h = k.list[0], r = this.go(k, Z, h.ox, h.oz, 2.5, dt); if (r !== false) { k.list.shift(); if (r) { k.chk = { h, t: 3, t0: 3 }; g.sfxAt(k.zone, 'clicks', k.x, k.z, .7); } } break; }
         k.st2 = (k.st2 || 0) - dt; if (k.st2 <= 0) { k.st2 = 2.4; const a = Math.random() * 6.28; k.sx = clamp((k.tx ?? k.x) + Math.cos(a) * 4, 1, Z.size[0] - 1); k.sz = clamp((k.tz ?? k.z) + Math.sin(a) * 4, 1, Z.size[1] - 1); k.path = null; k.nop = false; } this.go(k, Z, k.sx, k.sz, 2.1, dt); if (k.t <= 0) this.set(k, C.silent ? KS.HUNT : KS.BACK, 40); break; }
-      case KS.STUN: { k.sp = 0; if (k.t <= 0) { if (k.cut) { k.cut = 0; k.grace = .6; this.set(k, KS.SEARCH, 8); } else { this.set(k, KS.BACK, 40); k.grace = rage ? 1 : 4; } } break; }
-      case KS.BACK: { const r = this.go(k, Z, k.nest.x, k.nest.z, 2.9, dt); if (heard && k.grace <= 0) { k.tx = heard.x; k.tz = heard.z; this.set(k, KS.INVEST, 10); break; } if (r !== false || k.t <= 0) { this.set(k, KS.SPIN, this.spinT(Z)); k.x = k.nest.x; k.z = k.nest.z; } break; }
+      case KS.STUN: { k.sp = 0; if (k.t <= 0) { if (k.cut) { k.cut = 0; k.grace = 1.5; this.set(k, KS.SEARCH, 8); } else { this.set(k, KS.BACK, 40); k.grace = rage ? 1 : 4; } } break; }
+      case KS.BACK: { const r = this.go(k, Z, k.nest.x, k.nest.z, 2.9, dt); if (heard && k.grace <= 0) { k.tx = heard.x; k.tz = heard.z; this.set(k, KS.INVEST, 10); break; } if (dist2(k.x, k.z, k.nest.x, k.nest.z) < .85) { k.miss = 0; this.set(k, KS.SPIN, this.spinT(Z)); } else if (r === null || k.t <= 0) { /* no way to that seat: another one, and after that she just walks on */ k.miss = (k.miss || 0) + dt; if (k.miss > 1.2) { k.miss = 0; k.lap = (k.lap || 0) + 1; if (k.lap > Z.nests.length) { k.lap = 0; this.set(k, KS.HUNT, 25); } else { k.nest = this.otherNest(Z, k); k.path = null; k.nop = false; k.pt = 0; k.t = 40; } } } break; }
       case KS.LURED: { const r = this.go(k, Z, k.lx, k.lz, 3, dt); if (r) k.sp = 0; break; }
     }
   }
@@ -142,9 +151,9 @@ export class Director {
         w.on = !!w.d.when(F); if (!w.on || (w.d.wake && !w.d.wake(F))) { w.x = w.d.x; w.z = w.d.z; continue; } w.cd -= dt; let seen = false, t = null, td = 1e9;
         for (const p of ps) { const d = dist2(p.x, p.z, w.x, w.z), lit = (p.torch && p.charge > 3) || Z.power(F) > .7 || Z.outdoor || d < 1.8; if (!p.hidden) { const a = Math.abs(angDiff(p.yaw + Math.PI, Math.atan2(w.x - p.x, w.z - p.z))); if (lit && d < (p.torch && p.charge > 3 ? 17 : 10) && a < .74 && Z.los(p.x, p.z, w.x, w.z, F, 1.45)) seen = true; if (dist2(p.x, p.z, w.d.x, w.d.z) < w.d.leash && d < td && !this.safe(Z, p.x, p.z)) { td = d; t = p; } } }
         w.seen = seen; if (seen || w.cd > 0) continue; const tx = t ? t.x : w.d.x, tz = t ? t.z : w.d.z; if (!t && dist2(w.x, w.z, tx, tz) < .6) { w.k = 0; continue; }
-        w.pt -= dt; if (!w.path || w.pt < 0) { w.path = Z.path(w.x, w.z, tx, tz, this.pass(Z), 3500); w.pt = .8 + Math.random() * .5; } const n = w.path && w.path[0]; if (!n) continue; const d = dist2(n.x, n.z, w.x, w.z); if (d < .3) { w.path.shift(); continue; } const s = Math.min(d, (w.d.crew ? 1.7 : 2) * (1 + (g.diff - 1) * .2) * dt), q = { x: w.x + (n.x - w.x) / d * s, z: w.z + (n.z - w.z) / d * s }; Z.collide(q, clamp(Math.min(Z.room(n.x, n.z), Z.room(w.x, w.z)) - .03, .28, .36), F); const nx = q.x, nz = q.z;
+        w.pt -= dt; if (!w.path || w.pt < 0) { w.path = Z.path(w.x, w.z, tx, tz, this.pass(Z), 3500); w.pt = .8 + Math.random() * .5; } const n = w.path && w.path[0]; if (!n) continue; const d = dist2(n.x, n.z, w.x, w.z); if (d < .3) { w.path.shift(); continue; } const s = Math.min(d, (w.d.crew ? 1.15 : 2) * (1 + (g.diff - 1) * .2) * dt), q = { x: w.x + (n.x - w.x) / d * s, z: w.z + (n.z - w.z) / d * s }; Z.collide(q, clamp(Math.min(Z.room(n.x, n.z), Z.room(w.x, w.z)) - .03, .28, .36), F); const nx = q.x, nz = q.z;
         if (this.safe(Z, nx, nz) || A.some(o => o !== w && o.on && dist2(o.x, o.z, nx, nz) < .62 && dist2(o.x, o.z, tx, tz) < dist2(w.x, w.z, tx, tz))) continue; for (const D of Z.doors) if (!F[D.flag] && dist2(D.cx, D.cz, nx, nz) < .8) { g.set(D.flag, 1); g.sfxAt(zid, 'creak', D.cx, D.cz, .8); }
-        w.x = nx; w.z = nz; w.yaw = Math.atan2(tx - w.x, tz - w.z); w.k = t ? clamp(1.4 - td / 6, 0, 1) : 0; w.snd = (w.snd || 0) - dt; if (w.snd < 0) { w.snd = .8 + Math.random() * .5; g.sfxAt(zid, 'drag', w.x, w.z, .5); } if (t && td < .85) { g.grab(t, 'w'); w.x = w.d.x; w.z = w.d.z; w.cd = 9; w.path = null; }
+        w.x = nx; w.z = nz; w.yaw = Math.atan2(tx - w.x, tz - w.z); w.k = t ? clamp(1.4 - td / 6, 0, 1) : 0; w.snd = (w.snd || 0) - dt; if (w.snd < 0) { w.snd = .8 + Math.random() * .5; g.sfxAt(zid, 'drag', w.x, w.z, .5); } if (t && td < .85) { g.grab(t, 'w'); w.cd = w.d.crew ? 16 : 10; w.path = null; }
       }
     }
   }

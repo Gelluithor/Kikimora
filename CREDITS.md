@@ -1,6 +1,6 @@
 # Credits
 
-**Voices**: [ZONOS3-Mini](https://github.com/Zyphra) by Zyphra (weights Apache 2.0, code MIT). Computer made; no person was recorded.
+**Voices**: English: [ZONOS3-Mini](https://github.com/Zyphra) by Zyphra (weights Apache 2.0, code MIT). Czech: [Pocket TTS](https://huggingface.co/kyutai/pocket-tts) by Kyutai with the [Czech model](https://huggingface.co/vvolhejn/pocket-tts-czech) by V. Volhejn (CC BY 4.0), derived from ParCzech4Speech by ÚFAL, Charles University (CC BY 4.0); edited (cut, levelled, radio effect); the colour of the voices comes from ZONOS3-Mini. Computer made; no person was recorded.
 
 **Music**: written for this game, played on samples of [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) by Versilian Studios (CC0).
 

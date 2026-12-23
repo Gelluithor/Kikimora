@@ -24,6 +24,16 @@ const crowTex = () => paint('crowlid', 48, 48, x => { x.fillStyle = '#6e4c2a'; x
 export const meshFor = id => itemMesh[LOOK[id] || (id[0] === 'k' ? 'key' : id)] || itemMesh.box;
 
 Object.assign(Zone.prototype, {
+  // every place where she sits has its stool and its wheel. She faces the emptiest side of the room, so neither the wheel nor her elbows go into a wall
+  seats() {
+    const free = (x, z, m) => !(x < m || z < m || x > this.size[0] - m || z > this.size[1] - m) && (!this.at || [[-m, 0], [m, 0], [0, -m], [0, m]].every(([a, c]) => this.at(Math.floor(x + a), Math.floor(z + c)))) && !this.solids.some(s => x > s.x0 - m && x < s.x1 + m && z > s.z0 - m && z < s.z1 + m);
+    this.rims = []; for (const n of this.nests) {
+      let best = null; for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) for (let q = 0; q < 8; q++) { const x = n.x + i * .25, z = n.z + j * .25, a = q * Math.PI / 4, X = Math.sin(a), Y = Math.cos(a); if (!free(x, z, .52) || !free(x + X * .45, z + Y * .45, .5) || !free(x + X * .9, z + Y * .9, .47)) continue; let d = .9; while (d < 4 && free(x + X * d, z + Y * d, .3)) d += .25; const v = d - Math.hypot(i, j) * .3; if (!best || v > best.v) best = { v, x, z, ry: a }; }
+      if (!best) { n.bare = true; continue; } n.x = best.x; n.z = best.z; n.ry = best.ry; const s = Math.sin(n.ry), c = Math.cos(n.ry), wx = n.x + s * .86, wz = n.z + c * .86;
+      this.b.at(n.x - s * .04, 0, n.z - c * .04, n.ry, b => { b.cyl('woodD', 0, .44, 0, .17, .18, .045, 10, { bot: true }); for (const a of [.5, 2.6, 4.7]) b.limb('woodD', [Math.sin(a) * .17, 0, Math.cos(a) * .17], [Math.sin(a) * .1, .45, Math.cos(a) * .1], .018, .022, 5); });
+      prop.wheel(this, wx, wz, n.ry + Math.PI); const g = this.dyn({ x: wx + s * .11, y: .84, z: wz + c * .11, ry: n.ry + Math.PI }, b => prop.wheelRim(b)); this.rims.push({ n, d: g }); this.solid(wx, wz, .55, .55, { h: 1 }); this.solid(n.x, n.z, .3, .3, { h: .45 }).pl = 1;
+    }
+  },
   exit(id, x, z, label, to, o = {}) { this.use({ id, x, z, y: 1.1, r: 2.1, label, to, ...o }); },
   item(id, x, y, z, o = {}) { // unique story item
     const flag = 'i:' + id, when = o.when; this.dyn({ x, y, z, ry: o.ry || 0 }, o.mesh || meshFor(id), (m, F) => { m.visible = !F[flag] && (!when || when(F)); }, { glint: true });
@@ -44,10 +54,10 @@ Object.assign(Zone.prototype, {
   // cast-iron stove: warmth, light, sanctuary. Burning = she will not come right up to it (SAFE in monsters.js).
   stove(id, x, z, ry = 0, o = {}) {
     const flag = 'stove:' + id, lit = F => !!F[flag] || (o.lit && o.lit(F)), h = o.h || 2.8;
-    this.b.at(x, 0, z, ry, b => { for (const [a, c] of [[-.2, -.18], [.2, -.18], [.2, .18], [-.2, .18]]) b.box('metalD', a, 0, c, .05, .2, .05); b.box('metalD', 0, .2, 0, .58, .72, .5); b.box('metal', 0, .92, 0, .64, .04, .56); b.cyl('metalD', 0, .95, -.1, .07, .07, h - .95, 7, { open: true }); b.box('metal', 0, .27, .26, .32, .15, .02); b.box('metalD', 0, .33, .275, .12, .025, .02); for (const k of [-1, 1]) { b.box('metal', k * .175, .45, .26, .04, .32, .02); b.cyl('metalD', k * .16, .96, .06, .11, .11, .008, 10); b.box('metal', k * .3, .5, 0, .02, .03, .4); } for (const k of [.445, .745]) b.box('metal', 0, k, .26, .38, .035, .02); b.box('metalY', .15, .6, .28, .025, .06, .03); for (const k of [1.3, h - .3]) b.cyl('metal', 0, k, -.1, .082, .082, .05, 8); b.box('black', 0, .47, .256, .3, .27, .006); });
+    this.b.at(x, 0, z, ry, b => { for (const [a, c] of [[-.2, -.18], [.2, -.18], [.2, .18], [-.2, .18]]) b.box('metalD', a, 0, c, .05, .2, .05); b.box('metalD', 0, .2, 0, .58, .72, .5); b.box('metal', 0, .92, 0, .64, .04, .56); b.cyl('metalD', 0, .95, -.1, .07, .07, h - .95, 7, { open: true }); b.box('metal', 0, .27, .26, .32, .15, .02); b.box('metalD', 0, .33, .275, .12, .025, .02); for (const k of [-1, 1]) { b.box('metal', k * .175, .445, .26, .04, .335, .02); b.cyl('metalD', k * .16, .96, .06, .11, .11, .008, 10); b.box('metal', k * .3, .5, 0, .02, .03, .4); } for (const k of [.445, .745]) b.box('metal', 0, k, .26, .31, .035, .02); b.box('metalY', .15, .6, .28, .025, .06, .03); for (const k of [1.3, h - .3]) b.cyl('metal', 0, k, -.1, .082, .082, .05, 8); b.box('black', 0, .48, .2545, .31, .265, .005, { noao: true }); });
     const q = Math.abs(Math.round(ry / HP)) % 2; this.solid(x, z, q ? .5 : .6, q ? .6 : .5, { h: .95 });
-    const fx = x + Math.sin(ry) * .272, fz = z + Math.cos(ry) * .272;
-    this.dyn({ x: fx, y: .48, z: fz, ry }, b => b.box('glow', 0, 0, 0, .3, .26, .02, { tint: [1, .42, .12], lit: 1.7, noao: true }), (m, F) => { m.visible = !!lit(F); });
+    const fx = x + Math.sin(ry) * .262, fz = z + Math.cos(ry) * .262;
+    this.dyn({ x: fx, y: .48, z: fz, ry }, b => b.box('glow', 0, .003, 0, .3, .255, .01, { tint: [1, .42, .12], lit: 1.7, noao: true }), (m, F) => { m.visible = !!lit(F); });
     this.stoves.push({ id, flag, x, z, lit, lx: x + Math.sin(ry) * .7, lz: z + Math.cos(ry) * .7 });
     if (!o.lit) this.use({ id: 'stove-' + id, x: fx, y: .7, z: fz, r: 2, hold: 2.2, label: L('Light the stove (coal, matches)', 'Zatopit (uhlí, zápalky)'), when: F => !lit(F), act: (g, w) => {
       if (!g.f['i:matches']) return g.tip(w, 'You have nothing to light it with.', 'Nemáš čím zapálit.'); if (!(g.f['n:coal'] > 0)) return g.tip(w, 'You need coal.', 'Potřebuješ uhlí.');

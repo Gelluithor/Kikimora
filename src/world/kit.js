@@ -4,6 +4,7 @@ import { worldMat, makeHalos } from '../core/gfx.js';
 import { clamp, rng } from '../core/util.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const DOOR = /^(door[GWR]?|metaldoorR?)$/;
 export class Builder {
   constructor() { this.b = new Map(); this.m = new THREE.Matrix4(); this.stack = []; this.tint = [1, 1, 1]; }
   buf(t) { let q = this.b.get(t); if (!q) this.b.set(t, q = { p: [], n: [], u: [], c: [], i: [], lit: [], s: [] }); return q; }
@@ -77,8 +78,10 @@ export class Builder {
   }
   lathe(t, pts, seg = 8, o = {}) { for (let i = 0; i < pts.length - 1; i++) this.cyl(t, 0, pts[i][1], 0, pts[i][0], pts[i + 1][0], pts[i + 1][1] - pts[i][1], seg, { open: i < pts.length - 2, ...o }); return this; }
   card(t, x, y, z, w, h, ry = 0, o = {}) { // flat decal facing +z before ry
-    return this.at(x, y, z, ry, () => this.quad(t, [-w / 2, 0, 0], [w / 2, 0, 0], [w / 2, h, 0], [-w / 2, h, 0], o.uv || [0, 0, 1, 1], o), o.rx || 0, o.rz || 0);
+    return this.at(x, y, z, ry, () => { this.quad(t, [-w / 2, 0, 0], [w / 2, 0, 0], [w / 2, h, 0], [-w / 2, h, 0], o.uv || [0, 0, 1, 1], o); if (DOOR.test(t) && !o.nogrip) { const k = o.uv && o.uv[0] > o.uv[2] ? -1 : 1; this.grip(/metal/.test(t), k * w * .398, h * .52, 0, k); } }, o.rx || 0, o.rz || 0);
   }
+  // the lever of a door: a stem out of the leaf and a handle that points back to the hinge; k = which side the lock is on, f = front or back
+  grip(metal, x, y, z, k, f = 1) { this.limb('metalY', [x, y, z], [x, y, z + f * .055], .011, .011, 5); metal ? this.box('metal', x - k * .06, y - .014, z + f * .055, .17, .028, .02, { noao: true }) : this.limb('metalY', [x + k * .008, y, z + f * .055], [x - k * .115, y - .006, z + f * .05], .012, .009, 5); return this; }
   // a board standing free: picture in front, bare wood behind
   board(t, x, y, z, w, h, ry = 0, o = {}) { return this.at(x, y, z, ry, () => this.box({ side: o.back || 'wood', front: t }, 0, 0, 0, w, h, o.d || .03, { noao: true, lit: o.lit })); }
   // flat round plate facing up, the picture laid over it whole
@@ -186,7 +189,7 @@ export class Zone {
     const swing = d.swing || 1, metal = /metal/.test(d.tex || ''), pa = .135 - lap(0), pb = w - .135 + lap(1), lw = w === 1 ? pb + .029 - pa : w / 2 - .003 - pa, lv = pb - w / 2 - .003; // pa, pb: the hinges, 35 mm inside the jambs; lw, lv: from the hinge to the free edge
     const leaf = (b, l, k) => b.box({ side: 'woodD', front: d.tex || 'door', back: d.tex || 'door' }, k * (l - .029) / 2, 0, 0, l + .029, h - .05, .06, { mir: -k });
     // the handle stands off the leaf on both sides; k = which way from the hinge
-    const grip = (b, k) => { const x = k * (k > 0 ? lw : lv) * .9, y = (h - .05) * .535; for (const s of [-1, 1]) { b.limb('metalY', [x, y, s * .03], [x, y, s * .085], .011, .011, 5); metal ? b.box('metal', x - k * .06, y - .014, s * .085, .17, .028, .02, { noao: true }) : b.limb('metalY', [x + k * .008, y, s * .085], [x - k * .115, y - .006, s * .08], .012, .009, 5); } };
+    const grip = (b, k) => { const x = k * (k > 0 ? lw : lv) * .9, y = (h - .05) * .52; for (const s of [-1, 1]) b.grip(metal, x, y, s * .03, k, s); };
     // a leaf has weight: the latch gives first, then it swings, overshoots a little when it opens and knocks once against the frame when it shuts
     const move = (o, t, dt) => { const u = o.userData; if (u.a === undefined) { u.a = t; u.v = 0; u.t = t; return u.a; } if (u.t !== t) { u.t = t; u.w = u.a === 0 ? .14 : 0; } if (u.w > 0) { u.w -= dt; return u.a; } if (u.a === t && !u.v) return t; for (let n = Math.ceil(dt / .012), s = dt / n; n--;) { u.v += ((t - u.a) * (t ? 17 : 24) - u.v * (t ? 5.4 : 5.2)) * s; u.a += u.v * s; if (!t && u.a * u.s <= 0) { u.a = 0; u.v *= -.22; if (Math.abs(u.v) < .3) u.v = 0; } } if (t) u.s = Math.sign(t); if (Math.abs(t - u.a) < .002 && Math.abs(u.v) < .02) { u.a = t; u.v = 0; } return u.a; };
     this.dyn({ x: n ? d.x + pa : d.x, y: 0, z: n ? d.z : d.z + w - pa, ry }, b => { leaf(b, lw, 1); grip(b, 1); // seen from behind the picture turns over, the handle stays off the hinge
@@ -228,8 +231,9 @@ export class Zone {
   sample(x, z, p, out) { const L = this._L || (this._L = [0, 0, 0, 0, 0, 0]); this.light(x, 1.1, z, 0, .4, 0, L); out[0] = L[0] + L[3] * p; out[1] = L[1] + L[4] * p; out[2] = L[2] + L[5] * p; return out; }
 
   finish() {
+    if (this.kiki && !this.kiki.silent) this.seats();
     this.group = new THREE.Group(); this.group.name = this.id; this.group.visible = false;
-    const w = this.b.build(this.light, null, 14); this.group.add(w); this.blocks = w.userData.blocks; this.b = null; if (this.outdoor && this.lamps.length) this.group.add(this.halos = makeHalos(this.lamps));
+    const w = this.b.build(this.light, null, 14); this.group.add(w); this.blocks = w.userData.blocks; this.b = null; { const l = this.lamps.filter(q => q.halo !== false); if (this.outdoor && l.length) this.group.add(this.halos = makeHalos(l)); }
     for (const d of this.dyns) {
       const b = new Builder(); d.fn(b); const o = new THREE.Group(); o.position.set(d.at.x, d.at.y, d.at.z); o.rotation.y = d.at.ry; o.updateMatrix();
       o.add(b.build(this.light, o.matrix, 0, .16, true)); if (d.noshadow) o.traverse(m => m.castShadow = false); d.obj = o; this.group.add(o);
@@ -258,9 +262,9 @@ export class Zone {
   hash() { this.H = new Map(); for (const s of this.solids) for (let i = Math.floor((s.x0 - .5) / 4); i <= Math.floor((s.x1 + .5) / 4); i++) for (let j = Math.floor((s.z0 - .5) / 4); j <= Math.floor((s.z1 + .5) / 4); j++) { const k = i * 1000 + j; let a = this.H.get(k); if (!a) this.H.set(k, a = []); a.push(s); } }
   near(x, z) { return this.H.get(Math.floor(x / 4) * 1000 + Math.floor(z / 4)) || []; }
   open(s, F) { return (s.door && F[s.door]) || (s.when && !s.when(F)); }
-  collide(p, r, F) {
+  collide(p, r, F, me) { // `pl`: things that stop people but not her, like the stool she sits on
     for (let it = 0; it < 2; it++) for (const s of this.near(p.x, p.z)) {
-      if (this.open(s, F)) continue; const cx = clamp(p.x, s.x0, s.x1), cz = clamp(p.z, s.z0, s.z1); let dx = p.x - cx, dz = p.z - cz; const d = Math.hypot(dx, dz);
+      if (this.open(s, F) || (s.pl && !me)) continue; const cx = clamp(p.x, s.x0, s.x1), cz = clamp(p.z, s.z0, s.z1); let dx = p.x - cx, dz = p.z - cz; const d = Math.hypot(dx, dz);
       if (d >= r) continue;
       if (d > 1e-4) { p.x = cx + dx / d * r; p.z = cz + dz / d * r; }
       else { const l = p.x - s.x0, rr = s.x1 - p.x, t = p.z - s.z0, b = s.z1 - p.z, m = Math.min(l, rr, t, b); if (m === l) p.x = s.x0 - r; else if (m === rr) p.x = s.x1 + r; else if (m === t) p.z = s.z0 - r; else p.z = s.z1 + r; }
@@ -281,9 +285,11 @@ export class Zone {
     for (let j = 0; j < N.h; j++) for (let i = 0; i < N.w; i++) {
       const x = i / 2, z = j / 2, k = j * N.w + i;
       if (this.at && !this.at(Math.floor(x), Math.floor(z))) { N.g[k] = 1; continue; }
-      for (const s of this.near(x, z)) { const dx = x - clamp(x, s.x0, s.x1), dz = z - clamp(z, s.z0, s.z1), dd = Math.hypot(dx, dz); if (dd < N.c[k] && !s.door && !s.when) N.c[k] = dd; if (dd < r) { if (s.door || s.when) { let a = N.d.get(k); if (!a) N.d.set(k, a = []); a.push(s); } else { N.g[k] = 1; break; } } }
+      for (const s of this.near(x, z)) { if (s.pl) continue; const dx = x - clamp(x, s.x0, s.x1), dz = z - clamp(z, s.z0, s.z1), dd = Math.hypot(dx, dz); if (dd < N.c[k] && !s.door && !s.when) N.c[k] = dd; if (dd < r) { if (s.door || s.when) { let a = N.d.get(k); if (!a) N.d.set(k, a = []); a.push(s); } else { N.g[k] = 1; break; } } }
     }
   }
+  // corners cut off behind furniture (under 3 square metres) are no place to walk from or to
+  pockets() { const N = this.N, n = N.w * N.h, seen = new Uint8Array(n); N.pk = new Uint8Array(n); for (let a = 0; a < n; a++) { if (seen[a] || N.g[a]) continue; const q = [a]; seen[a] = 1; for (let h = 0; h < q.length; h++) { const x = q[h] % N.w, y = q[h] / N.w | 0; for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + i, Y = y + j, k = Y * N.w + X; if (X < 0 || Y < 0 || X >= N.w || Y >= N.h || seen[k] || N.g[k]) continue; seen[k] = 1; q.push(k); } } if (q.length < 12) for (const k of q) N.pk[k] = 1; } }
   cell(x, z) { return clamp(Math.round(z * 2), 0, this.N.h - 1) * this.N.w + clamp(Math.round(x * 2), 0, this.N.w - 1); }
   // free room around a point of the grid
   room(x, z) { return this.N.c[this.cell(x, z)]; }
@@ -291,7 +297,7 @@ export class Zone {
   path(ax, az, bx, bz, pass, limit = 9000, wide = 0, bar = null) { // wide: prefers the middle of rooms to the skirting board
     const N = this.N, free = k => { if (N.g[k]) return false; const d = N.d.get(k); return !d || d.every(pass); };
     let s = this.cell(ax, az), e = this.cell(bx, bz);
-    const fix = c => { if (free(c)) return c; const cx = c % N.w, cy = c / N.w | 0; for (let r = 1; r < 5; r++) for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const x = cx + i, y = cy + j; if (x >= 0 && y >= 0 && x < N.w && y < N.h && free(y * N.w + x)) return y * N.w + x; } return -1; };
+    if (!N.pk) this.pockets(); const fix = c => { if (free(c) && !N.pk[c]) return c; const cx = c % N.w, cy = c / N.w | 0; for (let r = 1; r < 5; r++) for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const x = cx + i, y = cy + j; if (x >= 0 && y >= 0 && x < N.w && y < N.h && free(y * N.w + x) && !N.pk[y * N.w + x]) return y * N.w + x; } return -1; };
     s = fix(s); e = fix(e); if (s < 0 || e < 0) return null; if (s === e) return [{ x: bx, z: bz }];
     if (!N.gs) { N.gs = new Float32Array(N.w * N.h); N.from = new Int32Array(N.w * N.h); }
     N.gs.fill(1e9); N.from.fill(-1); N.gs[s] = 0; const ex = e % N.w, ey = e / N.w | 0; const heap = [[0, s]]; let cnt = 0;

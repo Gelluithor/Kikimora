@@ -1,0 +1,1204 @@
+﻿KIKIMORA: české texty ke kontrole
+
+Pod sebou je vždy staré a nové znění. Ve hře je teď to nové.
+Když chceš něco jinak, napiš mi číslo v závorce a jak to má být. Oprav to klidně i přímo tady a soubor mi pošli.
+Změněných textů: 165
+
+======================================================================
+1. DOPISY A DOKUMENTY
+======================================================================
+
+[1] Příkaz k práci 1204/78
+STARÉ: ENERGETICKÉ ZÁVODY, okres Šumperk
+       31. prosince 1978
+       
+       Četa:    pohotovostní
+       Místo:   HLUCHOV, trafostanice TS 04
+       Závada:  obec bez proudu od 16:10
+       Úkol:    obnovit dodávku, hlásit rádiem
+       
+       Poznámka dispečera:
+       Obec je bez světla, ale elektroměr na přívodu se točí dál. Něco tam bere proud. Zjistěte co.
+       
+       Vystavil: J. Kolář, dispečink
+       
+       (Datum je přepsané přes starší.)
+NOVÉ:  ENERGETICKÉ ZÁVODY, okres Šumperk
+       31. prosince 1978
+       
+       Četa:    pohotovostní
+       Místo:   HLUCHOV, trafostanice TS 04
+       Závada:  obec bez proudu od 16:10
+       Úkol:    obnovit dodávku, ohlásit vysílačkou
+       
+       Poznámka dispečera:
+       V obci se nesvítí, ale elektroměr na přívodu se točí dál. Něco tam odebírá proud. Zjistěte, co to je.
+       
+       Vystavil: J. Kolář, dispečink
+       
+       (Datum je napsané přes jiné, starší.)
+
+[2] Zamrzlá dodávka
+STARÉ: Škoda 1203 pod metrem sněhu. Stejná žlutá jako vaše. Stejný nápis na boku.
+       
+       Za sklem termoska, dva páry rukavic a na palubce příkaz k práci. Přečíst jde jen poslední řádek.
+       
+       „Vystavil: J. Kolář, dispečink."
+       
+       Známka na předním skle je z roku 1977.
+NOVÉ:  Škoda 1203 pod metrem sněhu. Stejně žlutá jako ta vaše, na boku stejný nápis.
+       
+       Za sklem je vidět termoska, dva páry rukavic a na palubní desce příkaz k práci. Přečíst se dá jen poslední řádek:
+       
+       „Vystavil: J. Kolář, dispečink."
+       
+       Nálepka na předním skle je z roku 1977.
+
+[3] Postup zapnutí TS 04
+STARÉ: Po výpadku zapínat linky v tomto pořadí:
+       
+       1.  OSVĚTLENÍ
+       2.  ŠKOLA
+       3.  HOSTINEC
+       4.  MNV
+       
+       Při chybném pořadí vypadne hlavní jistič.
+       
+       LINEX má vlastní přívod. Odtud se nikdy nevypíná.
+       
+       Tužkou připsáno:
+       „Nejde vypnout. Zkoušel jsem to."
+NOVÉ:  Po výpadku zapínejte linky v tomto pořadí:
+       
+       1.  OSVĚTLENÍ
+       2.  ŠKOLA
+       3.  HOSTINEC
+       4.  MNV
+       
+       Při chybném pořadí vypadne hlavní jistič.
+       
+       LINEX má vlastní přívod. Ten se odtud nevypíná.
+       
+       Připsáno tužkou:
+       „Vypnout nejde. Zkoušel jsem to."
+
+[4] Zasedací pořádek
+STARÉ: SILVESTR 1978
+       Hostinec U Lípy, začátek 18:00
+       
+       Stůl 1: Hradil, předseda, s chotí. MUDr. Pokorný. Tajemnice Nováková.
+       Stůl 2: Linex, směny A a B.
+       Stůl 3: Linex, směna C. Učitelka Malá.
+       Stůl 4: JZD.
+       
+       Celkem: 41 osob.
+       
+       Dole jiným písmem:
+       „Prostřít ještě jedno. Malé. U kamen.
+       Přijde, ať prostřeme, nebo ne."
+NOVÉ:  SILVESTR 1978
+       Hostinec U Lípy, začátek v 18:00
+       
+       Stůl 1: předseda Hradil s manželkou, MUDr. Pokorný, tajemnice Nováková
+       Stůl 2: Linex, směny A a B
+       Stůl 3: Linex, směna C, učitelka Malá
+       Stůl 4: JZD
+       
+       Celkem 41 osob.
+       
+       Dole jiným písmem:
+       „Připravte ještě jedno místo. Dětské, u kamen.
+       Ona přijde, i když jí neprostřeme."
+
+[5] Pod pípou
+STARÉ: Vašku,
+       
+       jsem v kuchyni, pro slivovici si musíš dojít sám. Je dole ve sklepě za sudy. Klíč má předseda, v levé kapse kabátu. Kabát visí v šatně, klidně si ho vezmi, on si toho nevšimne.
+       
+       A nelekni se tam. V rohu stojí tři snopy lnu. Jak jsou omotané, vypadají potmě jako lidi. Ráno jsem je tam postavila sama.
+       
+       Tři, Vašku. Kdybys jich napočítal víc, nech slivovici slivovicí a pojď zpátky nahoru.
+       
+                                Jarmila
+NOVÉ:  Vašku,
+       
+       mám práci v kuchyni, pro slivovici si musíš dojít sám. Je ve sklepě za sudy. Klíč má předseda v levé kapse kabátu. Kabát visí v šatně, klidně si ho vezmi, on si ničeho nevšimne.
+       
+       A nelekni se tam. V rohu stojí tři snopy lnu. Jsou omotané a potmě vypadají jako lidi. Ráno jsem je tam postavila sama.
+       
+       Tři, Vašku. Kdybys jich napočítal víc, slivovici nech být a vrať se nahoru.
+       
+                                Jarmila
+
+[6] Omotaná postava
+STARÉ: Len, pevně navinutý, vrstva na vrstvě, někým trpělivým. Pod ním kabát. Pod kabátem něco, co bývalo člověkem.
+       
+       Tvář nemá. Tam, kam se díval, se díval stranou.
+       
+       Dokud se na něj díváš, nehýbe se.
+NOVÉ:  Někdo ho trpělivě omotal lnem, vrstvu po vrstvě, hodně natěsno. Pod lnem je kabát. A pod kabátem něco, co bývalo člověkem.
+       
+       Obličej není vidět. I pod tím lnem je poznat, že má hlavu odvrácenou.
+       
+       Dokud se na něj díváš, nepohne se.
+
+[7] Sdělení: trezor
+STARÉ: Komu: tajemnice Nováková
+       Věc: trezor v kanceláři předsedy
+       
+       Soudružko tajemnice,
+       změnil jsem kombinaci. Psát ji nebudu. Je to den, kdy se celá vesnice jednou na něčem shodla. Den a měsíc.
+       
+       Zápis jste dělala vy. Budete si pamatovat.
+       
+       Hradil
+NOVÉ:  Komu: tajemnice Nováková
+       Věc: trezor v kanceláři předsedy
+       
+       Soudružko tajemnice,
+       změnil jsem kombinaci trezoru. Zapisovat ji nebudu. Je to datum, kdy se celá vesnice výjimečně na něčem shodla. Den a měsíc.
+       
+       Zápis z té schůze jste psala vy, takže si vzpomenete.
+       
+       Hradil
+
+[8] Zápis z mimořádné schůze
+STARÉ: Hluchov, 2. ledna 1969
+       
+       Přítomno: 41 občanů. Host: soudruh z okresu, jméno neuvedl.
+       
+       Bod 1. Rodina Vránova z č. p. 17 v noci na 1. ledna nezákonně opustila republiku.
+       Bod 2. Nikdo je odcházet neviděl.
+       Bod 3. Nikdo nic neslyšel.
+       Bod 4. Všichni přítomní to stvrdí podpisem.
+       
+       Diskuse: žádná.
+       Hlasování: 41 pro. Proti: 0. Zdržel se: 0.
+       
+       Zapsala: Nováková
+NOVÉ:  Hluchov, 2. ledna 1969
+       
+       Přítomno: 41 občanů. Host: soudruh z okresu, jméno neuvedl.
+       
+       Bod 1. Rodina Vránova z č. p. 17 v noci na 1. ledna nezákonně opustila republiku.
+       Bod 2. Nikdo ji neviděl odcházet.
+       Bod 3. Nikdo nic neslyšel.
+       Bod 4. Všichni přítomní to potvrdí podpisem.
+       
+       Diskuse: žádná.
+       Hlasování: pro 41, proti 0, zdržel se 0.
+       
+       Zapsala: Nováková
+
+[9] Prohlášení
+STARÉ: My, níže podepsaní občané Hluchova, prohlašujeme:
+       
+       V noci na 1. ledna 1969 jsme neslyšeli žádné klepání.
+       
+       [ čtyřicet jedna podpisů ]
+       
+       Poslední je malý a šikmý, vmáčknutý na okraj, jako by jeho majitel doufal, že se nevejde:
+       J. Kolář, mistr, směna C.
+       
+       Někdo protáhl červenou nit jmény těch, které už si odnesli. Čtyřicet jmen je proškrtnutých. Jedno ne.
+NOVÉ:  My, níže podepsaní občané Hluchova, prohlašujeme,
+       
+       že jsme v noci na 1. ledna 1969 neslyšeli žádné klepání.
+       
+       [ čtyřicet jedna podpisů ]
+       
+       Poslední podpis je drobný a šikmý, namačkaný až na kraji, jako by pisatel doufal, že už se tam nevejde:
+       J. Kolář, mistr, směna C.
+       
+       Papírem je protažená červená nit. Přeškrtává jména těch, pro které už si přišla. Přeškrtnutých je čtyřicet. Jedno ještě ne.
+
+[10] Zápisník tajemnice
+STARÉ: Co jsem se o ní naučila. Pro toho, kdo přijde po mně.
+       
+       Přede. Je slyšet kolovrat. Dokud ho slyšíš, sedí.
+       
+       Když kolovrat ZMLKNE, vstala. Zhasni. Vlez do skříně, do plechovky, kamkoli s dveřmi. Neutíkej, dokud tě neviděla.
+       
+       Vidí špatně. Slyší všechno. To je na tom to nejlepší, ve vsi, co se jmenuje Hluchov.
+       
+       K rozpáleným kamnům nejde. Máma měla tu noc vyhaslo.
+NOVÉ:  Co už o ní vím. Pro toho, kdo přijde po mně.
+       
+       Přede. Dokud slyšíš kolovrat, sedí na místě.
+       
+       Když kolovrat ZTICHNE, vstala a jde. Zhasni a schovej se do skříně, do šatní skříňky, kamkoli, kde jdou zavřít dveře. A dokud tě neviděla, neutíkej.
+       
+       Vidí špatně, ale slyší úplně všechno. A to zrovna ve vsi, která se jmenuje Hluchov.
+       
+       K zapáleným kamnům se nepřiblíží. Tu noc měla její máma v kamnech vyhaslo.
+
+[11] Domovní evidence, č. p. 17
+STARÉ: Č. p. 17, VRÁNA
+       
+       Josef Vrána, tkadlec. Zemřel 1966, Linex, pracovní úraz.
+       Marie Vránová, přadlena, osobní číslo 217.
+       
+       Třetí řádek je vyříznutý žiletkou. Velmi pečlivě. Čepel prošla na další stránku a na další. Někdo hodně tlačil.
+       
+       Děti: [        ]
+NOVÉ:  Č. p. 17, VRÁNOVI
+       
+       Josef Vrána, tkadlec. Zemřel 1966, Linex, pracovní úraz.
+       Marie Vránová, přadlena, osobní číslo 217.
+       
+       Třetí řádek někdo pečlivě vyřízl žiletkou. Tlačil tak silně, že prořízl i další dvě stránky.
+       
+       Děti: [        ]
+
+[12] Poslední háček
+STARÉ: Každé dítě má nad háčkem zvířátko, aby svůj kabát našlo i to, které ještě neumí číst.
+       
+       Ježek. Liška. Kočka. Ryba. Zajíc.
+       
+       Poslední jméno je zbroušené až na dřevo. Obrázek ale nechali.
+       
+       Vrána.
+NOVÉ:  Každé dítě má nad háčkem obrázek zvířete, aby svůj kabát našly i ty, které ještě neumějí číst.
+       
+       Ježek. Liška. Kočka. Ryba. Zajíc.
+       
+       U posledního háčku někdo jméno obrousil až na dřevo. Obrázek ale nechal.
+       
+       Je na něm vrána.
+
+[13] Zasedací pořádek, 4. třída
+STARÉ: 4. třída, školní rok 1968/69
+       Učitelka: Malá
+       
+       Řada u okna, zepředu:
+           Petr,  [ prázdné ],  Lída
+       Řada u dveří, zepředu:
+           Honza,  Zdena
+       
+       Poznámka pro mě:
+       Skříň se otvírá zvířátky dětí, které seděly KOLEM prázdného místa: to před ní, pak to za ní, a pak ta, co chybí.
+       
+       Její věci vyhodit nemůžu. Můžu je jenom zamknout.
+NOVÉ:  4. třída, školní rok 1968/69
+       Třídní učitelka: Malá
+       
+       Řada u okna, odpředu:
+           Petr,  [ prázdné místo ],  Lída
+       Řada u dveří, odpředu:
+           Honza,  Zdena
+       
+       Poznámka pro mě:
+       Skříň v kabinetu se otvírá podle zvířátek dětí KOLEM prázdného místa: nejdřív to, které sedělo před ní, potom to za ní a nakonec ona sama.
+       
+       Vyhodit její věci nedokážu. Dokážu je jen zamknout.
+
+[14] Zabavená kresba
+STARÉ: Dětská kresba pastelkami. Dům s kamny. Paní u kolovratu. Za kamny, naznačená jen slabě, jako ze slušnosti, hubená šedá paní se slepičíma nohama.
+       
+       Na zadní straně:
+       „Naše kikimora. Máma říká, že se stará o dům, dokud si s ní povídáme. V srpnu přijely tanky, tak jsem jí to řekla."
+       
+       Podepsáno pyšným psacím písmem:
+       
+               Anežka
+       
+       Červeně: „Nevhodný námět. Vyrozumět rodiče."
+NOVÉ:  Dětský obrázek pastelkami. Dům s kamny a paní u kolovratu. Za kamny je slabounce, skoro omluvně, nakreslená hubená šedivá paní se slepičíma nohama.
+       
+       Na druhé straně:
+       „To je naše kikimora. Maminka říká, že hlídá dům, dokud si s ní povídáme. V srpnu přijely tanky, tak jsem jí o tom řekla."
+       
+       Podepsáno pečlivým školním písmem:
+       
+               Anežka
+       
+       Červeně: „Nevhodné téma. Informovat rodiče."
+
+[15] Diapozitiv 4 ze 4
+STARÉ: Na prvních třech jsou traktory.
+       
+       Na čtvrtém dveře se smaltovaným číslem 17. Žena s rukou na rameni holčičky. Holčička se při snímání pohnula a nemá obličej, jen světlou šmouhu. Směje se.
+       
+       Na rámečku inkoustem: „Č. p. 17, úvozem za kapličkou. Podzim 1968."
+       
+       Za nimi ve tmě chodby stojí třetí postava. O té nikdo nic nenapsal.
+NOVÉ:  Na prvních třech diapozitivech jsou traktory.
+       
+       Na čtvrtém jsou domovní dveře se smaltovaným číslem 17. Žena drží ruku na rameni malé holky. Ta se při focení pohnula, takže místo obličeje má jen světlou šmouhu. Je ale poznat, že se směje.
+       
+       Na rámečku je inkoustem napsáno: „Č. p. 17, úvozem za kapličkou. Podzim 1968."
+       
+       Za nimi, ve tmě v chodbě, stojí ještě někdo třetí. O tom na rámečku nic není.
+
+[16] Neodeslaný dopis
+STARÉ: Milá Marie,
+       
+       sedmého ledna jsem jí napsala absenci. Něco jsem napsat musela. Pak přišel pán a vysvětlil mi, že nemůže chybět ve třídě, do které nikdy nechodila, a s třídnicí mi pomohl.
+       
+       Děti se neptají. To mě děsí. Je jim devět a už vědí, že se nemají ptát.
+       
+       Malá
+NOVÉ:  Milá Marie,
+       
+       sedmého ledna jsem jí do třídnice zapsala, že chybí. Něco jsem napsat musela. Pak přišel nějaký pán a vysvětlil mi, že nemůže chybět někdo, kdo do třídy nikdy nechodil. S opravou třídnice mi pomohl.
+       
+       Děti se na ni neptají. To je na tom to nejhorší. Je jim devět a už vědí, na co se ptát nemají.
+       
+       Malá
+
+[17] Úřední pečeť
+STARÉ: ZAPEČETĚNO
+       Majetek československého státu.
+       Vlastníci nezákonně opustili republiku.
+       
+       Vstup zakázán.
+       ONV, 3. ledna 1969
+       
+       Pod tím, vyškrábané do barvy zevnitř dveří:
+       tři krátké čárky, pořád dokola.
+NOVÉ:  ZAPEČETĚNO
+       Majetek československého státu.
+       Vlastníci nezákonně opustili republiku.
+       
+       Vstup zakázán.
+       ONV, 3. ledna 1969
+       
+       Pod pečetí prosvítají rýhy. Někdo je vyškrábal do dveří zevnitř:
+       tři krátké čárky, pořád dokola.
+
+[18] Výstřižek z kalendáře
+STARÉ: KIKIMORA
+       
+       bydlí za pecí. Vypadá jako hubená stařena se slepičíma nohama. V noci přede, a co upřede, nedá se nosit.
+       
+       Opatruje dům, kde se s ní mluví. Kde se stala křivda a mlčí se o ní, tam roste. Sbírá ticho, jako jiní sbírají len.
+       
+       Vyhnat ji nejde. Dá se jí odpovědět.
+NOVÉ:  KIKIMORA
+       
+       bydlí za pecí. Vypadá jako vyhublá stařena se slepičíma nohama. V noci přede, ale to, co upřede, se nosit nedá.
+       
+       Dům, kde s ní lidé mluví, chrání. Kde se ale stalo bezpráví a všichni o něm mlčí, tam sílí. Živí se tím mlčením.
+       
+       Když se v domě točí kolovrat, dá na chvíli pokoj. Vyhnat se nedá. Dá se jí jen říct pravda.
+
+[19] Mariin deník, prosinec
+STARÉ: 20. prosince 1968
+       Tiskneme je po šichtě na podnikovém cyklostylu. Dvě stě listů. Anežka skládá. Je rychlejší než my všichni.
+       
+       29. prosince
+       Někdo mluvil. Letáky jsem přenesla do fabriky, sušárna 3, tam se do Nového roku nikdo nepodívá.
+       
+       31. prosince
+       V sedm domovní prohlídka. Čtyři. Slušní. Anežka vyklouzla zadem, když mi počítali lžíce.
+       Vím, kam šla. Šla zachránit papíry.
+       Do rána mě nepustili.
+       Ani zatopit mi nedovolili.
+NOVÉ:  20. prosince 1968
+       Letáky tiskneme po směně na cyklostylu v podniku. Dvě stě kusů. Anežka je skládá a je rychlejší než my všichni.
+       
+       29. prosince
+       Někdo nás udal. Letáky jsem schovala v sušárně 3. Do Nového roku tam nikdo nepůjde.
+       Svoji píchačku do fabriky jsem dala doma za kamna, za volnou cihlu. Hlídá ji tam ta stará. Pustí ji, jen když se v kuchyni točí kolovrat.
+       
+       31. prosince
+       V sedm večer přišla domovní prohlídka. Čtyři muži, samá slušnost. Když mi počítali lžíce, Anežka utekla zadem.
+       Vím kam. Šla zachránit letáky.
+       Do rána mě nepustili z domu.
+       Nedovolili mi ani zatopit.
+
+[20] Mariin deník, poslední strana
+STARÉ: Říkají, že žádnou dceru nemám. Říkají to vlídně. Říká to i doktor. Mají na to papír se čtyřiceti jedna jmény.
+       
+       Tak jsem si sedla za kamna, kde sedávala a povídala si s tou starou, a poprosila jsem.
+       
+       Řekla jsem: vzali jí jméno. Vezmi jim jejich.
+       
+       Položila ruku na kolovrat vedle mojí.
+       
+       Píchačku do fabriky už asi potřebovat nebudu. Cestu zná.
+NOVÉ:  Říkají mi, že žádnou dceru nemám. Říkají to laskavě. I pan doktor. Mají na to papír a na něm čtyřicet jedna podpisů.
+       
+       Tak jsem si sedla za kamna, kam si Anežka chodila povídat s tou starou, a poprosila jsem ji.
+       
+       Řekla jsem: vzali jí jméno. Tak ty vezmi jejich.
+       
+       Položila na kolovrat ruku vedle mojí.
+       
+       Píchačku do fabriky už asi nebudu potřebovat. Kdo ji najde, ať jde do Linexu. Tam to všechno začalo.
+
+[21] Kniha vrátnice
+STARÉ: 31. 12. 1968
+       20:40  Vrátnicí proběhlo dítě. Hlášeno mistru Kolářovi.
+       21:05  Kolář: „Podívám se."
+       21:20  Kolář: „Nikdo tam není." Nepodíval se na mě.
+       23:50  Klepání v potrubí, hala C.
+       01:30  Klepání.
+       03:00  Klepání. Hlášeno řediteli. Ředitel: „Vzduch v kanálech."
+       04:10  Ticho.
+       
+       Všechny další strany jsou prázdné, jen časy někdo vyplňuje dál.
+NOVÉ:  31. 12. 1968
+       20:40  Přes vrátnici proběhlo dítě. Nahlásil jsem to mistru Kolářovi.
+       21:05  Kolář: „Jdu se podívat."
+       21:20  Kolář: „Nikdo tam není." Ani se na mě nepodíval.
+       23:50  Klepání v potrubí, hala C.
+       01:30  Klepání.
+       03:00  Klepání. Nahlášeno řediteli. Ředitel: „To je vzduch v potrubí."
+       04:10  Ticho.
+       
+       Další stránky jsou prázdné. Jen časy na ně někdo vyplňuje dál.
+
+[22] Nadpis: Kniha směn, hala C
+STARÉ: Směnová kniha, hala C
+NOVÉ:  Kniha směn, hala C
+
+[23] Kniha směn, hala C
+STARÉ: 31. prosince 1968, noční
+       Mistr: J. Kolář
+       
+       Sušárna 3 spuštěna 21:15 na příkaz ředitele. Program: 7 hodin, 95 °C.
+       Dveře zamčeny. Klíč předán řediteli.
+       
+       Závady: žádné.
+       
+       „Žádné" je napsáno tolikrát na totéž místo, že pero prošlo papírem.
+       
+       Spuštění nákladního výtahu: tři vypínače haly VYPNOUT, pak oba parní ventily OTEVŘÍT současně.
+NOVÉ:  31. prosince 1968, noční směna
+       Mistr: J. Kolář
+       
+       Sušárna 3 spuštěna ve 21:15 na příkaz ředitele. Program: 7 hodin, 95 °C.
+       Dveře zamčeny. Klíč předán řediteli.
+       
+       Závady: žádné.
+       
+       Slovo „žádné" je napsané tolikrát přes sebe, že pero protrhlo papír.
+       
+       Spuštění nákladního výtahu: VYPNOUT tři vypínače v hale, potom OTEVŘÍT oba parní ventily krátce po sobě.
+
+[24] Nadpis: Dopis ředitele na okres
+STARÉ: Ředitel okresu
+NOVÉ:  Dopis ředitele na okres
+
+[25] Dopis ředitele na okres
+STARÉ: Přísně důvěrné
+       2. ledna 1969
+       
+       Soudruhu majore,
+       
+       dveře sušárny 3 byly otevřeny prvního v poledne. Popisovat to nebudu. Zase jsme je zavřeli.
+       
+       Navrhuji verzi, o které jsme mluvili. O matku je postaráno. Mistr je rozklížený, ale podepíše, když dostane místo jinde. Navrhuji Energetické závody. Hledají nočního dispečera. Stejně nespí.
+       
+       Plán výroby byl splněn.
+       
+       Hradil
+       
+       Tužkou na okraji: „panel: 3 - 1 - 4 - 2"
+NOVÉ:  Přísně důvěrné
+       2. ledna 1969
+       
+       Soudruhu majore,
+       
+       sušárnu 3 jsme otevřeli prvního ledna v poledne. Co bylo uvnitř, popisovat nebudu. Zase jsme ji zavřeli.
+       
+       Navrhuji držet se verze, na které jsme se domluvili. O matku je postaráno. Mistr se hroutí, ale podepíše, když dostane místo jinde. Navrhuji Energetické závody, shánějí nočního dispečera. Spát stejně nemůže.
+       
+       Plán výroby jsme splnili.
+       
+       Hradil
+       
+       Na okraji tužkou: „panel: 3 - 1 - 4 - 2"
+
+[26] Nadpis: Signální panel
+STARÉ: Signalizace směn
+NOVÉ:  Signální panel
+
+[27] Signální panel
+STARÉ: Čtyři kontrolky, čtyři haly. Skříňka na klíče je připojená k panelu.
+       
+       Mosazný štítek: „Pořadí dle pokynu ředitele z 2. ledna."
+NOVÉ:  Čtyři kontrolky, čtyři haly. Panel ovládá zámek skříňky na klíče.
+       
+       Na mosazném štítku stojí: „Pořadí podle pokynu ředitele z 2. ledna."
+
+[28] Zápisník montéra, 1975
+STARÉ: 31. 12. 1975
+       Dispečink říká, že ves je po tmě, ale elektroměr se točí. Jeli jsme se podívat.
+       
+       Jirka šel dolů první. Slyším ho ve vedlejší chodbě. Říká, že dobrý. Říká, pojď sem. Pokaždé stejně.
+       
+       Jirka koktá. Tenhle ne.
+NOVÉ:  31. 12. 1975
+       Podle dispečinku je celá ves po tmě, ale elektroměr se točí. Jeli jsme to zkontrolovat.
+       
+       Jirka šel dolů první. Slyším ho z vedlejší chodby. Říká, že je to dobrý a ať jdu za ním. Pořád dokola, pokaždé úplně stejným hlasem.
+       
+       Jirka koktá. Tenhle ne.
+
+[29] Příkaz k práci 1187/76
+STARÉ: 31. prosince 1976
+       Místo: HLUCHOV, TS 04
+       Závada: obec bez proudu od 16:10
+       Pozn.: elektroměr na přívodu se točí. Zjistěte co.
+       Vystavil: J. Kolář
+       
+       Na rubu propiskou:
+       „Takový příkaz v knize není. Volal jsem z hospody na závod. Denní dispečer říká, že linku Hluchov odepsali v sedmdesátém. V plánu žádná obec není. Kdo nás sem poslal?"
+NOVÉ:  31. prosince 1976
+       Místo: HLUCHOV, TS 04
+       Závada: obec bez proudu od 16:10
+       Pozn.: elektroměr na přívodu se točí. Zjistěte proč.
+       Vystavil: J. Kolář
+       
+       Na druhé straně propiskou:
+       „Tenhle příkaz v knize vůbec není. Volal jsem z hospody na závod. Denní dispečer říká, že linku do Hluchova zrušili v sedmdesátém a že na plánu žádná taková obec není. Tak kdo nás sem poslal?"
+
+[30] Poslední strana, 1977
+STARÉ: Sundal jsem kolo z tlakových dveří, aby se nedostala ven. Pak mi došlo, že je to obráceně.
+       
+       Ona nechce ven. Chce, aby někdo otevřel a PODÍVAL SE.
+       
+       Já nemohl. Slyšel jsem klepání, seděl tady a zacpal si uši jako všichni ostatní.
+       
+       Jestli jsi lepší než já, kolo mám pod kabátem.
+NOVÉ:  Sundal jsem z těch dveří kolo, aby se nedostala ven. Až pak mi došlo, že je to celé naopak.
+       
+       Ona nechce ven. Chce, aby někdo otevřel a PODÍVAL SE.
+       
+       Já to nedokázal. Slyšel jsem to klepání, seděl jsem tady a zacpával si uši, stejně jako oni všichni.
+       
+       Jestli máš víc odvahy než já, to kolo mám pod kabátem.
+
+[31] Rodný list
+STARÉ: Ve školní brašně, zabalený ve voskovaném plátně, aby na něj nemohlo vlhko:
+       
+       ČESKOSLOVENSKÁ SOCIALISTICKÁ REPUBLIKA
+       RODNÝ LIST
+       
+       Jméno:    Anežka VRÁNOVÁ
+       Narozena: 3. března 1959
+       Bydliště: Hluchov č. p. 17
+       Matka:    Marie Vránová
+       Otec:     Josef Vrána
+       
+       Vzala si ho s sebou. Kdyby měli někoho zatknout, chtěla, aby aspoň měli správně jméno.
+NOVÉ:  Byl ve školní brašně, zabalený ve voskovaném plátně, aby nezvlhl:
+       
+       ČESKOSLOVENSKÁ SOCIALISTICKÁ REPUBLIKA
+       RODNÝ LIST
+       
+       Jméno:    Anežka VRÁNOVÁ
+       Narozena: 3. března 1959
+       Bydliště: Hluchov č. p. 17
+       Matka:    Marie Vránová
+       Otec:     Josef Vrána
+       
+       Vzala si ho s sebou. Kdyby je zatkli, chtěla, aby aspoň napsali správně její jméno.
+
+[32] Sušárna 3
+STARÉ: Místnost s laťovými rošty. Malé boty, úhledně vedle sebe, jak se nechávají u cizích dveří.
+       
+       Dvě stě letáků přeložených natřikrát. Doskládala je.
+       
+       Na vnitřní straně dveří, ve výšce tvého hrudníku, je barva sedřená v jednom kulatém místě velkém jako dětská pěst.
+       
+       Nikdo tu není. Deset let tu nikdo nebyl. Víc tu k vidění není, a nikdo se podívat nepřišel.
+NOVÉ:  Místnost plná laťových roštů. Na zemi stojí malé boty, úhledně srovnané vedle sebe, jako když přijdeš k někomu na návštěvu.
+       
+       Vedle leží dvě stě letáků přeložených natřikrát. Stihla je poskládat všechny.
+       
+       Na dveřích zevnitř, tak ve výšce tvého hrudníku, je barva sedřená do kolečka. Je velké jako dětská pěst.
+       
+       Nikdo tu není. Už deset let. Nic víc tu k vidění není, jen se sem za celou dobu nikdo nepřišel podívat.
+
+[33] Skříňka 41
+STARÉ: Četě,
+       
+       jestli tohle čteš, otevřel jsi ty dveře, a to je víc než já.
+       
+       Klíč jsem držel v ruce. Slyšel jsem ji. Řekl jsem řediteli: „Někdo tam je," a on se na mě podíval a řekl: „Je?"
+       
+       A já řekl, že ne.
+       
+       Jedno slovo. Každého Silvestra někoho pošlu, aby udělal, co jsem měl za minutu udělat sám. Namlouvám si, že je to oprava.
+       
+       Klíč od ústředny je tady. Zesilovač pořád funguje. Potřebuje jméno. Celé a nahlas, aby ho musela slyšet celá ves.
+       
+       Jan Kolář
+NOVÉ:  Pro četu,
+       
+       jestli tohle čtete, otevřeli jste ty dveře. To já nedokázal.
+       
+       Držel jsem v ruce klíč a slyšel jsem ji. Řekl jsem řediteli: „Někdo tam je." Podíval se na mě a zeptal se: „Opravdu?"
+       
+       A já řekl, že ne.
+       
+       Stačilo jediné slovo. Každého Silvestra sem někoho pošlu, aby udělal to, co jsem měl tenkrát za minutu udělat já. Namlouvám si, že jde o opravu.
+       
+       Tady máte klíč od rozhlasové ústředny na MNV. Zesilovač pořád funguje. Řekněte do mikrofonu její jméno, datum narození a číslo domu. Celé a nahlas, aby to slyšela celá ves.
+       
+       Zpátky výtahem to nejde. Vylezte kanálem, vede k rybníku.
+       
+       Jan Kolář
+
+[34] Nadpis: Předvyplněný formulář
+STARÉ: Předepsaný formulář
+NOVÉ:  Předvyplněný formulář
+
+[35] Předvyplněný formulář
+STARÉ: Já, níže podepsaný, prohlašuji:
+       
+       V noci na 1. ledna 1979 jsem byl v Hluchově na běžné opravě. Nikoho jsem neviděl. Žádné klepání jsem neslyšel.
+       
+       Podpis: ....................
+       
+       Inkoust je čerstvý. Vedle leží pero a vedle pera klíčky od vaší dodávky.
+NOVÉ:  Já, níže podepsaný, prohlašuji,
+       
+       že jsem byl v noci na 1. ledna 1979 v Hluchově na běžné opravě. Nikoho jsem neviděl. Žádné klepání jsem neslyšel.
+       
+       Podpis: ....................
+       
+       Inkoust ještě nezaschl. Vedle leží pero a klíčky od vaší dodávky.
+
+
+======================================================================
+2. VYSÍLAČKA A TELEFON (dabing)
+======================================================================
+
+[36] KOLÁŘ (intro 1)
+STARÉ: Tady dispečink. Haló, slyšíte mě? ... Dobře. Jste jediný vůz, který jsem tam dostal.
+NOVÉ:  Dispečink volá četu. Slyšíte mě? ... Výborně. Jste jediní, koho se mi tam nahoru povedlo dostat.
+
+[37] KOLÁŘ (intro 2)
+STARÉ: Od poledne spadlo o pětadvacet stupňů. Půlka republiky je po tmě. Ale Hluchov je... zvláštní.
+NOVÉ:  Od poledne se ochladilo o pětadvacet stupňů. Půlka republiky je bez proudu. Ale s Hluchovem je to... jiné.
+
+[38] KOLÁŘ (intro 3)
+STARÉ: Příkaz leží na bednách vedle dodávky. Vezměte si zezadu kombinačky. A nenechte zhasnout baterku, je na dynamo: musíte točit.
+NOVÉ:  Příkaz k práci leží na bednách vedle dodávky. Vzadu si vezměte kombinačky. A hlídejte si baterku. Je na dynamo, musíte ji natáčet kličkou.
+
+[39] KOLÁŘ (chain 1)
+STARÉ: Cesta je na řetěz? To je... ještě z dřívějška. Přestřihněte to. Já si to zodpovím.
+NOVÉ:  Přes cestu je řetěz? Ten je tam... ještě z dřívějška. Přestřihněte ho, beru to na sebe.
+
+[40] KOLÁŘ (village 1)
+STARÉ: Uvidíte náves. Vlevo od lípy je hasičárna, jsou tam kamna. Zatopte, nebo vás zima dostane dřív než cokoli jiného.
+NOVÉ:  Za chvíli uvidíte náves. Vlevo od lípy je hasičárna a v ní kamna. Hned si zatopte, nebo tam umrznete.
+
+[41] KOLÁŘ (village 2)
+STARÉ: A... kdyby někdo klepal, nechoďte se dívat. To jsou trubky. Staré trubky.
+NOVÉ:  A... kdybyste slyšeli klepání, nechoďte za ním. To jsou jen trubky. Staré trubky.
+
+[42] KOLÁŘ (power 1)
+STARÉ: Vidím vás na panelu. V Hluchově se svítí. Po... no. Po dlouhé době.
+NOVÉ:  Vidím to na panelu. V Hluchově se svítí. Po... po hodně dlouhé době.
+
+[43] KOLÁŘ (power 2)
+STARÉ: Je Silvestr, budou všichni v hospodě. Zajděte tam, ať vám předseda podepíše výkaz, a můžete domů.
+NOVÉ:  Je Silvestr, všichni budou v hospodě. Nechte si od předsedy podepsat výkaz a můžete domů.
+
+[44] KOLÁŘ (pubEmpty 1)
+STARÉ: Nikdo? Čtyřicet jedna míst a nikdo. ... Kolik míst jste říkali?
+NOVÉ:  Nikdo tam není? Prostřeno pro jedenačtyřicet lidí a nikde nikdo? ... Kolik jste říkali, že je tam míst?
+
+[45] KOLÁŘ (pubEmpty 2)
+STARÉ: Najděte předsedu. Jeho klíč je od národního výboru, tam je linka ven. Já mám jen vysílačku.
+NOVÉ:  Najděte předsedu. Má klíč od národního výboru a tam je telefon ven. Já tu mám jenom vysílačku.
+
+[46] KOLÁŘ (phone1 3)
+STARÉ: Kdo to byl? Kdo vám volal? Tu ústřednu zrušili v sedmdesátém.
+NOVÉ:  Kdo to byl? Kdo vám to volal? Tu ústřednu přece zrušili v sedmdesátém roce.
+
+[47] KOLÁŘ (phone1 4)
+STARÉ: Jděte na výbor. Hned, prosím vás.
+NOVÉ:  Jděte na národní výbor. Prosím vás, hned.
+
+[48] KOLÁŘ (safe 1)
+STARÉ: Otevřeli jste trezor. Takže jste to četli. ... Byl bych radši, kdybyste nečetli poslední řádek.
+NOVÉ:  Takže jste otevřeli trezor. A četli jste to. ... Poslední podpis jste radši vidět neměli.
+
+[49] KOLÁŘ (safe 2)
+STARÉ: Ticho. Poslouchejte. Slyšíte kolovrat? Dokud ho slyšíte, zůstaňte, kde jste.
+NOVÉ:  Ticho. Poslouchejte. Slyšíte ten kolovrat? Dokud ho slyšíte, nikam nechoďte.
+
+[50] KOLÁŘ (school 1)
+STARÉ: Měl jsem v té škole kluka. Seděl u dveří. Taky se mě nikdy na nic nezeptal.
+NOVÉ:  Do té školy chodil můj kluk. Seděl u dveří. Ani on se mě nikdy na nic nezeptal.
+
+[51] KOLÁŘ (name1 1)
+STARÉ: Našli jste... Neříkejte to na téhle frekvenci. Prosím. Ještě ne.
+NOVÉ:  Vy jste našli... Neříkejte to do vysílačky. Prosím. Ještě ne.
+
+[52] KOLÁŘ (name1 2)
+STARÉ: V druhé třídě byla promítačka. Ona fotila, ta učitelka. Všechny.
+NOVÉ:  Ve čtvrté třídě mají promítačku. Učitelka děti fotila. Všechny.
+
+[53] KOLÁŘ (house 1)
+STARÉ: Sedmnáctka. Úvozem za kapličkou. Tam nepřede. Neuslyšíte ji přicházet.
+NOVÉ:  Sedmnáctka. Jděte úvozem za kapličku. Tam kolovrat neuslyšíte. Ani ji, až půjde k vám.
+
+[54] KOLÁŘ (house 2)
+STARÉ: Jak to vím. ... Měl jsem spoustu nocí na přemýšlení.
+NOVÉ:  Jak to vím? ... Měl jsem spoustu nocí na to, abych o tom přemýšlel.
+
+[55] KOLÁŘ (wheel 1)
+STARÉ: Točí se, že. Slyším ho přes vaši vysílačku.
+NOVÉ:  Už se točí, viďte? Slyším ho i přes vysílačku.
+
+[56] KOLÁŘ (wheel 2)
+STARÉ: Chvíli u něj posedí. Podívejte se za kamna.
+NOVÉ:  Teď u něj bude chvíli sedět. Podívejte se za kamna.
+
+[57] KOLÁŘ (mill 1)
+STARÉ: Linex jede sám. Bez lidí, bez objednávek, v účetnictví ani nit. Deset let plní plán.
+NOVÉ:  Linex běží sám. Nejsou tam dělníci ani zakázky a v účtech není jediná nit. A stejně už deset let plní plán.
+
+[58] KOLÁŘ (mill 2)
+STARÉ: Stroje přehluší vaše kroky. Až je vypnete, už ne.
+NOVÉ:  Přes hluk strojů vaše kroky neuslyší. Jakmile je vypnete, uslyší všechno.
+
+[59] KOLÁŘ (lift 1)
+STARÉ: To je výtah k sušárnám. Nikdy jsem žádnou četu dolů neposlal. Všichni šli sami.
+NOVÉ:  Tím výtahem se jede dolů k sušárnám. Já tam nikdy nikoho neposlal. Každá četa tam šla sama od sebe.
+
+[60] KOLÁŘ (lift 2)
+STARÉ: Ano. Byli i jiní.
+NOVÉ:  Ano. Nejste první.
+
+[61] ? (knock 1)
+STARÉ: (tři zaklepání zevnitř dveří)
+NOVÉ:  (tři zaklepání zevnitř na dveře)
+
+[62] KOLÁŘ (knock 2)
+STARÉ: Slyším to. Vždycky to slyším. Trubky, říkával jsem. Vzduch v kanálech.
+NOVÉ:  Slyším to. Slyším to pořád. Vždycky jsem říkal, že jsou to trubky. Že je to vzduch v potrubí.
+
+[63] KOLÁŘ (knock 3)
+STARÉ: Zaklepejte zpátky. Nikdy nikdo nezaklepal zpátky.
+NOVÉ:  Zaklepejte jí zpátky. To ještě nikdo neudělal.
+
+[64] KOLÁŘ (confess 1)
+STARÉ: Co tam je?
+NOVÉ:  Co je uvnitř?
+
+[65] KOLÁŘ (confess 2)
+STARÉ: Botičky. ... Ano. Zula by se. Byla dobře vychovaná.
+NOVÉ:  Botičky. ... Ano. Ta by se zula. Byla to slušně vychovaná holka.
+
+[66] KOLÁŘ (confess 3)
+STARÉ: Zamkl jsem to já. Ředitel to nařídil a já otočil klíčem a slyšel ji, a on se zeptal, je tam někdo, a já řekl, že ne.
+NOVÉ:  Zamkl jsem to já. Ředitel to nařídil a já otočil klíčem. Slyšel jsem ji. Zeptal se mě, jestli tam někdo je, a já řekl, že ne.
+
+[67] KOLÁŘ (confess 4)
+STARÉ: Žádný příkaz není. Nikdy nebyl. Každý rok ho napíšu.
+NOVÉ:  Žádný příkaz k práci neexistuje. Nikdy neexistoval. Píšu ho sám, každý rok znovu.
+
+[68] KOLÁŘ (confess 5)
+STARÉ: Moje skříňka, jedenačtyřicítka, u kanálu. Vezměte klíč. A pak utíkejte, protože teď ví, že to víte.
+NOVÉ:  U kanálu je moje skříňka, číslo jedenačtyřicet. Vezměte si z ní klíč. A pak utíkejte. Teď už ví, že to víte.
+
+[69] KOLÁŘ (marsh 1)
+STARÉ: To je močidlo. Máčel se v něm len. Jděte od lucerny k lucerně. Na ledě neběhejte a nestůjte u sebe.
+NOVÉ:  To je starý rybník, máčel se v něm len. Jděte od lucerny k lucerně. Na ledě neběhejte a nechoďte těsně u sebe.
+
+[70] KOLÁŘ (midnight 1)
+STARÉ: Ves je zas po tmě. Stáhla všechno do fabriky. Odpojte v trafu přívod Linexu, ručně. Pak bude mít zesilovač proud.
+NOVÉ:  Ves je zase po tmě. Všechen proud si stáhla do fabriky. Jděte do trafostanice a ručně odpojte přívod pro Linex. Pak půjde zapnout zesilovač.
+
+[71] KOLÁŘ (midnight 2)
+STARÉ: Budou stát na návsi. Těch čtyřicet. Jednou se podívali jinam. Vy to nedělejte.
+NOVÉ:  Na návsi budou stát lidé. Těch čtyřicet. Tenkrát se odvrátili. Vy se dívejte.
+
+[72] KOLÁŘ (linexOff 1)
+STARÉ: Zastavilo se to. Deset let, a zastavilo se to. ... Do ústředny. Rychle.
+NOVÉ:  Je ticho. Po deseti letech je konečně ticho. ... A teď do rozhlasové ústředny. Pospěšte si.
+
+[73] KOLÁŘ (amp 1)
+STARÉ: Elektronky se musí nahřát. Čtyřicet vteřin. Hlídejte dveře. Když se na ně díváte, dovnitř nemůžou.
+NOVÉ:  Elektronky se musejí nahřát, trvá to čtyřicet vteřin. Hlídejte dveře. Dokud se na ně díváte, dovnitř nemůžou.
+
+[74] TELEFON (major 1)
+STARÉ: Dobrý večer. Vaši dodávku vytáhli ze sněhu. Motor běží.
+NOVÉ:  Dobrý večer. Vaši dodávku už jsme vyprostili ze sněhu. Motor běží.
+
+[75] TELEFON (major 2)
+STARÉ: Na stole je formulář. Velmi krátký formulář.
+NOVÉ:  Na stole máte formulář. Je velice krátký.
+
+[76] KOLÁŘ (crews 1)
+STARÉ: Našli jste jejich zápisníky. Jirku. Toho, co volal na závod. Toho, co si zacpal uši. ... Ty příkazy jsem psal já. Nikdy jsem se nezeptal, co s nimi bylo.
+NOVÉ:  Našli jste jejich zápisky. Jirkovy. Toho, co volal na závod. I toho, co si zacpával uši. ... Ty příkazy jsem jim psal já. A nikdy jsem se nezeptal, co se s nimi stalo.
+
+[77] KOLÁŘ (crews 2)
+STARÉ: Jeden podpis ještě neproškrtla. Přiložte vysílačku k mikrofonu. ... Ať to řeknu sám.
+NOVÉ:  Zbývá jeden podpis, který ještě nepřeškrtla. Můj. Přiložte vysílačku k mikrofonu. ... Řeknu to sám.
+
+[78] ? (wrong 1)
+STARÉ: (amplióny zavyjí; to není ona)
+NOVÉ:  (amplióny zavyjí; tohle není ona)
+
+[79] KOLÁŘ, do mikrofonu
+STARÉ: Tady Jan Kolář. Mistr, směna C.
+NOVÉ:  Tady Jan Kolář. Mistr ze směny C.
+
+[80] KOLÁŘ, do mikrofonu
+STARÉ: Na Silvestra v osmašedesátém jsem zamkl sušárnu číslo tři. Uvnitř bylo dítě. Slyšel jsem ji klepat.
+NOVÉ:  Na Silvestra osmašedesát jsem zamkl sušárnu číslo tři. Uvnitř bylo dítě. Slyšel jsem, jak klepe.
+
+[81] KOLÁŘ, do mikrofonu
+STARÉ: Zeptali se mě, jestli tam někdo je. Řekl jsem, že ne. A pak jsem to podepsal.
+NOVÉ:  Zeptali se mě, jestli tam někdo je. Řekl jsem, že ne. A potom jsem to podepsal.
+
+[82] KOLÁŘ, do mikrofonu
+STARÉ: Jmenovala se Anežka Vránová. Bylo jí devět let. Byl tam někdo.
+NOVÉ:  Jmenovala se Anežka Vránová. Bylo jí devět let. Byla tam a já to věděl.
+
+
+======================================================================
+3. ZÁVĚRY (dabing)
+======================================================================
+
+[83] Konec „name“ 1
+STARÉ: Je půlnoc. Po celé zemi stojí lidé u studených radiátorů se skleničkou v ruce a rozhlas hraje hymnu.
+NOVÉ:  Je půlnoc. V celé republice stojí lidé u studených radiátorů, v ruce skleničku, a z rozhlasu hraje hymna.
+
+[84] Konec „name“ 2
+STARÉ: V Hluchově řeknou amplióny místo toho jméno.
+NOVÉ:  V Hluchově se místo ní z ampliónů ozve jméno.
+
+[85] Konec „name“ 4
+STARÉ: Na návsi se čtyřicet postav jedna po druhé otočí a poprvé po deseti letech se dívají správným směrem.
+NOVÉ:  Čtyřicet postav na návsi se jedna po druhé otočí. Poprvé po deseti letech se neodvracejí.
+
+[86] Konec „name“ 5
+STARÉ: A někdo přestane příst.
+NOVÉ:  A kolovrat se zastaví.
+
+[87] Konec „name“ 6
+STARÉ: Ráno vás u lípy najde pluh. Řidič tvrdí, že tu nikdy žádná ves nebyla. Řeknete mu to jméno. A počkáte, až si ho zapíše.
+NOVÉ:  Ráno vás u lípy najde řidič pluhu. Tvrdí, že tady nikdy žádná vesnice nebyla. Řeknete mu to jméno. A počkáte, až si ho zapíše.
+
+[88] Konec „nameSecret“ 1
+STARÉ: Podáte mu dvanáct letáků přeložených natřikrát. Jeden si přečte. Chvíli se dívá na silnici. Pak si ho strčí pod kabát, na levou stranu.
+NOVÉ:  Podáte mu dvanáct letáků přeložených natřikrát. Jeden si přečte a chvíli se dívá na silnici. Pak si ho schová pod kabát, na levou stranu.
+
+[89] Konec „sign“ 1
+STARÉ: Je to velmi krátký formulář.
+NOVÉ:  Ten formulář je opravdu krátký.
+
+[90] Konec „sign“ 2
+STARÉ: V dodávce je teplo. Silnice je protažená. Nikdo se na nic neptá a ty si všimneš, jak je to příjemné.
+NOVÉ:  V dodávce je teplo a silnice je prohrnutá. Nikdo se tě na nic neptá. Překvapí tě, jak je to příjemné.
+
+[91] Konec „sign“ 4
+STARÉ: Někdy v noci se ozve něco v trubkách. Třikrát krátce a pauza.
+NOVÉ:  Někdy v noci se z trubek ozve klepání. Třikrát krátce, pak chvíli nic.
+
+[92] Konec „sign“ 5
+STARÉ: Vzduch v kanálech, řekneš do prázdna.
+NOVÉ:  „To je jen vzduch v potrubí," řekneš, i když jsi doma sám.
+
+[93] Konec „sign“ 6
+STARÉ: 31. prosince 1979. Zvoní telefon. Starý muž potřebuje četu do Hluchova. Za kamny začne někdo příst.
+NOVÉ:  31. prosince 1979. Zvoní telefon. Nějaký starý pán shání četu do Hluchova. A za kamny se roztočí kolovrat.
+
+[94] Konec „voice“ 1
+STARÉ: Je půlnoc. V ampliónech zapraská a starý muž řekne nejdřív vlastní jméno.
+NOVÉ:  Je půlnoc. V ampliónech zapraská a ozve se starý muž. Nejdřív řekne svoje vlastní jméno.
+
+[95] Konec „voice“ 2
+STARÉ: Na návsi se otevře čtyřicet úst a říkají to s ním. Ta slova znají deset let.
+NOVÉ:  Čtyřicet lidí na návsi to říká s ním. Ta slova znají už deset let.
+
+[96] Konec „voice“ 3
+STARÉ: Červená nit dojde k poslednímu podpisu a zastaví se. Pak ji někdo velmi opatrně začne namotávat zpátky.
+NOVÉ:  Červená nit dojde k poslednímu podpisu a zastaví se. Pak ji někdo začne opatrně namotávat zpátky.
+
+[97] Konec „voice“ 4
+STARÉ: Daleko odtud si noční dispečer sundá sluchátka. Na dvoře stojí auto a na schodech jsou slyšet kroky. Oblékne si sváteční kabát a odemkne jim.
+NOVÉ:  Daleko odtud si noční dispečer sundá sluchátka. Na dvoře zastavilo auto a po schodech někdo jde. Vezme si sváteční kabát a odemkne jim.
+
+[98] Konec „voice“ 5
+STARÉ: Na silnici z vesnice stojí tři staré dodávky, jedna za druhou. Někdo jim ometl sníh z předních skel.
+NOVÉ:  U silnice za vesnicí stojí za sebou tři staré dodávky. Někdo jim z předních skel ometl sníh.
+
+[99] Konec „voice“ 6
+STARÉ: O rok později na Silvestra telefon nezazvoní. Stejně nejdeš spát. O půlnoci třikrát zaklepeš na trubku. A někde v domě někdo zaklepe zpátky.
+NOVÉ:  Za rok na Silvestra telefon nezazvoní. Stejně nejdeš spát. O půlnoci třikrát zaklepeš na trubku. A někde v domě ti někdo zaklepe zpátky.
+
+
+======================================================================
+4. ÚKOLY
+======================================================================
+
+[100] Úkol, kapitola 1
+STARÉ: Vezmi kombinačky z červené bedýnky za dodávkou.
+NOVÉ:  Vezmi si kombinačky z červené bedýnky za dodávkou.
+
+[101] Úkol, kapitola 1
+STARÉ: Jdi po silnici podél sloupů. Na konci přestřihni kombinačkami řetěz přes cestu.
+NOVÉ:  Jdi po silnici podél sloupů. Na konci přestřihni kombinačkami řetěz, který brání v cestě.
+
+[102] Úkol, kapitola 1
+STARÉ: Zahřej se v hasičské zbrojnici (červená vrata, na návsi vlevo). Ve skladu vezmi uhlí a zápalky a zatop v kamnech ve vedlejší místnosti.
+NOVÉ:  Zahřej se v hasičárně, má červená vrata vlevo na návsi. Uhlí a zápalky jsou ve skladu, kamna ve vedlejší místnosti.
+
+[103] Úkol, kapitola 1
+STARÉ: Vezmi klíč TRAFO z věšáku na zdi, v hasičárně v místnosti s kamny.
+NOVÉ:  Abys zapnul proud, musíš se dostat do trafostanice. Klíč TRAFO visí v hasičárně na zdi v místnosti s kamny.
+
+[104] Úkol, kapitola 1
+STARÉ: Najdi 3 pojistky: ve skladu hasičárny, v telefonní budce na návsi a uvnitř trafostanice TS 04 za hospodou. Tam je pak osaď do skříňky POJISTKY.
+NOVÉ:  V trafostanici TS 04 za hospodou chybí 3 pojistky. Jedna je ve skladu hasičárny, druhá v telefonní budce na návsi a třetí přímo v trafostanici. Osaď je do skříňky POJISTKY.
+
+[105] Úkol, kapitola 2
+STARÉ: Jdi do hospody U Lípy na pravé straně návsi. Měli by tam být všichni.
+NOVÉ:  Proud jde. Zajdi do hospody U Lípy na pravé straně návsi, předseda ti má podepsat výkaz.
+
+[106] Úkol, kapitola 2
+STARÉ: Hospoda je prázdná. Přečti si seznam hostů na výčepním pultu.
+NOVÉ:  V hospodě nikdo není. Zjisti, kdo tu měl být: seznam hostů leží na výčepu.
+
+[107] Úkol, kapitola 2
+STARÉ: Najdi klíč od sklepa: prohledej předsedův kabát v šatně hospody.
+NOVÉ:  Najdi předsedu. Zamčený je jen sklep a klíč od něj má předseda v kabátu. Kabát visí v šatně hospody.
+
+[108] Úkol, kapitola 2
+STARÉ: Jdi do sklepa (dveře SKLEP na konci chodby u kuchyně). V zadní místnosti stojí předseda omotaný nití. Vezmi mu z prstů klíč.
+NOVÉ:  Jdi do sklepa, dveře SKLEP jsou na konci chodby u kuchyně. Předseda je v zadní místnosti. Vezmi mu z ruky klíč od MNV.
+
+[109] Úkol, kapitola 2
+STARÉ: Vrať se nahoru do hospody a zvedni telefon, který zvoní v chodbě u sklepa.
+NOVÉ:  Nahoře v hospodě zvoní telefon, je v chodbě u dveří do sklepa. Zvedni ho.
+
+[110] Úkol, kapitola 3
+STARÉ: Odemkni předsedovým klíčem MNV. Je to budova se dvěma vlajkami na západní straně návsi.
+NOVÉ:  Jdi na MNV, je to budova se dvěma vlajkami na západní straně návsi. Odemkneš ji klíčem od předsedy.
+
+[111] Úkol, kapitola 3
+STARÉ: Otevři trezor v kanceláři předsedy. Kód je den a měsíc: přečti sdělení na stole tajemnice a zápis v zasedací síni.
+NOVÉ:  Zjisti, co vesnice tají: otevři trezor v kanceláři předsedy. Kód je den a měsíc. Přečti si vzkaz na stole tajemnice a zápis ze schůze v zasedací síni.
+
+[112] Úkol, kapitola 3
+STARÉ: Hlavní dveře jsou zašité. Vezmi nůžky u šicího stroje v kanceláři tajemnice a přestřihni nitě. Cestou se před ní schovávej.
+NOVÉ:  Někdo zašil hlavní dveře nití. Vezmi si nůžky u šicího stroje v kanceláři tajemnice, přestřihni nitě a dostaň se ven. Cestou se před ní schovávej.
+
+[113] Úkol, kapitola 4
+STARÉ: Jdi do školy na severozápad od návsi. Klíč máš z trezoru.
+NOVÉ:  V trezoru byl klíč od školy. Jdi tam, je na severozápad od návsi, a zjisti, o které holce všichni mlčí.
+
+[114] Úkol, kapitola 4
+STARÉ: Ve školní šatně si prohlédni poslední háček, ten beze jména.
+NOVÉ:  Jdi do školní šatny a prohlédni si poslední háček, ten beze jména.
+
+[115] Úkol, kapitola 4
+STARÉ: Otevři skříň v kabinetu třemi zvířátky. Přečti zasedací pořádek ve 4. třídě: kdo seděl před prázdným místem, kdo za ním a kdo chybí. Zvířátka jsou nad háčky v šatně.
+NOVÉ:  Věci té holky jsou zamčené ve skříni v kabinetu. Otevřou ji tři zvířátka: kdo seděl před prázdným místem, kdo za ním a kdo chybí. Jména najdeš v zasedacím pořádku ve 4. třídě, zvířátka nad háčky v šatně.
+
+[116] Úkol, kapitola 4
+STARÉ: Spusť promítačku ve 4. třídě. Chybí jí žárovka: leží na bedně v nářaďovně za tělocvičnou.
+NOVÉ:  Zjisti, kde ta holka bydlela. Učitelka děti fotila: spusť promítačku ve 4. třídě. Žárovka do ní leží na bedně v nářaďovně za tělocvičnou.
+
+[117] Úkol, kapitola 5
+STARÉ: Jdi k domu č. p. 17, úvozem za kapličkou, a strhni ze dveří rudou pečeť.
+NOVÉ:  Holka bydlela v domě č. p. 17. Jdi úvozem za kapličku a strhni ze dveří červenou pečeť.
+
+[118] Úkol, kapitola 5
+STARÉ: Zatop v kuchyni domu č. p. 17. Uhlí je v kůlně na konci chodby. Teplo uvolní přimrzlé dveře do ložnice.
+NOVÉ:  Dveře do ložnice jsou přimrzlé. Zatop v kuchyni a povolí. Uhlí je v kůlně na konci chodby.
+
+[119] Úkol, kapitola 5
+STARÉ: Oprav kolovrat v kuchyni. Najdi tři díly: šňůru na stole ve světnici, šlapku na posteli v ložnici a křídlo na posteli v pokojíku.
+NOVÉ:  Marie schovala píchačku do fabriky za kamna v kuchyni, ale kikimora ji nepustí, dokud se v kuchyni zase neroztočí kolovrat. Oprav ho: šňůra je na stole ve světnici, šlapka na posteli v ložnici a křídlo na posteli v pokojíku.
+
+[120] Úkol, kapitola 5
+STARÉ: Za kamny v kuchyni se uvolnila cihla. Sáhni do škvíry.
+NOVÉ:  Kolovrat se točí a kikimora dala pokoj. Cihla za kamny v kuchyni povolila: sáhni tam a vezmi si Mariinu píchačku.
+
+[121] Úkol, kapitola 6
+STARÉ: Jdi do fabriky LINEX na severním konci vsi. Hned za vchodem si u turniketu píchni Mariinou kartou.
+NOVÉ:  Holka tu noc utekla do fabriky LINEX. Stojí na severním konci vsi. S Mariinou píchačkou se dostaneš dovnitř: píchni si u turniketu.
+
+[122] Úkol, kapitola 6
+STARÉ: Vypni v přádelně tři řady strojů. Vypínače ŘADA 1, 2 a 3 jsou u protější, pravé a levé stěny.
+NOVÉ:  Musíš dolů k sušárnám, ale stroje berou výtahu všechen proud. Vypni v hale tři řady strojů. Vypínače ŘADA 1, 2 a 3 jsou na protější, pravé a levé stěně.
+
+[123] Úkol, kapitola 6
+STARÉ: Získej klíč od sušárny. Jdi schodištěm v rohu haly do kanceláří. U ředitele zmáčkni čtyři tlačítka v pořadí, které je připsané na dopisu na jeho stole.
+NOVÉ:  K výtahu potřebuješ klíč od sušárny. Jdi po schodech v rohu haly do kanceláří. U ředitele zmáčkni čtyři tlačítka v pořadí, které je připsané na dopisu na jeho stole.
+
+[124] Úkol, kapitola 6
+STARÉ: Otevři v barvírně za halou oba ventily PÁRA 1 a 2. Jsou na opačných koncích a druhý musíš stihnout, než klesne tlak.
+NOVÉ:  Výtah potřebuje i páru. V barvírně za halou otevři ventily PÁRA 1 a PÁRA 2. Jsou na opačných koncích, k druhému si pospěš, než klesne tlak.
+
+[125] Úkol, kapitola 6
+STARÉ: Sjeď nákladním výtahem za halou dolů k sušárnám. Nahoru už nepojede, tak si tu nejdřív doděl, co chceš.
+NOVÉ:  Výtah je připravený, najdeš ho za halou. Jede jen dolů, tak si nejdřív dodělej, co tu nahoře ještě chceš.
+
+[126] Úkol, kapitola 7
+STARÉ: V chodbách leží tři mrtví montéři. Prohledej jejich těla: jeden má v náprsní kapse pojistku, druhý pod kabátem ruční kolo. Přečti si i jejich zápisky.
+NOVÉ:  Za dveřmi sušárny 3 něco klepe. Abys je otevřel, potřebuješ pojistku a ruční kolo. Mají je dva mrtví montéři v chodbách: jeden v náprsní kapse, druhý pod kabátem.
+
+[127] Úkol, kapitola 7
+STARÉ: Najdi ruční kolo ke dveřím sušárny 3. Má ho pod kabátem mrtvý montér v místnosti nejblíž výtahu.
+NOVÉ:  Pojistku máš. Teď najdi ruční kolo ke dveřím sušárny 3: má ho pod kabátem mrtvý montér v místnosti nejblíž výtahu.
+
+[128] Úkol, kapitola 7
+STARÉ: Jdi k sušárně 3. Osaď pojistku do skříňky vedle dveří, ať se rozsvítí, a pak třikrát zaklepej zpátky.
+NOVÉ:  Jdi k sušárně 3. Osaď pojistku do skříňky vedle dveří a pak na dveře zaklepej.
+
+[129] Úkol, kapitola 7
+STARÉ: Otevři ručním kolem dveře sušárny 3 (drž klávesu).
+NOVÉ:  Otevři ručním kolem dveře sušárny 3. Klávesu drž.
+
+[130] Úkol, kapitola 7
+STARÉ: Vejdi do sušárny 3. Podívej se, co tam leží, a pak otevři červenou brašnu.
+NOVÉ:  Vejdi do sušárny 3, podívej se, co tam leží, a otevři červenou brašnu.
+
+[131] Úkol, kapitola 7
+STARÉ: Utíkej ke dveřím KANÁL na pravém konci chodeb. Za nimi vezmi ze skříňky 41 klíč od rozhlasové ústředny.
+NOVÉ:  Výtah už nejede, ven se dostaneš jen kanálem. Utíkej ke dveřím KANÁL na pravém konci chodeb. V té místnosti otevři skříňku 41 a vezmi z ní klíč. Bez něj vesnici neřekneš, co se stalo.
+
+[132] Úkol, kapitola 7
+STARÉ: Uteč ven: vlez do KANÁLU Č. 3. Je ve stejné místnosti jako skříňka 41.
+NOVÉ:  Máš klíč od rozhlasové ústředny. Teď vylez ven KANÁLEM Č. 3, je ve stejné místnosti jako skříňka 41.
+
+[133] Úkol, kapitola 7
+STARÉ: Jsi venku, na zamrzlém rybníku za fabrikou. Přejdi led od lucerny k lucerně a neběhej. Na druhém konci vylez po schodech na hráz do vsi.
+NOVÉ:  Jsi venku, na rybníku za fabrikou. Vrať se do vsi: jdi po ledu od lucerny k lucerně, neběhej, a na konci vylez po schodech na hráz.
+
+[134] Úkol, kapitola 8
+STARÉ: Vrať se do trafostanice TS 04 za hospodou. V místnosti vpravo vytrhni červený přívod LINEX (drž klávesu).
+NOVÉ:  Fabrika si zase stáhla všechen proud. V trafostanici TS 04 za hospodou vytrhni v místnosti vpravo červený přívod LINEX. Klávesu drž.
+
+[135] Úkol, kapitola 8
+STARÉ: Jdi na MNV. Odemkni rozhlasovou ústřednu na pravém konci chodby a zapni zesilovač.
+NOVÉ:  Teď tě může slyšet celá ves. Na MNV odemkni rozhlasovou ústřednu na pravém konci chodby a zapni zesilovač.
+
+[136] Úkol, kapitola 8
+STARÉ: Rozhodni se. Řekni do mikrofonu, kdo tam byl: jméno, datum narození a číslo domu. Nebo podepiš formulář na stole.
+NOVÉ:  Rozhodni se. Řekni do mikrofonu, kdo ta holka byla: jméno, datum narození a číslo domu. Všechno je v jejím rodném listu v Dokumentech. Nebo podepiš formulář na stole.
+
+
+======================================================================
+5. PŘEDMĚTY A LETÁKY
+======================================================================
+
+[137] Popis: Kombinačky
+STARÉ: Přestřihnou řetěz, drát i plombu.
+NOVÉ:  Přeštípnou řetěz, drát i plombu.
+
+[138] Popis: Zápalky Solo Sušice
+STARÉ: Půl krabičky. Suché.
+NOVÉ:  Půl krabičky, suché.
+
+[139] Popis: Klíč SKLEP
+STARÉ: Z kabátu předsedy.
+NOVÉ:  Byl v předsedově kabátu.
+
+[140] Popis: Klíč MNV
+STARÉ: Národní výbor. Byl zamotaný do ruky.
+NOVÉ:  Od národního výboru. Předseda ho svíral v omotané ruce.
+
+[141] Popis: Klíč ARCHIV
+STARÉ: Ze stolu tajemnice.
+NOVÉ:  Byl na stole u tajemnice.
+
+[142] Popis: Klíč ŠKOLA
+STARÉ: Byl v trezoru. Kdo zamyká školu do trezoru?
+NOVÉ:  Byl v trezoru. Kdo schovává klíč od školy do trezoru?
+
+[143] Popis: Krejčovské nůžky
+STARÉ: Stříhají nit. Vždycky jen nit.
+NOVÉ:  Přestřihnou nitě, kterými jsou zašité dveře.
+
+[144] Předmět
+STARÉ: Hrací strojek
+NOVÉ:  Hrací skříňka
+
+[145] Popis: Hrací skříňka
+STARÉ: Postav ho a nech hrát. Půjde za ním.
+NOVÉ:  Polož ho na zem a nech ho hrát. Půjde za ním.
+
+[146] Popis: Hnací šňůra
+STARÉ: Voskovaná lněná šňůra, pořád vláčná.
+NOVÉ:  Voskovaná lněná šňůra, pořád ohebná.
+
+[147] Popis: Šlapka
+STARÉ: Prošlapaná jednou malou nohou vedle větší.
+NOVÉ:  Prošlapaná dvěma nohama, velkou a vedle ní malou.
+
+[148] Předmět
+STARÉ: Mariina píchačka
+NOVÉ:  Mariina píchačka do fabriky
+
+[149] Popis: Mariina píchačka do fabriky
+STARÉ: LINEX n. p., závod 04. Osobní číslo 217.
+NOVÉ:  Pustí tě turniketem do fabriky LINEX. Osobní číslo 217.
+
+[150] Popis: Klíč SUŠÁRNA
+STARÉ: Těžký. Ohmataný jen z jedné strany.
+NOVÉ:  Těžký klíč, patří do panelu nákladního výtahu.
+
+[151] Popis: Ruční kolo
+STARÉ: Pasuje na vřeteno tlakových dveří.
+NOVÉ:  Patří na dveře sušárny 3.
+
+[152] Předmět
+STARÉ: Pojistka výtahu
+NOVÉ:  Pojistka
+
+[153] Popis: Pojistka
+STARÉ: Byla v náprsní kapse mrtvého.
+NOVÉ:  Patří do skříňky u sušárny 3. Měl ji v kapse mrtvý montér.
+
+[154] Popis: Klíč ROZHLAS
+STARÉ: Rozhlasová ústředna na MNV.
+NOVÉ:  Od rozhlasové ústředny na MNV, na pravém konci chodby.
+
+[155] Leták 1
+STARÉ: „Oni mají tanky. My máme názvy ulic, a dnes v noci jsme sundali cedule."
+NOVÉ:  „Oni mají tanky. My máme názvy ulic a dneska v noci jsme sundali cedule."
+
+[156] Leták 2
+STARÉ: „Nebojte se. A když se bojíte, bojte se společně."
+NOVÉ:  „Nebojte se. A jestli se bojíte, nebuďte na to sami."
+
+[157] Leták 4
+STARÉ: „Napište si, co jste dnes viděli. Připište datum. Dobře to schovejte."
+NOVÉ:  „Zapište si, co jste dnes viděli. Připište datum a dobře to schovejte."
+
+[158] Leták 5
+STARÉ: „Skládala A. V., devět a tři čtvrtě roku."
+NOVÉ:  „Poskládala A. V., devět let a tři čtvrtě."
+
+[159] Leták 6
+STARÉ: „Kdo mlčí, souhlasí. Kdo souhlasí, podepíše. Kdo podepíše, zapomene."
+NOVÉ:  „Kdo mlčí, souhlasí. Kdo souhlasí, podepíše. A kdo podepíše, zapomene."
+
+[160] Leták 7
+STARÉ: „Budou říkat, že to nebylo tak zlé. Zeptejte se jich, kdo chybí."
+NOVÉ:  „Budou vám říkat, že to nebylo tak hrozné. Zeptejte se jich, kdo chybí."
+
+[161] Leták 8
+STARÉ: „Zima není argument."
+NOVÉ:  „Že je zima, není výmluva."
+
+[162] Leták 9
+STARÉ: „Půjčte to sousedovi. Pokud takového nemáte, buďte jím."
+NOVÉ:  „Půjčte to sousedovi, kterému věříte. A když žádného takového nemáte, buďte takovým sousedem vy."
+
+[163] Leták 10
+STARÉ: „Máma říká, že kamna jsou slib."
+NOVÉ:  „Maminka říká, že dokud se v kamnech topí, někdo na tebe čeká."
+
+[164] Leták 11
+STARÉ: „Když někdo klepe, otevřete."
+NOVÉ:  „Když někdo klepe, otevřete mu."
+
+[165] Leták 12
+STARÉ: „Je jich dvě stě. Počítala jsem to."
+NOVÉ:  „Je jich přesně dvě stě. Počítala jsem je."

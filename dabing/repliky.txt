@@ -1,6 +1,6 @@
 ﻿KIKIMORA: repliky k nadabování (čeština)
 
-Replik: 70, dohromady zhruba 8 minut řeči.
+Replik: 70, dohromady zhruba 9 minut řeči.
 
 POSTAVY
   KOLÁŘ     Jan Kolář, dispečer, starší muž. Mluví z vysílačky a z telefonu.
@@ -21,17 +21,17 @@ JAK NAHRÁVAT
 01-kolar-intro-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  věcně, pracovně
-  Text:    Tady dispečink. Haló, slyšíte mě? ... Dobře. Jste jediný vůz, který jsem tam dostal.
+  Text:    Dispečink volá četu. Slyšíte mě? ... Výborně. Jste jediní, koho se mi tam nahoru povedlo dostat.
 
 02-kolar-intro-2.mp3
   Kdo:     KOLÁŘ
   Nálada:  nesvůj, nejistě
-  Text:    Od poledne spadlo o pětadvacet stupňů. Půlka republiky je po tmě. Ale Hluchov je... zvláštní.
+  Text:    Od poledne se ochladilo o pětadvacet stupňů. Půlka republiky je bez proudu. Ale s Hluchovem je to... jiné.
 
 03-kolar-intro-3.mp3
   Kdo:     KOLÁŘ
   Nálada:  věcně, pracovně
-  Text:    Příkaz leží na bednách vedle dodávky. Vezměte si zezadu kombinačky. A nenechte zhasnout baterku, je na dynamo: musíte točit.
+  Text:    Příkaz k práci leží na bednách vedle dodávky. Vzadu si vezměte kombinačky. A hlídejte si baterku. Je na dynamo, musíte ji natáčet kličkou.
 
 
 ==== U zavřené brány s řetězem. ====
@@ -39,7 +39,7 @@ JAK NAHRÁVAT
 04-kolar-chain-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  nesvůj, nejistě
-  Text:    Cesta je na řetěz? To je... ještě z dřívějška. Přestřihněte to. Já si to zodpovím.
+  Text:    Přes cestu je řetěz? Ten je tam... ještě z dřívějška. Přestřihněte ho, beru to na sebe.
 
 
 ==== Hráči došli do vesnice. ====
@@ -47,12 +47,12 @@ JAK NAHRÁVAT
 05-kolar-village-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  věcně, pracovně
-  Text:    Uvidíte náves. Vlevo od lípy je hasičárna, jsou tam kamna. Zatopte, nebo vás zima dostane dřív než cokoli jiného.
+  Text:    Za chvíli uvidíte náves. Vlevo od lípy je hasičárna a v ní kamna. Hned si zatopte, nebo tam umrznete.
 
 06-kolar-village-2.mp3
   Kdo:     KOLÁŘ
   Nálada:  vystrašeně
-  Text:    A... kdyby někdo klepal, nechoďte se dívat. To jsou trubky. Staré trubky.
+  Text:    A... kdybyste slyšeli klepání, nechoďte za ním. To jsou jen trubky. Staré trubky.
 
 
 ==== Zapnuli proud v trafostanici. ====
@@ -60,12 +60,12 @@ JAK NAHRÁVAT
 07-kolar-power-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  s úžasem
-  Text:    Vidím vás na panelu. V Hluchově se svítí. Po... no. Po dlouhé době.
+  Text:    Vidím to na panelu. V Hluchově se svítí. Po... po hodně dlouhé době.
 
 08-kolar-power-2.mp3
   Kdo:     KOLÁŘ
   Nálada:  věcně, pracovně
-  Text:    Je Silvestr, budou všichni v hospodě. Zajděte tam, ať vám předseda podepíše výkaz, a můžete domů.
+  Text:    Je Silvestr, všichni budou v hospodě. Nechte si od předsedy podepsat výkaz a můžete domů.
 
 
 ==== Hospoda je prázdná. ====
@@ -73,12 +73,12 @@ JAK NAHRÁVAT
 09-kolar-pubEmpty-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  vystrašeně
-  Text:    Nikdo? Čtyřicet jedna míst a nikdo. ... Kolik míst jste říkali?
+  Text:    Nikdo tam není? Prostřeno pro jedenačtyřicet lidí a nikde nikdo? ... Kolik jste říkali, že je tam míst?
 
 10-kolar-pubEmpty-2.mp3
   Kdo:     KOLÁŘ
   Nálada:  nesvůj, nejistě
-  Text:    Najděte předsedu. Jeho klíč je od národního výboru, tam je linka ven. Já mám jen vysílačku.
+  Text:    Najděte předsedu. Má klíč od národního výboru a tam je telefon ven. Já tu mám jenom vysílačku.
 
 
 ==== Zazvonil telefon a ozvalo se jen klepání. Kolář to slyšel přes vysílačku. ====
@@ -86,12 +86,12 @@ JAK NAHRÁVAT
 11-kolar-phone1-3.mp3
   Kdo:     KOLÁŘ
   Nálada:  vystrašeně
-  Text:    Kdo to byl? Kdo vám volal? Tu ústřednu zrušili v sedmdesátém.
+  Text:    Kdo to byl? Kdo vám to volal? Tu ústřednu přece zrušili v sedmdesátém roce.
 
 12-kolar-phone1-4.mp3
   Kdo:     KOLÁŘ
   Nálada:  naléhavě, rychle
-  Text:    Jděte na výbor. Hned, prosím vás.
+  Text:    Jděte na národní výbor. Prosím vás, hned.
 
 
 ==== Otevřeli trezor na národním výboru. ====
@@ -99,12 +99,12 @@ JAK NAHRÁVAT
 13-kolar-safe-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  provinile, těžko se mu mluví
-  Text:    Otevřeli jste trezor. Takže jste to četli. ... Byl bych radši, kdybyste nečetli poslední řádek.
+  Text:    Takže jste otevřeli trezor. A četli jste to. ... Poslední podpis jste radši vidět neměli.
 
 14-kolar-safe-2.mp3
   Kdo:     KOLÁŘ
   Nálada:  šeptem
-  Text:    Ticho. Poslouchejte. Slyšíte kolovrat? Dokud ho slyšíte, zůstaňte, kde jste.
+  Text:    Ticho. Poslouchejte. Slyšíte ten kolovrat? Dokud ho slyšíte, nikam nechoďte.
 
 
 ==== Ve škole. ====
@@ -112,7 +112,7 @@ JAK NAHRÁVAT
 15-kolar-school-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  smutně, pomalu
-  Text:    Měl jsem v té škole kluka. Seděl u dveří. Taky se mě nikdy na nic nezeptal.
+  Text:    Do té školy chodil můj kluk. Seděl u dveří. Ani on se mě nikdy na nic nezeptal.
 
 
 ==== Našli první část jména. ====
@@ -120,12 +120,12 @@ JAK NAHRÁVAT
 16-kolar-name1-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  vystrašeně
-  Text:    Našli jste... Neříkejte to na téhle frekvenci. Prosím. Ještě ne.
+  Text:    Vy jste našli... Neříkejte to do vysílačky. Prosím. Ještě ne.
 
 17-kolar-name1-2.mp3
   Kdo:     KOLÁŘ
   Nálada:  smutně, pomalu
-  Text:    V druhé třídě byla promítačka. Ona fotila, ta učitelka. Všechny.
+  Text:    Ve čtvrté třídě mají promítačku. Učitelka děti fotila. Všechny.
 
 
 ==== V domě číslo 17. ====
@@ -133,12 +133,12 @@ JAK NAHRÁVAT
 18-kolar-house-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  šeptem
-  Text:    Sedmnáctka. Úvozem za kapličkou. Tam nepřede. Neuslyšíte ji přicházet.
+  Text:    Sedmnáctka. Jděte úvozem za kapličku. Tam kolovrat neuslyšíte. Ani ji, až půjde k vám.
 
 19-kolar-house-2.mp3
   Kdo:     KOLÁŘ
   Nálada:  provinile, těžko se mu mluví
-  Text:    Jak to vím. ... Měl jsem spoustu nocí na přemýšlení.
+  Text:    Jak to vím? ... Měl jsem spoustu nocí na to, abych o tom přemýšlel.
 
 
 ==== Slyší kolovrat. ====
@@ -146,12 +146,12 @@ JAK NAHRÁVAT
 20-kolar-wheel-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  šeptem
-  Text:    Točí se, že. Slyším ho přes vaši vysílačku.
+  Text:    Už se točí, viďte? Slyším ho i přes vysílačku.
 
 21-kolar-wheel-2.mp3
   Kdo:     KOLÁŘ
   Nálada:  šeptem
-  Text:    Chvíli u něj posedí. Podívejte se za kamna.
+  Text:    Teď u něj bude chvíli sedět. Podívejte se za kamna.
 
 
 ==== Příchod do továrny Linex. ====
@@ -159,12 +159,12 @@ JAK NAHRÁVAT
 22-kolar-mill-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  nesvůj, nejistě
-  Text:    Linex jede sám. Bez lidí, bez objednávek, v účetnictví ani nit. Deset let plní plán.
+  Text:    Linex běží sám. Nejsou tam dělníci ani zakázky a v účtech není jediná nit. A stejně už deset let plní plán.
 
 23-kolar-mill-2.mp3
   Kdo:     KOLÁŘ
   Nálada:  nesvůj, nejistě
-  Text:    Stroje přehluší vaše kroky. Až je vypnete, už ne.
+  Text:    Přes hluk strojů vaše kroky neuslyší. Jakmile je vypnete, uslyší všechno.
 
 
 ==== U výtahu do sušáren. ====
@@ -172,12 +172,12 @@ JAK NAHRÁVAT
 24-kolar-lift-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  provinile, těžko se mu mluví
-  Text:    To je výtah k sušárnám. Nikdy jsem žádnou četu dolů neposlal. Všichni šli sami.
+  Text:    Tím výtahem se jede dolů k sušárnám. Já tam nikdy nikoho neposlal. Každá četa tam šla sama od sebe.
 
 25-kolar-lift-2.mp3
   Kdo:     KOLÁŘ
   Nálada:  provinile, těžko se mu mluví
-  Text:    Ano. Byli i jiní.
+  Text:    Ano. Nejste první.
 
 
 ==== Klepání. ====
@@ -185,12 +185,12 @@ JAK NAHRÁVAT
 26-kolar-knock-2.mp3
   Kdo:     KOLÁŘ
   Nálada:  zlomeně
-  Text:    Slyším to. Vždycky to slyším. Trubky, říkával jsem. Vzduch v kanálech.
+  Text:    Slyším to. Slyším to pořád. Vždycky jsem říkal, že jsou to trubky. Že je to vzduch v potrubí.
 
 27-kolar-knock-3.mp3
   Kdo:     KOLÁŘ
   Nálada:  smutně, pomalu
-  Text:    Zaklepejte zpátky. Nikdy nikdo nezaklepal zpátky.
+  Text:    Zaklepejte jí zpátky. To ještě nikdo neudělal.
 
 
 ==== Kolář se přiznává. ====
@@ -198,27 +198,27 @@ JAK NAHRÁVAT
 28-kolar-confess-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  vystrašeně
-  Text:    Co tam je?
+  Text:    Co je uvnitř?
 
 29-kolar-confess-2.mp3
   Kdo:     KOLÁŘ
   Nálada:  zlomeně
-  Text:    Botičky. ... Ano. Zula by se. Byla dobře vychovaná.
+  Text:    Botičky. ... Ano. Ta by se zula. Byla to slušně vychovaná holka.
 
 30-kolar-confess-3.mp3
   Kdo:     KOLÁŘ
   Nálada:  zlomeně
-  Text:    Zamkl jsem to já. Ředitel to nařídil a já otočil klíčem a slyšel ji, a on se zeptal, je tam někdo, a já řekl, že ne.
+  Text:    Zamkl jsem to já. Ředitel to nařídil a já otočil klíčem. Slyšel jsem ji. Zeptal se mě, jestli tam někdo je, a já řekl, že ne.
 
 31-kolar-confess-4.mp3
   Kdo:     KOLÁŘ
   Nálada:  provinile, těžko se mu mluví
-  Text:    Žádný příkaz není. Nikdy nebyl. Každý rok ho napíšu.
+  Text:    Žádný příkaz k práci neexistuje. Nikdy neexistoval. Píšu ho sám, každý rok znovu.
 
 32-kolar-confess-5.mp3
   Kdo:     KOLÁŘ
   Nálada:  naléhavě, rychle
-  Text:    Moje skříňka, jedenačtyřicítka, u kanálu. Vezměte klíč. A pak utíkejte, protože teď ví, že to víte.
+  Text:    U kanálu je moje skříňka, číslo jedenačtyřicet. Vezměte si z ní klíč. A pak utíkejte. Teď už ví, že to víte.
 
 
 ==== V močálu. ====
@@ -226,7 +226,7 @@ JAK NAHRÁVAT
 33-kolar-marsh-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  nesvůj, nejistě
-  Text:    To je močidlo. Máčel se v něm len. Jděte od lucerny k lucerně. Na ledě neběhejte a nestůjte u sebe.
+  Text:    To je starý rybník, máčel se v něm len. Jděte od lucerny k lucerně. Na ledě neběhejte a nechoďte těsně u sebe.
 
 
 ==== Blíží se půlnoc. ====
@@ -234,12 +234,12 @@ JAK NAHRÁVAT
 34-kolar-midnight-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  naléhavě, rychle
-  Text:    Ves je zas po tmě. Stáhla všechno do fabriky. Odpojte v trafu přívod Linexu, ručně. Pak bude mít zesilovač proud.
+  Text:    Ves je zase po tmě. Všechen proud si stáhla do fabriky. Jděte do trafostanice a ručně odpojte přívod pro Linex. Pak půjde zapnout zesilovač.
 
 35-kolar-midnight-2.mp3
   Kdo:     KOLÁŘ
   Nálada:  vystrašeně
-  Text:    Budou stát na návsi. Těch čtyřicet. Jednou se podívali jinam. Vy to nedělejte.
+  Text:    Na návsi budou stát lidé. Těch čtyřicet. Tenkrát se odvrátili. Vy se dívejte.
 
 
 ==== Linex je vypnutý. ====
@@ -247,7 +247,7 @@ JAK NAHRÁVAT
 36-kolar-linexOff-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  naléhavě, rychle
-  Text:    Zastavilo se to. Deset let, a zastavilo se to. ... Do ústředny. Rychle.
+  Text:    Je ticho. Po deseti letech je konečně ticho. ... A teď do rozhlasové ústředny. Pospěšte si.
 
 
 ==== Zesilovač v rozhlase se nahřívá. ====
@@ -255,7 +255,7 @@ JAK NAHRÁVAT
 37-kolar-amp-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  naléhavě, rychle
-  Text:    Elektronky se musí nahřát. Čtyřicet vteřin. Hlídejte dveře. Když se na ně díváte, dovnitř nemůžou.
+  Text:    Elektronky se musejí nahřát, trvá to čtyřicet vteřin. Hlídejte dveře. Dokud se na ně díváte, dovnitř nemůžou.
 
 
 ==== Major v telefonu nabízí podpis. ====
@@ -263,12 +263,12 @@ JAK NAHRÁVAT
 38-telefon-major-1.mp3
   Kdo:     TELEFON
   Nálada:  chladně, úředně, výhružně
-  Text:    Dobrý večer. Vaši dodávku vytáhli ze sněhu. Motor běží.
+  Text:    Dobrý večer. Vaši dodávku už jsme vyprostili ze sněhu. Motor běží.
 
 39-telefon-major-2.mp3
   Kdo:     TELEFON
   Nálada:  chladně, úředně, výhružně
-  Text:    Na stole je formulář. Velmi krátký formulář.
+  Text:    Na stole máte formulář. Je velice krátký.
 
 40-telefon-major-3.mp3
   Kdo:     TELEFON
@@ -281,12 +281,12 @@ JAK NAHRÁVAT
 41-kolar-crews-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  provinile, těžko se mu mluví
-  Text:    Našli jste jejich zápisníky. Jirku. Toho, co volal na závod. Toho, co si zacpal uši. ... Ty příkazy jsem psal já. Nikdy jsem se nezeptal, co s nimi bylo.
+  Text:    Našli jste jejich zápisky. Jirkovy. Toho, co volal na závod. I toho, co si zacpával uši. ... Ty příkazy jsem jim psal já. A nikdy jsem se nezeptal, co se s nimi stalo.
 
 42-kolar-crews-2.mp3
   Kdo:     KOLÁŘ
   Nálada:  pevně, rozhodně
-  Text:    Jeden podpis ještě neproškrtla. Přiložte vysílačku k mikrofonu. ... Ať to řeknu sám.
+  Text:    Zbývá jeden podpis, který ještě nepřeškrtla. Můj. Přiložte vysílačku k mikrofonu. ... Řeknu to sám.
 
 
 ==== Rada: ohřát se u kamen. ====
@@ -319,22 +319,22 @@ Třetí konec: Kolářovo přiznání z vysílačky jde do rozhlasu po celé ves
 46-kolar-rozhlas-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  pevně, rozhodně
-  Text:    Tady Jan Kolář. Mistr, směna C.
+  Text:    Tady Jan Kolář. Mistr ze směny C.
 
 47-kolar-rozhlas-2.mp3
   Kdo:     KOLÁŘ
   Nálada:  provinile, těžko se mu mluví
-  Text:    Na Silvestra v osmašedesátém jsem zamkl sušárnu číslo tři. Uvnitř bylo dítě. Slyšel jsem ji klepat.
+  Text:    Na Silvestra osmašedesát jsem zamkl sušárnu číslo tři. Uvnitř bylo dítě. Slyšel jsem, jak klepe.
 
 48-kolar-rozhlas-3.mp3
   Kdo:     KOLÁŘ
   Nálada:  provinile, těžko se mu mluví
-  Text:    Zeptali se mě, jestli tam někdo je. Řekl jsem, že ne. A pak jsem to podepsal.
+  Text:    Zeptali se mě, jestli tam někdo je. Řekl jsem, že ne. A potom jsem to podepsal.
 
 49-kolar-rozhlas-4.mp3
   Kdo:     KOLÁŘ
   Nálada:  zlomeně
-  Text:    Jmenovala se Anežka Vránová. Bylo jí devět let. Byl tam někdo.
+  Text:    Jmenovala se Anežka Vránová. Bylo jí devět let. Byla tam a já to věděl.
 
 
 ==== Konec 1: jméno ====
@@ -343,12 +343,12 @@ Vypravěč pod závěrečným obrazem.
 50-vypravec-konec-name-1.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  klidně, jako vyprávění
-  Text:    Je půlnoc. Po celé zemi stojí lidé u studených radiátorů se skleničkou v ruce a rozhlas hraje hymnu.
+  Text:    Je půlnoc. V celé republice stojí lidé u studených radiátorů, v ruce skleničku, a z rozhlasu hraje hymna.
 
 51-vypravec-konec-name-2.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  klidně, jako vyprávění
-  Text:    V Hluchově řeknou amplióny místo toho jméno.
+  Text:    V Hluchově se místo ní z ampliónů ozve jméno.
 
 52-vypravec-konec-name-3.mp3
   Kdo:     VYPRAVĚČ
@@ -358,17 +358,17 @@ Vypravěč pod závěrečným obrazem.
 53-vypravec-konec-name-4.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  vážně, pomalu
-  Text:    Na návsi se čtyřicet postav jedna po druhé otočí a poprvé po deseti letech se dívají správným směrem.
+  Text:    Čtyřicet postav na návsi se jedna po druhé otočí. Poprvé po deseti letech se neodvracejí.
 
 54-vypravec-konec-name-5.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  laskavě, s úlevou
-  Text:    A někdo přestane příst.
+  Text:    A kolovrat se zastaví.
 
 55-vypravec-konec-name-6.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  laskavě, s úlevou
-  Text:    Ráno vás u lípy najde pluh. Řidič tvrdí, že tu nikdy žádná ves nebyla. Řeknete mu to jméno. A počkáte, až si ho zapíše.
+  Text:    Ráno vás u lípy najde řidič pluhu. Tvrdí, že tady nikdy žádná vesnice nebyla. Řeknete mu to jméno. A počkáte, až si ho zapíše.
 
 
 ==== Dodatek k prvnímu konci (jen když hráči našli všechno) ====
@@ -377,7 +377,7 @@ Vypravěč pod závěrečným obrazem.
 56-vypravec-konec-nameSecret-1.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  laskavě, s úlevou
-  Text:    Podáte mu dvanáct letáků přeložených natřikrát. Jeden si přečte. Chvíli se dívá na silnici. Pak si ho strčí pod kabát, na levou stranu.
+  Text:    Podáte mu dvanáct letáků přeložených natřikrát. Jeden si přečte a chvíli se dívá na silnici. Pak si ho schová pod kabát, na levou stranu.
 
 
 ==== Konec 2: podpis ====
@@ -386,12 +386,12 @@ Vypravěč pod závěrečným obrazem.
 57-vypravec-konec-sign-1.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  klidně, jako vyprávění
-  Text:    Je to velmi krátký formulář.
+  Text:    Ten formulář je opravdu krátký.
 
 58-vypravec-konec-sign-2.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  klidně, jako vyprávění
-  Text:    V dodávce je teplo. Silnice je protažená. Nikdo se na nic neptá a ty si všimneš, jak je to příjemné.
+  Text:    V dodávce je teplo a silnice je prohrnutá. Nikdo se tě na nic neptá. Překvapí tě, jak je to příjemné.
 
 59-vypravec-konec-sign-3.mp3
   Kdo:     VYPRAVĚČ
@@ -401,17 +401,17 @@ Vypravěč pod závěrečným obrazem.
 60-vypravec-konec-sign-4.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  vážně, pomalu
-  Text:    Někdy v noci se ozve něco v trubkách. Třikrát krátce a pauza.
+  Text:    Někdy v noci se z trubek ozve klepání. Třikrát krátce, pak chvíli nic.
 
 61-vypravec-konec-sign-5.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  vážně, pomalu
-  Text:    Vzduch v kanálech, řekneš do prázdna.
+  Text:    „To je jen vzduch v potrubí," řekneš, i když jsi doma sám.
 
 62-vypravec-konec-sign-6.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  vážně, pomalu
-  Text:    31. prosince 1979. Zvoní telefon. Starý muž potřebuje četu do Hluchova. Za kamny začne někdo příst.
+  Text:    31. prosince 1979. Zvoní telefon. Nějaký starý pán shání četu do Hluchova. A za kamny se roztočí kolovrat.
 
 
 ==== Konec 3: hlas ====
@@ -420,32 +420,32 @@ Vypravěč pod závěrečným obrazem.
 63-vypravec-konec-voice-1.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  klidně, jako vyprávění
-  Text:    Je půlnoc. V ampliónech zapraská a starý muž řekne nejdřív vlastní jméno.
+  Text:    Je půlnoc. V ampliónech zapraská a ozve se starý muž. Nejdřív řekne svoje vlastní jméno.
 
 64-vypravec-konec-voice-2.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  vážně, pomalu
-  Text:    Na návsi se otevře čtyřicet úst a říkají to s ním. Ta slova znají deset let.
+  Text:    Čtyřicet lidí na návsi to říká s ním. Ta slova znají už deset let.
 
 65-vypravec-konec-voice-3.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  klidně, jako vyprávění
-  Text:    Červená nit dojde k poslednímu podpisu a zastaví se. Pak ji někdo velmi opatrně začne namotávat zpátky.
+  Text:    Červená nit dojde k poslednímu podpisu a zastaví se. Pak ji někdo začne opatrně namotávat zpátky.
 
 66-vypravec-konec-voice-4.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  laskavě, s úlevou
-  Text:    Daleko odtud si noční dispečer sundá sluchátka. Na dvoře stojí auto a na schodech jsou slyšet kroky. Oblékne si sváteční kabát a odemkne jim.
+  Text:    Daleko odtud si noční dispečer sundá sluchátka. Na dvoře zastavilo auto a po schodech někdo jde. Vezme si sváteční kabát a odemkne jim.
 
 67-vypravec-konec-voice-5.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  laskavě, s úlevou
-  Text:    Na silnici z vesnice stojí tři staré dodávky, jedna za druhou. Někdo jim ometl sníh z předních skel.
+  Text:    U silnice za vesnicí stojí za sebou tři staré dodávky. Někdo jim z předních skel ometl sníh.
 
 68-vypravec-konec-voice-6.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  laskavě, s úlevou
-  Text:    O rok později na Silvestra telefon nezazvoní. Stejně nejdeš spát. O půlnoci třikrát zaklepeš na trubku. A někde v domě někdo zaklepe zpátky.
+  Text:    Za rok na Silvestra telefon nezazvoní. Stejně nejdeš spát. O půlnoci třikrát zaklepeš na trubku. A někde v domě ti někdo zaklepe zpátky.
 
 
 ==== ZÁVĚR ====
