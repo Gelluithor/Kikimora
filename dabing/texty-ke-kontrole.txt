@@ -2,7 +2,7 @@
 
 Pod sebou je vždy staré a nové znění. Ve hře je teď to nové.
 Když chceš něco jinak, napiš mi číslo v závorce a jak to má být. Oprav to klidně i přímo tady a soubor mi pošli.
-Změněných textů: 165
+Změněných textů: 166
 
 ======================================================================
 1. DOPISY A DOKUMENTY
@@ -303,7 +303,7 @@ STARÉ: Dětská kresba pastelkami. Dům s kamny. Paní u kolovratu. Za kamny, n
                Anežka
        
        Červeně: „Nevhodný námět. Vyrozumět rodiče."
-NOVÉ:  Dětský obrázek pastelkami. Dům s kamny a paní u kolovratu. Za kamny je slabounce, skoro omluvně, nakreslená hubená šedivá paní se slepičíma nohama.
+NOVÉ:  Dětský obrázek pastelkami. Dům, kamna a paní u kolovratu. V kamnech se netopí a za nimi je slabounce, skoro omluvně, nakreslená hubená šedivá paní se slepičíma nohama.
        
        Na druhé straně:
        „To je naše kikimora. Maminka říká, že hlídá dům, dokud si s ní povídáme. V srpnu přijely tanky, tak jsem jí o tom řekla."
@@ -376,7 +376,7 @@ STARÉ: KIKIMORA
        Vyhnat ji nejde. Dá se jí odpovědět.
 NOVÉ:  KIKIMORA
        
-       bydlí za pecí. Vypadá jako vyhublá stařena se slepičíma nohama. V noci přede, ale to, co upřede, se nosit nedá.
+       bydlí za pecí, ale jen za vyhaslou. Ohně se štítí. Vypadá jako vyhublá stařena se slepičíma nohama. V noci přede, ale to, co upřede, se nosit nedá.
        
        Dům, kde s ní lidé mluví, chrání. Kde se ale stalo bezpráví a všichni o něm mlčí, tam sílí. Živí se tím mlčením.
        
@@ -399,7 +399,7 @@ NOVÉ:  20. prosince 1968
        
        29. prosince
        Někdo nás udal. Letáky jsem schovala v sušárně 3. Do Nového roku tam nikdo nepůjde.
-       Svoji píchačku do fabriky jsem dala doma za kamna, za volnou cihlu. Hlídá ji tam ta stará. Pustí ji, jen když se v kuchyni točí kolovrat.
+       Svoji píchačku do fabriky jsem pověsila doma vzadu v kůlně. Tam se netopí, tak tam sedává ta stará a nikoho k ní nepustí. Když píchačku potřebuju, roztočím v kuchyni kolovrat. Ona ho uslyší, uklidní se a odejde.
        
        31. prosince
        V sedm večer přišla domovní prohlídka. Čtyři muži, samá slušnost. Když mi počítali lžíce, Anežka utekla zadem.
@@ -419,11 +419,13 @@ STARÉ: Říkají, že žádnou dceru nemám. Říkají to vlídně. Říká to 
        Píchačku do fabriky už asi potřebovat nebudu. Cestu zná.
 NOVÉ:  Říkají mi, že žádnou dceru nemám. Říkají to laskavě. I pan doktor. Mají na to papír a na něm čtyřicet jedna podpisů.
        
-       Tak jsem si sedla za kamna, kam si Anežka chodila povídat s tou starou, a poprosila jsem ji.
+       Tak jsem nechala kamna vyhasnout a sedla si za ně, kam si Anežka chodila povídat s tou starou. A poprosila jsem ji.
        
        Řekla jsem: vzali jí jméno. Tak ty vezmi jejich.
        
        Položila na kolovrat ruku vedle mojí.
+       
+       Potom jsem kolovrat rozebrala a díly roznesla po domě. Už ji nemá nikdo uklidňovat.
        
        Píchačku do fabriky už asi nebudu potřebovat. Kdo ji najde, ať jde do Linexu. Tam to všechno začalo.
 
@@ -750,7 +752,7 @@ NOVÉ:  Už se točí, viďte? Slyším ho i přes vysílačku.
 
 [56] KOLÁŘ (wheel 2)
 STARÉ: Chvíli u něj posedí. Podívejte se za kamna.
-NOVÉ:  Teď u něj bude chvíli sedět. Podívejte se za kamna.
+NOVÉ:  Ona ho slyší taky. Už odchází. Běžte do kůlny.
 
 [57] KOLÁŘ (mill 1)
 STARÉ: Linex jede sám. Bez lidí, bez objednávek, v účetnictví ani nit. Deset let plní plán.
@@ -903,7 +905,7 @@ NOVÉ:  „To je jen vzduch v potrubí," řekneš, i když jsi doma sám.
 
 [93] Konec „sign“ 6
 STARÉ: 31. prosince 1979. Zvoní telefon. Starý muž potřebuje četu do Hluchova. Za kamny začne někdo příst.
-NOVÉ:  31. prosince 1979. Zvoní telefon. Nějaký starý pán shání četu do Hluchova. A za kamny se roztočí kolovrat.
+NOVÉ:  31. prosince 1979. Zvoní telefon. Nějaký starý pán shání četu do Hluchova. A za vyhaslými kamny se roztočí kolovrat.
 
 [94] Konec „voice“ 1
 STARÉ: Je půlnoc. V ampliónech zapraská a starý muž řekne nejdřív vlastní jméno.
@@ -952,7 +954,7 @@ NOVÉ:  Abys zapnul proud, musíš se dostat do trafostanice. Klíč TRAFO visí
 
 [104] Úkol, kapitola 1
 STARÉ: Najdi 3 pojistky: ve skladu hasičárny, v telefonní budce na návsi a uvnitř trafostanice TS 04 za hospodou. Tam je pak osaď do skříňky POJISTKY.
-NOVÉ:  V trafostanici TS 04 za hospodou chybí 3 pojistky. Jedna je ve skladu hasičárny, druhá v telefonní budce na návsi a třetí přímo v trafostanici. Osaď je do skříňky POJISTKY.
+NOVÉ:  V trafostanici TS 04 za hospodou chybí tři pojistky. Najdi je a osaď do skříňky POJISTKY:
 
 [105] Úkol, kapitola 2
 STARÉ: Jdi do hospody U Lípy na pravé straně návsi. Měli by tam být všichni.
@@ -996,7 +998,7 @@ NOVÉ:  Jdi do školní šatny a prohlédni si poslední háček, ten beze jmén
 
 [115] Úkol, kapitola 4
 STARÉ: Otevři skříň v kabinetu třemi zvířátky. Přečti zasedací pořádek ve 4. třídě: kdo seděl před prázdným místem, kdo za ním a kdo chybí. Zvířátka jsou nad háčky v šatně.
-NOVÉ:  Věci té holky jsou zamčené ve skříni v kabinetu. Otevřou ji tři zvířátka: kdo seděl před prázdným místem, kdo za ním a kdo chybí. Jména najdeš v zasedacím pořádku ve 4. třídě, zvířátka nad háčky v šatně.
+NOVÉ:  Věci té holky jsou zamčené ve skříni v kabinetu. Každé dítě mělo v šatně nad háčkem svoje zvířátko. Kdo kde seděl, najdeš v zasedacím pořádku ve 4. třídě. Nastav na skříni tři zvířátka v tomhle pořadí:
 
 [116] Úkol, kapitola 4
 STARÉ: Spusť promítačku ve 4. třídě. Chybí jí žárovka: leží na bedně v nářaďovně za tělocvičnou.
@@ -1008,15 +1010,15 @@ NOVÉ:  Holka bydlela v domě č. p. 17. Jdi úvozem za kapličku a strhni ze dv
 
 [118] Úkol, kapitola 5
 STARÉ: Zatop v kuchyni domu č. p. 17. Uhlí je v kůlně na konci chodby. Teplo uvolní přimrzlé dveře do ložnice.
-NOVÉ:  Dveře do ložnice jsou přimrzlé. Zatop v kuchyni a povolí. Uhlí je v kůlně na konci chodby.
+NOVÉ:  V domě mrzne a obchází tu kikimora. K zapáleným kamnům ale nejde. Zatop v kuchyni, u kamen budeš v bezpečí a teplem povolí i přimrzlé dveře do ložnice. Uhlí je v kůlně na konci chodby.
 
 [119] Úkol, kapitola 5
 STARÉ: Oprav kolovrat v kuchyni. Najdi tři díly: šňůru na stole ve světnici, šlapku na posteli v ložnici a křídlo na posteli v pokojíku.
-NOVÉ:  Marie schovala píchačku do fabriky za kamna v kuchyni, ale kikimora ji nepustí, dokud se v kuchyni zase neroztočí kolovrat. Oprav ho: šňůra je na stole ve světnici, šlapka na posteli v ložnici a křídlo na posteli v pokojíku.
+NOVÉ:  Do fabriky LINEX se dostaneš jen s Mariinou píchačkou. Visí vzadu v kůlně, ale hlídá ji kikimora. Odejde, až uslyší kolovrat v kuchyni. Ten je rozbitý. Najdi tři díly a oprav ho:
 
 [120] Úkol, kapitola 5
 STARÉ: Za kamny v kuchyni se uvolnila cihla. Sáhni do škvíry.
-NOVÉ:  Kolovrat se točí a kikimora dala pokoj. Cihla za kamny v kuchyni povolila: sáhni tam a vezmi si Mariinu píchačku.
+NOVÉ:  Kolovrat se točí a kikimora odešla. Jdi do kůlny a vezmi si Mariinu píchačku. Visí na zadní zdi.
 
 [121] Úkol, kapitola 6
 STARÉ: Jdi do fabriky LINEX na severním konci vsi. Hned za vchodem si u turniketu píchni Mariinou kartou.
@@ -1024,7 +1026,7 @@ NOVÉ:  Holka tu noc utekla do fabriky LINEX. Stojí na severním konci vsi. S M
 
 [122] Úkol, kapitola 6
 STARÉ: Vypni v přádelně tři řady strojů. Vypínače ŘADA 1, 2 a 3 jsou u protější, pravé a levé stěny.
-NOVÉ:  Musíš dolů k sušárnám, ale stroje berou výtahu všechen proud. Vypni v hale tři řady strojů. Vypínače ŘADA 1, 2 a 3 jsou na protější, pravé a levé stěně.
+NOVÉ:  Musíš výtahem dolů k sušárnám, ale všechen proud berou stroje. Vypni v hale tři řady:
 
 [123] Úkol, kapitola 6
 STARÉ: Získej klíč od sušárny. Jdi schodištěm v rohu haly do kanceláří. U ředitele zmáčkni čtyři tlačítka v pořadí, které je připsané na dopisu na jeho stole.
@@ -1123,82 +1125,86 @@ NOVÉ:  Hrací skříňka
 STARÉ: Postav ho a nech hrát. Půjde za ním.
 NOVÉ:  Polož ho na zem a nech ho hrát. Půjde za ním.
 
-[146] Popis: Hnací šňůra
+[146] Předmět
+STARÉ: Křídlo s cívkou
+NOVÉ:  Cívka
+
+[147] Popis: Hnací šňůra
 STARÉ: Voskovaná lněná šňůra, pořád vláčná.
 NOVÉ:  Voskovaná lněná šňůra, pořád ohebná.
 
-[147] Popis: Šlapka
+[148] Popis: Šlapka
 STARÉ: Prošlapaná jednou malou nohou vedle větší.
 NOVÉ:  Prošlapaná dvěma nohama, velkou a vedle ní malou.
 
-[148] Předmět
+[149] Předmět
 STARÉ: Mariina píchačka
 NOVÉ:  Mariina píchačka do fabriky
 
-[149] Popis: Mariina píchačka do fabriky
+[150] Popis: Mariina píchačka do fabriky
 STARÉ: LINEX n. p., závod 04. Osobní číslo 217.
 NOVÉ:  Pustí tě turniketem do fabriky LINEX. Osobní číslo 217.
 
-[150] Popis: Klíč SUŠÁRNA
+[151] Popis: Klíč SUŠÁRNA
 STARÉ: Těžký. Ohmataný jen z jedné strany.
 NOVÉ:  Těžký klíč, patří do panelu nákladního výtahu.
 
-[151] Popis: Ruční kolo
+[152] Popis: Ruční kolo
 STARÉ: Pasuje na vřeteno tlakových dveří.
 NOVÉ:  Patří na dveře sušárny 3.
 
-[152] Předmět
+[153] Předmět
 STARÉ: Pojistka výtahu
 NOVÉ:  Pojistka
 
-[153] Popis: Pojistka
+[154] Popis: Pojistka
 STARÉ: Byla v náprsní kapse mrtvého.
 NOVÉ:  Patří do skříňky u sušárny 3. Měl ji v kapse mrtvý montér.
 
-[154] Popis: Klíč ROZHLAS
+[155] Popis: Klíč ROZHLAS
 STARÉ: Rozhlasová ústředna na MNV.
 NOVÉ:  Od rozhlasové ústředny na MNV, na pravém konci chodby.
 
-[155] Leták 1
+[156] Leták 1
 STARÉ: „Oni mají tanky. My máme názvy ulic, a dnes v noci jsme sundali cedule."
 NOVÉ:  „Oni mají tanky. My máme názvy ulic a dneska v noci jsme sundali cedule."
 
-[156] Leták 2
+[157] Leták 2
 STARÉ: „Nebojte se. A když se bojíte, bojte se společně."
 NOVÉ:  „Nebojte se. A jestli se bojíte, nebuďte na to sami."
 
-[157] Leták 4
+[158] Leták 4
 STARÉ: „Napište si, co jste dnes viděli. Připište datum. Dobře to schovejte."
 NOVÉ:  „Zapište si, co jste dnes viděli. Připište datum a dobře to schovejte."
 
-[158] Leták 5
+[159] Leták 5
 STARÉ: „Skládala A. V., devět a tři čtvrtě roku."
 NOVÉ:  „Poskládala A. V., devět let a tři čtvrtě."
 
-[159] Leták 6
+[160] Leták 6
 STARÉ: „Kdo mlčí, souhlasí. Kdo souhlasí, podepíše. Kdo podepíše, zapomene."
 NOVÉ:  „Kdo mlčí, souhlasí. Kdo souhlasí, podepíše. A kdo podepíše, zapomene."
 
-[160] Leták 7
+[161] Leták 7
 STARÉ: „Budou říkat, že to nebylo tak zlé. Zeptejte se jich, kdo chybí."
 NOVÉ:  „Budou vám říkat, že to nebylo tak hrozné. Zeptejte se jich, kdo chybí."
 
-[161] Leták 8
+[162] Leták 8
 STARÉ: „Zima není argument."
 NOVÉ:  „Že je zima, není výmluva."
 
-[162] Leták 9
+[163] Leták 9
 STARÉ: „Půjčte to sousedovi. Pokud takového nemáte, buďte jím."
 NOVÉ:  „Půjčte to sousedovi, kterému věříte. A když žádného takového nemáte, buďte takovým sousedem vy."
 
-[163] Leták 10
+[164] Leták 10
 STARÉ: „Máma říká, že kamna jsou slib."
 NOVÉ:  „Maminka říká, že dokud se v kamnech topí, někdo na tebe čeká."
 
-[164] Leták 11
+[165] Leták 11
 STARÉ: „Když někdo klepe, otevřete."
 NOVÉ:  „Když někdo klepe, otevřete mu."
 
-[165] Leták 12
+[166] Leták 12
 STARÉ: „Je jich dvě stě. Počítala jsem to."
 NOVÉ:  „Je jich přesně dvě stě. Počítala jsem je."

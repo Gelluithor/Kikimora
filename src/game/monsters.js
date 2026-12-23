@@ -76,7 +76,7 @@ export class Director {
   }
   pick(dt, live) {
     const g = this.g, F = g.f, k = this.k;
-    if (k) { const Z = g.zones[k.zone], here = live.some(p => p.zone === k.zone); if (!Z.kiki || !Z.kiki.when(F)) { this.k = null; this.cool = 4; return; } k.alone = here ? 0 : (k.alone || 0) + dt;
+    if (k) { const Z = g.zones[k.zone], here = live.some(p => p.zone === k.zone); if (!Z.kiki || !Z.kiki.when(F)) { const s = Z.kiki && Z.spawns[Z.kiki.leave]; /* her reason to be here is over: she walks out by the door, and is not blown out like a candle before somebody's eyes */ if (s && !k.follow) { k.leave = (k.leave || 0) + dt; if (k.leave < 1 || k.leave < 20 && !this.unseen(Z, k, live.filter(p => p.zone === k.zone))) return; g.sfxAt(k.zone, 'bigdoor', s.x, s.z, .8); } this.k = null; this.cool = 4; return; } k.alone = here ? 0 : (k.alone || 0) + dt;
       if (k.follow) { k.follow.t -= dt; if (k.follow.t <= 0) { const f = k.follow, to = g.zones[f.zone]; k.follow = null; if (to.kiki && to.kiki.when(F) && live.some(p => p.zone === f.zone)) { const s = to.spawns[f.spawn]; const dirt = to.stoves.some(q => q.lit(F) && dist2(q.x, q.z, s.x, s.z) < 3.4); if (!dirt) { this.enter(f.zone, s.x, s.z, KS.SEARCH, 9); g.sfxAt(f.zone, 'bigdoor', s.x, s.z, .7); return; } } this.k = null; this.cool = 9; } return; }
       if (!here && k.alone > (live.length ? 7 : 60)) { this.k = null; this.cool = 5; } return; }
     if (this.cool > 0 || !live.length) return;
@@ -116,6 +116,7 @@ export class Director {
   pass(Z) { const F = this.g.f; return s => { if (s.door) { if (F[s.door]) return true; const D = Z.doors.find(d => d.flag === s.door); return !(D.need && !F['i:' + D.need]) && !(D.lockIf && D.lockIf(F)); } return !s.when || !s.when(F); }; }
   kiki(dt, live) {
     const g = this.g, k = this.k, F = g.f, Z = g.zones[k.zone], C = Z.kiki, ps = live.filter(p => p.zone === k.zone), hard = g.diff - 1, rage = C.rage && C.rage(F); k.t -= dt; k.grace -= dt; if (k.follow) return;
+    if (k.leave) { const s = Z.spawns[C.leave]; if (k.st !== KS.BACK) this.set(k, KS.BACK, 99); if (this.go(k, Z, s.x, s.z, 2.6, dt) === true) k.leave = 99; return; }
     // eyes
     let tgt = null, td = 1e9; for (const p of ps) { let v = k.see.get(p.id) || 0; const d = dist2(p.x, p.z, k.x, k.z); let sees = false; if (!p.hidden && k.grace <= 0 && !this.safe(Z, p.x, p.z)) { let r = (p.torch && p.charge > 5 ? 14 : 8.5) * (p.crouch ? .62 : 1) + (Z.power(F) && !Z.outdoor ? 2.5 : 0) + hard * 1.5; if (k.st === KS.SPIN) r *= .55; if (k.st === KS.CHASE) r = 22; if (Z.kiki.lantern) r *= .8; const fa = Math.abs(angDiff(k.yaw, Math.atan2(p.x - k.x, p.z - k.z))); if (d < r && (fa < 1.15 || d < 2.2 || k.st === KS.CHASE) && Z.los(k.x, k.z, p.x, p.z, F, p.crouch ? .9 : 1.35)) { sees = true; v += dt * (d < 3.5 ? 4 : 1.7 - d / r) * (k.st === KS.SPIN ? .6 : 1); } } if (!sees) v -= dt * .45; v = clamp(v, 0, 1.3); k.see.set(p.id, v); p.seen = sees; if (sees && d < td && (v > .75 || k.st === KS.CHASE)) { td = d; tgt = p; } }
     if (rage && !tgt && k.st !== KS.STUN) for (const p of ps) { const d = dist2(p.x, p.z, k.x, k.z); if (!p.hidden && !this.safe(Z, p.x, p.z) && d < td) { td = d; tgt = p; } }

@@ -151,7 +151,7 @@ JAK NAHRÁVAT
 21-kolar-wheel-2.mp3
   Kdo:     KOLÁŘ
   Nálada:  šeptem
-  Text:    Teď u něj bude chvíli sedět. Podívejte se za kamna.
+  Text:    Ona ho slyší taky. Už odchází. Běžte do kůlny.
 
 
 ==== Příchod do továrny Linex. ====
@@ -411,7 +411,7 @@ Vypravěč pod závěrečným obrazem.
 62-vypravec-konec-sign-6.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  vážně, pomalu
-  Text:    31. prosince 1979. Zvoní telefon. Nějaký starý pán shání četu do Hluchova. A za kamny se roztočí kolovrat.
+  Text:    31. prosince 1979. Zvoní telefon. Nějaký starý pán shání četu do Hluchova. A za vyhaslými kamny se roztočí kolovrat.
 
 
 ==== Konec 3: hlas ====

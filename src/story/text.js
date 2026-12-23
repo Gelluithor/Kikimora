@@ -22,7 +22,7 @@ export const ITEMS = {
   scissors: [['Tailor\'s shears', 'Krejčovské nůžky'], ['Cut the threads a door is sewn shut with.', 'Přestřihnou nitě, kterými jsou zašité dveře.']],
   bulb: [['Projector lamp', 'Žárovka do promítačky'], ['24 V / 150 W, Tesla Holešovice.', '24 V / 150 W, Tesla Holešovice.']],
   musicbox: [['Music box', 'Hrací skříňka'], ['Set it down playing. She will go to it.', 'Polož ho na zem a nech ho hrát. Půjde za ním.']],
-  spindle: [['Flyer and bobbin', 'Křídlo s cívkou'], ['Part of a spinning wheel.', 'Díl kolovratu.']],
+  spindle: [['Bobbin', 'Cívka'], ['Part of a spinning wheel.', 'Díl kolovratu.']],
   band: [['Drive band', 'Hnací šňůra'], ['Waxed linen cord, still supple.', 'Voskovaná lněná šňůra, pořád ohebná.']],
   treadle: [['Treadle', 'Šlapka'], ['Worn hollow by one small foot beside a larger one.', 'Prošlapaná dvěma nohama, velkou a vedle ní malou.']],
   pass: [['Marie\'s mill card', 'Mariina píchačka do fabriky'], ['Lets you through the turnstile of the LINEX mill. Clock no. 217.', 'Pustí tě turniketem do fabriky LINEX. Osobní číslo 217.']],
@@ -307,7 +307,7 @@ Skříň v kabinetu se otvírá podle zvířátek dětí KOLEM prázdného míst
 
 Vyhodit její věci nedokážu. Dokážu je jen zamknout.`] },
   drawing: { s: 'paper', t: ['Confiscated drawing', 'Zabavená kresba'], b: [
-`A child's drawing in coloured pencil. A house with a stove. A woman at a spinning wheel. Behind the stove, drawn very lightly, as if to be polite, a thin grey lady with chicken feet.
+`A child's drawing in coloured pencil. A house, a stove, a woman at a spinning wheel. The stove is out. Behind it, drawn very lightly, as if to be polite, a thin grey lady with chicken feet.
 
 On the back:
 "Our kikimora. Mum says she looks after the house as long as we talk to her. Tanks came in August so I told her about it."
@@ -317,7 +317,7 @@ Signed in proud, joined-up letters:
         Anežka
 
 In red ink: "Unsuitable theme. Parents to be informed."`,
-`Dětský obrázek pastelkami. Dům s kamny a paní u kolovratu. Za kamny je slabounce, skoro omluvně, nakreslená hubená šedivá paní se slepičíma nohama.
+`Dětský obrázek pastelkami. Dům, kamna a paní u kolovratu. V kamnech se netopí a za nimi je slabounce, skoro omluvně, nakreslená hubená šedivá paní se slepičíma nohama.
 
 Na druhé straně:
 „To je naše kikimora. Maminka říká, že hlídá dům, dokud si s ní povídáme. V srpnu přijely tanky, tak jsem jí o tom řekla."
@@ -379,14 +379,14 @@ tři krátké čárky, pořád dokola.`] },
   tale: { s: 'print', t: ['Cutting from an almanac', 'Výstřižek z kalendáře'], b: [
 `THE KIKIMORA
 
-lives behind the stove. She looks like a thin old woman with the legs of a hen. At night she spins, and what she spins cannot be worn.
+lives behind the stove, but only while it is cold. She cannot bear fire. She looks like a thin old woman with the legs of a hen. At night she spins, and what she spins cannot be worn.
 
 She keeps a house where she is spoken to. Where a wrong has been done and nobody speaks of it, she grows. She gathers silence as others gather flax.
 
 While a wheel turns in the house she lets people be. She cannot be driven out. She can only be told the truth.`,
 `KIKIMORA
 
-bydlí za pecí. Vypadá jako vyhublá stařena se slepičíma nohama. V noci přede, ale to, co upřede, se nosit nedá.
+bydlí za pecí, ale jen za vyhaslou. Ohně se štítí. Vypadá jako vyhublá stařena se slepičíma nohama. V noci přede, ale to, co upřede, se nosit nedá.
 
 Dům, kde s ní lidé mluví, chrání. Kde se ale stalo bezpráví a všichni o něm mlčí, tam sílí. Živí se tím mlčením.
 
@@ -397,7 +397,7 @@ We print them on the mill's own duplicator, after shift. Two hundred sheets. Ane
 
 29 December
 Someone talked. I have moved the leaflets to the mill, dryer 3, nobody looks in there before New Year.
-My mill card is at home behind the stove, behind the loose brick. The old one holds on to it. She lets go only while the wheel in the kitchen turns.
+My mill card is at home, on a nail at the back of the shed. We never heat there, so the old one sits there and lets nobody near it. When I need the card, I start the wheel in the kitchen. She hears it, she calms down and she goes.
 
 31 December
 Search at the house at seven. Four men. Polite. Anežka slipped out the back while they were counting my spoons.
@@ -409,7 +409,7 @@ Letáky tiskneme po směně na cyklostylu v podniku. Dvě stě kusů. Anežka je
 
 29. prosince
 Někdo nás udal. Letáky jsem schovala v sušárně 3. Do Nového roku tam nikdo nepůjde.
-Svoji píchačku do fabriky jsem dala doma za kamna, za volnou cihlu. Hlídá ji tam ta stará. Pustí ji, jen když se v kuchyni točí kolovrat.
+Svoji píchačku do fabriky jsem pověsila doma vzadu v kůlně. Tam se netopí, tak tam sedává ta stará a nikoho k ní nepustí. Když píchačku potřebuju, roztočím v kuchyni kolovrat. Ona ho uslyší, uklidní se a odejde.
 
 31. prosince
 V sedm večer přišla domovní prohlídka. Čtyři muži, samá slušnost. Když mi počítali lžíce, Anežka utekla zadem.
@@ -419,20 +419,24 @@ Nedovolili mi ani zatopit.`] },
   diary2: { s: 'note', t: ['Marie\'s diary, last page', 'Mariin deník, poslední strana'], b: [
 `They say I have no daughter. They say it kindly. The doctor says it too. They have a paper with forty-one names.
 
-So I sat down behind the stove, where she used to sit and talk to the old one, and I asked.
+So I let the stove go out and sat down behind it, where Anežka used to talk to the old one, and I asked.
 
 I said: they have taken her name. Take theirs.
 
 She put her hand on the wheel beside my hand.
 
+Then I took the wheel to pieces and put the parts away all over the house. Nobody is to calm her any more.
+
 I do not think I will be needing the card for the mill any more. Whoever finds it, go to Linex. That is where it all began.`,
 `Říkají mi, že žádnou dceru nemám. Říkají to laskavě. I pan doktor. Mají na to papír a na něm čtyřicet jedna podpisů.
 
-Tak jsem si sedla za kamna, kam si Anežka chodila povídat s tou starou, a poprosila jsem ji.
+Tak jsem nechala kamna vyhasnout a sedla si za ně, kam si Anežka chodila povídat s tou starou. A poprosila jsem ji.
 
 Řekla jsem: vzali jí jméno. Tak ty vezmi jejich.
 
 Položila na kolovrat ruku vedle mojí.
+
+Potom jsem kolovrat rozebrala a díly roznesla po domě. Už ji nemá nikdo uklidňovat.
 
 Píchačku do fabriky už asi nebudu potřebovat. Kdo ji najde, ať jde do Linexu. Tam to všechno začalo.`] },
   porter: { s: 'form', t: ['Porter\'s log', 'Kniha vrátnice'], b: [
@@ -675,7 +679,7 @@ export const TALK = {
   school: [[K, 'I had a boy in that school. He sat by the door. He never asked me anything either.', 'Do té školy chodil můj kluk. Seděl u dveří. Ani on se mě nikdy na nic nezeptal.']],
   name1: [[K, 'You found... Do not say it on this frequency. Please. Not yet.', 'Vy jste našli... Neříkejte to do vysílačky. Prosím. Ještě ne.'], [K, 'There was a projector in the second classroom. She took the pictures, the teacher. All of them.', 'Ve čtvrté třídě mají promítačku. Učitelka děti fotila. Všechny.']],
   house: [[K, 'Seventeen. Up the lane, past the chapel. In there she does not spin. You will not hear her coming.', 'Sedmnáctka. Jděte úvozem za kapličku. Tam kolovrat neuslyšíte. Ani ji, až půjde k vám.'], [K, 'How do I know. ... I have had a lot of nights to think about it.', 'Jak to vím? ... Měl jsem spoustu nocí na to, abych o tom přemýšlel.']],
-  wheel: [[K, 'It is turning, isn\'t it. I can hear it through your set.', 'Už se točí, viďte? Slyším ho i přes vysílačku.'], [K, 'She will sit with it a while. Look behind the stove.', 'Teď u něj bude chvíli sedět. Podívejte se za kamna.']],
+  wheel: [[K, 'It is turning, isn\'t it. I can hear it through your set.', 'Už se točí, viďte? Slyším ho i přes vysílačku.'], [K, 'She hears it too. She is leaving. Go to the shed.', 'Ona ho slyší taky. Už odchází. Běžte do kůlny.']],
   mill: [[K, 'Linex runs by itself. No workers, no orders, no thread on the books. It has fulfilled the plan ten years running.', 'Linex běží sám. Nejsou tam dělníci ani zakázky a v účtech není jediná nit. A stejně už deset let plní plán.'], [K, 'The machines will cover your steps. When you switch them off, they will not.', 'Přes hluk strojů vaše kroky neuslyší. Jakmile je vypnete, uslyší všechno.']],
   lift: [[K, 'That is the lift down to the dryers. I have never told a crew to go down there. They all went on their own.', 'Tím výtahem se jede dolů k sušárnám. Já tam nikdy nikoho neposlal. Každá četa tam šla sama od sebe.'], [K, 'Yes. There were others.', 'Ano. Nejste první.']],
   knock: [['?', '(three knocks from inside the door)', '(tři zaklepání zevnitř na dveře)'], [K, 'I hear it. I always hear it. Pipes, I used to say. Air in the ducts.', 'Slyším to. Slyším to pořád. Vždycky jsem říkal, že jsou to trubky. Že je to vzduch v potrubí.'], [K, 'Knock back. Nobody ever knocked back.', 'Zaklepejte jí zpátky. To ještě nikdo neudělal.']],
@@ -696,7 +700,7 @@ export const GOALS = [
   { c: 1, f: 'chainCut', z: 'road', at: 'chain', t: ['Follow the power poles down the road. At the end cut the chain that blocks the way.', 'Jdi po silnici podél sloupů. Na konci přestřihni kombinačkami řetěz, který brání v cestě.'] },
   { c: 1, f: 'stove:fire', z: 'fire', t: ['Get warm in the fire station, the red gate left of the square. Coal and matches are in the store (SKLAD), the stove is in the next room.', 'Zahřej se v hasičárně, má červená vrata vlevo na návsi. Uhlí a zápalky jsou ve skladu, kamna ve vedlejší místnosti.'] },
   { c: 1, f: 'i:kTrafo', z: 'fire', t: ['To switch the power on you need to get into the transformer station. The TRAFO key hangs in the fire station, on the wall in the room with the stove.', 'Abys zapnul proud, musíš se dostat do trafostanice. Klíč TRAFO visí v hasičárně na zdi v místnosti s kamny.'] },
-  { c: 1, f: 'fusesIn', z: 'trafo', t: ['The transformer station TS 04 behind the pub needs 3 fuses. One is in the fire station store (SKLAD), one in the phone box on the square, one in the station itself. Fit them in the box marked POJISTKY.', 'V trafostanici TS 04 za hospodou chybí 3 pojistky. Jedna je ve skladu hasičárny, druhá v telefonní budce na návsi a třetí přímo v trafostanici. Osaď je do skříňky POJISTKY.'] },
+  { c: 1, f: 'fusesIn', z: 'trafo', t: ['The transformer station TS 04 behind the pub needs three fuses. Find them and fit them in the box marked POJISTKY:', 'V trafostanici TS 04 za hospodou chybí tři pojistky. Najdi je a osaď do skříňky POJISTKY:'], list: [['fuse:store', ['in the fire station store (SKLAD)', 've skladu hasičárny']], ['fuse:booth', ['in the phone box on the square', 'v telefonní budce na návsi']], ['fuse:trafo', ['in the transformer station itself', 'přímo v trafostanici']]] },
   { c: 1, f: 'power', z: 'trafo', t: ['Switch on the four lines in the transformer station. The order is on the paper on its wall.', 'Zapni v trafostanici čtyři linky. Správné pořadí je na papíru na zdi.'] },
   { c: 2, f: 'pubIn', z: 'pub', t: ['The power is on. Go to the pub U Lípy on the right side of the square and have the chairman sign your sheet.', 'Proud jde. Zajdi do hospody U Lípy na pravé straně návsi, předseda ti má podepsat výkaz.'] },
   { c: 2, f: 'doc:guests', z: 'pub', t: ['Nobody is in the pub. Find out who was supposed to be here: the guest list is on the bar.', 'V hospodě nikdo není. Zjisti, kdo tu měl být: seznam hostů leží na výčepu.'] },
@@ -708,14 +712,15 @@ export const GOALS = [
   { c: 3, f: 'mnvOut', z: 'mnv', t: ['Someone has sewn the front door shut. Take the scissors by the sewing machine in the secretary\'s office (TAJEMNICE), cut the threads and get out. Hide from her on the way.', 'Někdo zašil hlavní dveře nití. Vezmi si nůžky u šicího stroje v kanceláři tajemnice, přestřihni nitě a dostaň se ven. Cestou se před ní schovávej.'] },
   { c: 4, f: 'schoolIn', z: 'school', t: ['In the safe was the key to the school. Go there, it is north-west of the square, and find out who the girl was that everyone keeps silent about.', 'V trezoru byl klíč od školy. Jdi tam, je na severozápad od návsi, a zjisti, o které holce všichni mlčí.'] },
   { c: 4, f: 'doc:hook', z: 'school', t: ['Go to the school cloakroom (ŠATNA) and look at the last hook, the one without a name.', 'Jdi do školní šatny a prohlédni si poslední háček, ten beze jména.'] },
-  { c: 4, f: 'cubby', z: 'school', t: ['The girl\'s things are locked in the cabinet in the staff room (KABINET). It opens with three animals: who sat in front of the empty place, who behind it, and the missing girl. Names are on the seating plan in the 4th classroom, animals over the hooks in the cloakroom.', 'Věci té holky jsou zamčené ve skříni v kabinetu. Otevřou ji tři zvířátka: kdo seděl před prázdným místem, kdo za ním a kdo chybí. Jména najdeš v zasedacím pořádku ve 4. třídě, zvířátka nad háčky v šatně.'] },
+  { c: 4, f: 'cubby', z: 'school', t: ['The girl\'s things are locked in the cabinet in the staff room (KABINET). Every child had an animal over the hook in the cloakroom. Who sat where is on the seating plan in the 4th classroom. Set three animals on the cabinet, in this order:', 'Věci té holky jsou zamčené ve skříni v kabinetu. Každé dítě mělo v šatně nad háčkem svoje zvířátko. Kdo kde seděl, najdeš v zasedacím pořádku ve 4. třídě. Nastav na skříni tři zvířátka v tomhle pořadí:'], list: [['', ['the child in front of the empty place', 'dítě, které sedělo před prázdným místem']], ['', ['the child behind the empty place', 'dítě, které sedělo za ním']], ['', ['the missing girl', 'holka, která chybí']]] },
   { c: 4, f: 'slides', z: 'school', t: ['Find out where the girl lived. Her teacher took pictures: run the slide projector in the 4th classroom. The new lamp for it is on a crate in the gym store (NÁŘAĎOVNA).', 'Zjisti, kde ta holka bydlela. Učitelka děti fotila: spusť promítačku ve 4. třídě. Žárovka do ní leží na bedně v nářaďovně za tělocvičnou.'] },
   { c: 5, f: 'seal', z: 'village', t: ['The girl lived in house No. 17. Go up the lane past the chapel and break the red seal on the door.', 'Holka bydlela v domě č. p. 17. Jdi úvozem za kapličku a strhni ze dveří červenou pečeť.'] },
-  { c: 5, f: 'stove:house', z: 'house', t: ['The bedroom door is frozen shut. Light the kitchen stove and it will thaw. Coal is in the shed (KŮLNA) at the end of the hall.', 'Dveře do ložnice jsou přimrzlé. Zatop v kuchyni a povolí. Uhlí je v kůlně na konci chodby.'] },
-  { c: 5, f: 'wheelDone', z: 'house', t: ['Marie hid her mill card behind the kitchen stove, but the kikimora will not let go of it until the wheel in the kitchen turns again. Mend it: the band is on the parlour table, the treadle on the bed in the bedroom, the flyer on the bed in the small room.', 'Marie schovala píchačku do fabriky za kamna v kuchyni, ale kikimora ji nepustí, dokud se v kuchyni zase neroztočí kolovrat. Oprav ho: šňůra je na stole ve světnici, šlapka na posteli v ložnici a křídlo na posteli v pokojíku.'] },
-  { c: 5, f: 'i:pass', z: 'house', t: ['The wheel turns and she has let go. The brick behind the kitchen stove has come loose: reach in and take Marie\'s card.', 'Kolovrat se točí a kikimora dala pokoj. Cihla za kamny v kuchyni povolila: sáhni tam a vezmi si Mariinu píchačku.'] },
+  { c: 5, f: 'stove:house', z: 'house', t: ['It is freezing in here and the kikimora walks the house. She keeps away from a burning stove, so light the one in the kitchen: beside it you are safe. The heat will also thaw the bedroom door. Coal is in the shed (KŮLNA) at the end of the hall.', 'V domě mrzne a obchází tu kikimora. K zapáleným kamnům ale nejde. Zatop v kuchyni, u kamen budeš v bezpečí a teplem povolí i přimrzlé dveře do ložnice. Uhlí je v kůlně na konci chodby.'] },
+  { c: 5, f: 'wheelDone', z: 'house', t: ['To get into the LINEX mill you need Marie\'s card. It hangs at the back of the shed (KŮLNA), but the kikimora guards it. She will leave when she hears the spinning wheel in the kitchen. It is broken. Find three parts and mend it:', 'Do fabriky LINEX se dostaneš jen s Mariinou píchačkou. Visí vzadu v kůlně, ale hlídá ji kikimora. Odejde, až uslyší kolovrat v kuchyni. Ten je rozbitý. Najdi tři díly a oprav ho:'],
+    list: [['i:band', ['band: on the parlour table', 'šňůra: na stole ve světnici']], ['i:treadle', ['treadle: on the bed in the bedroom', 'šlapka: na posteli v ložnici']], ['i:spindle', ['bobbin: on the bed in the small bedroom', 'cívka: na posteli v pokojíku']]] },
+  { c: 5, f: 'i:pass', z: 'house', t: ['The wheel turns and the kikimora has left. Go to the shed (KŮLNA) and take Marie\'s card. It hangs on the back wall.', 'Kolovrat se točí a kikimora odešla. Jdi do kůlny a vezmi si Mariinu píchačku. Visí na zadní zdi.'] },
   { c: 6, f: 'punch', z: 'mill', t: ['The girl ran to the LINEX mill that night. It stands at the north end of the village. Marie\'s card gets you through: punch it in the clock by the turnstile.', 'Holka tu noc utekla do fabriky LINEX. Stojí na severním konci vsi. S Mariinou píchačkou se dostaneš dovnitř: píchni si u turniketu.'] },
-  { c: 6, f: 'switches', z: 'mill', t: ['You need to get down to the dryers, but the machines take all the power from the lift. Switch off three rows in the hall. The switches ŘADA 1, 2 and 3 are on the far, right and left wall.', 'Musíš dolů k sušárnám, ale stroje berou výtahu všechen proud. Vypni v hale tři řady strojů. Vypínače ŘADA 1, 2 a 3 jsou na protější, pravé a levé stěně.'] },
+  { c: 6, f: 'switches', z: 'mill', t: ['You need to get down to the dryers by the lift, but the machines take all the power. Switch off the three rows in the hall:', 'Musíš výtahem dolů k sušárnám, ale všechen proud berou stroje. Vypni v hale tři řady:'], list: [['sw1', ['ŘADA 1: on the far wall', 'ŘADA 1: na protější stěně']], ['sw2', ['ŘADA 2: on the right wall', 'ŘADA 2: na pravé stěně']], ['sw3', ['ŘADA 3: on the left wall', 'ŘADA 3: na levé stěně']]] },
   { c: 6, f: 'i:kDryer', z: 'offices', t: ['The lift needs the dryer key. Go up the stairs (SCHODIŠTĚ) in the corner of the hall to the offices. In the director\'s room (ŘEDITEL) press the four buttons in the order written on the letter on his desk.', 'K výtahu potřebuješ klíč od sušárny. Jdi po schodech v rohu haly do kanceláří. U ředitele zmáčkni čtyři tlačítka v pořadí, které je připsané na dopisu na jeho stole.'] },
   { c: 6, f: 'steam', z: 'mill', t: ['The lift needs steam as well. In the dye house (BARVÍRNA) behind the hall open the valves PÁRA 1 and PÁRA 2. They are at opposite ends: hurry to the second one before the pressure falls.', 'Výtah potřebuje i páru. V barvírně za halou otevři ventily PÁRA 1 a PÁRA 2. Jsou na opačných koncích, k druhému si pospěš, než klesne tlak.'] },
   { c: 6, f: 'liftDown', z: 'mill', t: ['The lift is ready. It is behind the hall (NÁKLADNÍ VÝTAH) and it goes only down, so finish what you want up here first.', 'Výtah je připravený, najdeš ho za halou. Jede jen dolů, tak si nejdřív dodělej, co tu nahoře ještě chceš.'] },
@@ -755,7 +760,7 @@ export const ENDINGS = {
     ['In January you are given a better job. In spring, a flat.', 'V lednu dostaneš lepší místo. Na jaře byt.'],
     ['Sometimes at night there is a noise in the pipes. Three short, and a pause.', 'Někdy v noci se z trubek ozve klepání. Třikrát krátce, pak chvíli nic.'],
     ['Air in the ducts, you say, to nobody.', '„To je jen vzduch v potrubí," řekneš, i když jsi doma sám.'],
-    ['31 December 1979. The phone rings. An old man needs a crew for Hluchov. Behind the stove, somebody begins to spin.', '31. prosince 1979. Zvoní telefon. Nějaký starý pán shání četu do Hluchova. A za kamny se roztočí kolovrat.'],
+    ['31 December 1979. The phone rings. An old man needs a crew for Hluchov. Behind the cold stove, somebody begins to spin.', '31. prosince 1979. Zvoní telefon. Nějaký starý pán shání četu do Hluchova. A za vyhaslými kamny se roztočí kolovrat.'],
   ],
   voice: [
     ['It is midnight. The loudspeakers crackle, and an old man says his own name first.', 'Je půlnoc. V ampliónech zapraská a ozve se starý muž. Nejdřív řekne svoje vlastní jméno.'],

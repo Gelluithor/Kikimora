@@ -93,7 +93,7 @@ const lit = [0, 0, 0];
 
 // ============================================================ view events from the host
 const view = {
-  flags(k) { if (!G) return; ui.setGoal(G.running ? G.goal() : null); },
+  flags(k) { if (!G) return; ui.setGoal(G.running ? G.goal() : null, G.f); },
   gone(id) { const a = avatars.get(id); if (a) { if (a.gh) scene.remove(a.gh); scene.remove(a.root); avatars.delete(id); } },
   event(m) {
     switch (m.t) {
