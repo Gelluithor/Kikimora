@@ -183,17 +183,16 @@ export class Zone {
     const flag = `d:${this.id}:${d.id}`, solid = n ? { x0: d.x, x1: d.x + w, z0: d.z - .06, z1: d.z + .06, h: 3, door: flag } : { x0: d.x - .06, x1: d.x + .06, z0: d.z, z1: d.z + w, h: 3, door: flag };
     this.solids.push(solid);
     const D = { ...d, flag, cx, cz, solid, n }; this.doors.push(D);
-    const swing = d.swing || 1, metal = /metal/.test(d.tex || ''), lw = w === 1 ? w - .12 : w / 2 - .064;
+    const swing = d.swing || 1, metal = /metal/.test(d.tex || ''), pa = .135 - lap(0), pb = w - .135 + lap(1), lw = w === 1 ? pb + .029 - pa : w / 2 - .003 - pa, lv = pb - w / 2 - .003; // pa, pb: the hinges, 35 mm inside the jambs; lw, lv: from the hinge to the free edge
+    const leaf = (b, l, k) => b.box({ side: 'woodD', front: d.tex || 'door', back: d.tex || 'door' }, k * (l - .029) / 2, 0, 0, l + .029, h - .05, .06, { mir: -k });
     // the handle stands off the leaf on both sides; k = which way from the hinge
-    const grip = (b, k) => { const x = k * (lw * .9 + (w === 1 ? 0 : 0)), y = (h - .05) * .535; for (const s of [-1, 1]) { b.limb('metalY', [x, y, s * .03], [x, y, s * .085], .011, .011, 5); metal ? b.box('metal', x - k * .06, y - .014, s * .085, .17, .028, .02, { noao: true }) : b.limb('metalY', [x + k * .008, y, s * .085], [x - k * .115, y - .006, s * .08], .012, .009, 5); } };
+    const grip = (b, k) => { const x = k * (k > 0 ? lw : lv) * .9, y = (h - .05) * .535; for (const s of [-1, 1]) { b.limb('metalY', [x, y, s * .03], [x, y, s * .085], .011, .011, 5); metal ? b.box('metal', x - k * .06, y - .014, s * .085, .17, .028, .02, { noao: true }) : b.limb('metalY', [x + k * .008, y, s * .085], [x - k * .115, y - .006, s * .08], .012, .009, 5); } };
     // a leaf has weight: the latch gives first, then it swings, overshoots a little when it opens and knocks once against the frame when it shuts
     const move = (o, t, dt) => { const u = o.userData; if (u.a === undefined) { u.a = t; u.v = 0; u.t = t; return u.a; } if (u.t !== t) { u.t = t; u.w = u.a === 0 ? .14 : 0; } if (u.w > 0) { u.w -= dt; return u.a; } if (u.a === t && !u.v) return t; for (let n = Math.ceil(dt / .012), s = dt / n; n--;) { u.v += ((t - u.a) * (t ? 17 : 24) - u.v * (t ? 5.4 : 5.2)) * s; u.a += u.v * s; if (!t && u.a * u.s <= 0) { u.a = 0; u.v *= -.22; if (Math.abs(u.v) < .3) u.v = 0; } } if (t) u.s = Math.sign(t); if (Math.abs(t - u.a) < .002 && Math.abs(u.v) < .02) { u.a = t; u.v = 0; } return u.a; };
-    this.dyn({ x: n ? d.x + .06 : d.x, y: 0, z: n ? d.z : d.z + w - .06, ry }, b => {
-      if (w === 1) b.box({ side: 'woodD', front: d.tex || 'door', back: d.tex || 'door' }, w / 2 - .06, 0, 0, w - .12, h - .05, .06, { mir: -1 }), b.at(-.06 + .0, 0, 0, 0, q => grip(q, 1)); // seen from behind the picture turns over, the handle stays off the hinge
-      else { b.box({ side: 'woodD', front: d.tex || 'door', back: d.tex || 'door' }, w / 4 - .032, 0, 0, w / 2 - .064, h - .05, .06, { mir: -1 }); grip(b, 1); }
-    }, (o, F, dt) => { o.rotation.y = ry + move(o, F[flag] ? -1.7 * swing : 0, dt); });
-    if (w > 1) this.dyn({ x: n ? d.x + w - .06 : d.x, y: 0, z: n ? d.z : d.z + .06, ry }, b => { b.box({ side: 'woodD', front: d.tex || 'door', back: d.tex || 'door' }, -(w / 4 - .032), 0, 0, w / 2 - .064, h - .05, .06, { mir: 1 }); grip(b, -1); },
-      (o, F, dt) => { o.rotation.y = ry + move(o, F[flag] ? 1.7 * swing : 0, dt); });
+    this.dyn({ x: n ? d.x + pa : d.x, y: 0, z: n ? d.z : d.z + w - pa, ry }, b => { leaf(b, lw, 1); grip(b, 1); // seen from behind the picture turns over, the handle stays off the hinge
+    }, (o, F, dt) => { o.rotation.y = ry + move(o, F[flag] ? -1.5 * swing : 0, dt); });
+    if (w > 1) this.dyn({ x: n ? d.x + pb : d.x, y: 0, z: n ? d.z : d.z + w - pb, ry }, b => { leaf(b, lv, -1); grip(b, -1); },
+      (o, F, dt) => { o.rotation.y = ry + move(o, F[flag] ? 1.5 * swing : 0, dt); });
     this.uses.push({ id: d.id, x: cx, y: 1.1, z: cz, r: 1.9, door: D, label: d.label, need: d.need, lockMsg: d.lockMsg, when: d.when, hold: d.hold, act: d.act });
   }
   // height of the stairs under (x, z); everywhere else the floor is flat
