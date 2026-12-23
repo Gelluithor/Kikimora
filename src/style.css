@@ -30,3 +30,4 @@ body.play{cursor:none}#tasks{position:absolute;left:3vw;top:1.1vh;color:#d3c8a8;
 @media (prefers-reduced-motion:reduce){.v.low u{animation:none}#menu button:hover{transform:none}}
 #menu.on:has(.who){background:#000d}.who{width:min(52em,80vw);max-height:62vh;overflow:auto;margin-top:.8em}.who h4{font-weight:400;color:var(--bone);margin:.7em 0 .1em}
 body.stage #hud,body.stage #cross,body.stage #card,body.stage #toast{visibility:hidden}
+#menu .adr{user-select:text;-webkit-user-select:text;cursor:text;color:#e6b25a;word-break:break-all}

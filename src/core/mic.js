@@ -3,6 +3,8 @@ import { clamp } from './util.js';
 export class Mic {
   constructor() { this.st = 'off'; this.v = 0; this.t = .5; this.loud = 0; this.floor = -62; this.who = new Set(); this.sens = .5; }
   get can() { try { const p = document.featurePolicy || document.permissionsPolicy; if (p && p.allowsFeature && !p.allowsFeature('microphone')) return false; } catch { } return !!(window.isSecureContext && navigator.mediaDevices && navigator.mediaDevices.getUserMedia); }
+  // the page around the game (mana.gs) forbids the microphone to everything inside it; no browser window can change that, only a window of the game's own
+  get blocked() { if (self === top) return false; try { const p = document.featurePolicy || document.permissionsPolicy; if (p && p.allowsFeature) return !p.allowsFeature('microphone'); } catch { } return location.hostname === 'games.mana.gs'; }
   async granted() { try { return (await navigator.permissions.query({ name: 'microphone' })).state; } catch { return 'prompt'; } }
   async start(ctx, who = 'hide') {
     this.who.add(who); if (this.st === 'on' || this.st === 'wait') return this.st === 'on'; if (!this.can) { this.st = 'none'; return false; } this.st = 'wait';
