@@ -89,7 +89,7 @@ export function pub() {
   z.b.box('wood', 16, 1.7, 11.9, 3.6, .12, .06); for (let i = 0; i < 8; i++) z.b.box(['clothK', 'clothB', 'clothG', 'cloth', 'linen'][i % 5], 14.6 + i * .42, .75, 11.78, .34, 1, .16); z.b.box('wood', 17.94, 1.7, 9.6, .06, .12, 3); for (let i = 0; i < 6; i++) z.b.box(['clothG', 'clothK', 'clothW', 'clothB'][i % 4], 17.82, .75, 8.4 + i * .45, .16, 1, .34);
   z.b.box('clothK', 14.12, .6, 8.4, .18, 1.2, .42); z.b.box('clothK', 14.2, 1.7, 8.4, .3, .14, .3); z.item('kCellar', 14.24, 1.02, 8.4, { label: L('Search the chairman\'s coat', 'Prohledat kabát předsedy') }); prop.bulb(z, 16, 9.5, 2.8, { i: .8 }); prop.wardrobe(z, 17.65, 7.7, -HP); z.pick('fl2', 'flare', 16.8, .02, 11.4);
   z.look('coats', 16.5, 1.3, 11.6, 'Forty coats. Outside it is minus twenty-one, and forty coats are still here.', 'Čtyřicet kabátů. Venku je minus jednadvacet a čtyřicet kabátů visí tady.');
-  prop.toilet(z, 20.4, 11.4, PI); prop.toilet(z, 21.5, 11.4, PI); prop.sink(z, 18.4, 9.4, HP); z.b.card('win', 18.04, 1.2, 9.4, .5, .7, HP, { lit: .2 }); prop.tube(z, 20, 9.5, HP, 2.8, { i: .7 }); z.pick('tea3', 'tea', 21.6, .02, 7.6);
+  prop.toilet(z, 20.4, 11.4, PI); prop.toilet(z, 21.5, 11.4, PI); prop.sink(z, 18.3, 9.4, HP); z.b.card('win', 18.04, 1.2, 9.4, .5, .7, HP, { lit: .2 }); prop.tube(z, 20, 9.5, HP, 2.8, { i: .7 }); z.pick('tea3', 'tea', 21.6, .02, 7.6);
   z.kiki = { when: F => F.phone1 && !F.marshOut, spin: [45, 80], lvl: 0 }; z.nests = [{ x: 19.4, z: 4 }, { x: 20.5, z: 10 }]; z.steps([[5, 9.2], [12, 3], [5, 3.7], [18, 6], [16, 9], [3, 11]]);
   return z.finish();
 }

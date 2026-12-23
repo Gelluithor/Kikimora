@@ -4,7 +4,7 @@ import { getRoomsUrl, getInviteUrl, getInitialRoomCode, GAME_ID } from './room.j
 const api = () => globalThis.ManaRooms || MR.default || MR;
 const enc = new TextEncoder(), dec = new TextDecoder();
 export { getInviteUrl, getInitialRoomCode };
-export const PROTO = 4;
+export const PROTO = 5;
 export class Session {
   constructor() { this.role = 'solo'; this.id = 1; this.room = null; this.onmsg = null; this.onbin = null; this.onjoin = null; this.onleave = null; this.onclose = null; }
   get host() { return this.role !== 'guest'; }
@@ -21,5 +21,6 @@ export class Session {
   }
   close() { if (this.room) { const r = this.room; this.room = null; this.role = 'solo'; this.id = 1; r.close(); } }
   send(m, to) { if (!this.room) return; const b = enc.encode(JSON.stringify(m)); if (this.role === 'host') to ? this.room.send(to, b, true) : this.room.sendAll(b, true); else this.room.send(1, b, true); }
+  binTo(b, to) { if (this.room) this.room.send(to, b, false); }
   bin(b) { if (!this.room) return; this.role === 'host' ? this.room.sendAll(b, false) : this.room.send(1, b, false); }
 }

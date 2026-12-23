@@ -130,7 +130,7 @@ export class Zone {
     this.rows = rows; const H = rows.length, W = Math.max(...rows.map(r => r.length)); this.size = [W, H]; this.rooms = rooms; this.edges = new Map();
     const at = (i, j) => (rows[j] && rows[j][i] && rows[j][i] !== '.' && rows[j][i] !== ' ') ? rows[j][i] : null; this.at = at;
     const dm = new Map(); for (const d of doors) for (let k = 0; k < (d.w || 1); k++) dm.set(d.dir === 'n' ? `n${d.x + k},${d.z}` : `w${d.x},${d.z + k}`, d);
-    const b = this.b, def = o.h || 2.8;
+    const b = this.b, def = o.h || 2.8, hole = (l, i, j) => !!l && l.some(([a, c, w, d]) => i >= a && i < a + w && j >= c && j < c + d);
     const wall = (c, ax, az, bx, bz, y0, y1, la = 1, lb = 1) => { // seen from room c, a->b left to right
       const r = rooms[c], t = r.wall, h = r.h || def; if (y1 === undefined) y1 = h; if (y1 <= y0) return;
       const e = y0 ? .03 : 0, ex = (bx - ax) * e, ez = (bz - az) * e, vs = r.dado ? Math.max(2.8, h) : (r.vs || 2), len = (1 + (la + lb) * e) / (r.us || 2), u0 = (ax + az - e * la) / (r.us || 2); ax -= ex * la; az -= ez * la; bx += ex * lb; bz += ez * lb; // over a door the wall laps its neighbours, so vertex wobble opens no seam; at a corner it must not, the lap would stand in the next room
@@ -142,8 +142,8 @@ export class Zone {
         const r = rooms[c], h = r.h || def, fs = r.fs || 2;
         const near = (x, z) => { let k = 0; for (const [a, d] of [[-1, -1], [0, -1], [-1, 0], [0, 0]]) if (at(x + a, z + d) !== c) k++; return k ? .62 : 1; };
         const F = (r2, s) => near(i + (s > .5 ? 1 : 0), j + (r2 > .5 ? 0 : 1));
-        b.quad(r.floor, [i, 0, j + 1], [i + 1, 0, j + 1], [i + 1, 0, j], [i, 0, j], [i / fs, -(j + 1) / fs, (i + 1) / fs, -j / fs], { ao: F, tint: r.ftint });
-        if (r.ceil !== null) b.quad(r.ceil || 'ceil', [i, h, j], [i + 1, h, j], [i + 1, h, j + 1], [i, h, j + 1], [i / 2, j / 2, (i + 1) / 2, (j + 1) / 2], { ao: (r2, s) => near(i + (s > .5 ? 1 : 0), j + (r2 > .5 ? 1 : 0)) });
+        if (!hole(o.pit, i, j)) b.quad(r.floor, [i, 0, j + 1], [i + 1, 0, j + 1], [i + 1, 0, j], [i, 0, j], [i / fs, -(j + 1) / fs, (i + 1) / fs, -j / fs], { ao: F, tint: r.ftint });
+        if (r.ceil !== null && !hole(o.shaft, i, j)) b.quad(r.ceil || 'ceil', [i, h, j], [i + 1, h, j], [i + 1, h, j + 1], [i, h, j + 1], [i / 2, j / 2, (i + 1) / 2, (j + 1) / 2], { ao: (r2, s) => near(i + (s > .5 ? 1 : 0), j + (r2 > .5 ? 1 : 0)) });
       }
       for (const dir of ['n', 'w']) {
         const o2 = dir === 'n' ? at(i, j - 1) : at(i - 1, j); if (o2 === c) continue;
@@ -154,7 +154,9 @@ export class Zone {
         if (dir === 'n') { if (c) wall(c, i, j + e, i + 1, j + e, dh, undefined, S(c, i - 1, j), S(c, i + 1, j)); if (o2) wall(o2, i + 1, j - q, i, j - q, dh, undefined, S(o2, i + 1, j - 1), S(o2, i - 1, j - 1)); }
         else { if (c) wall(c, i + e, j + 1, i + e, j, dh, undefined, S(c, i, j + 1), S(c, i, j - 1)); if (o2) wall(o2, i - q, j, i - q, j + 1, dh, undefined, S(o2, i - 1, j - 1), S(o2, i - 1, j + 1)); }
         // where a stepped wall ends beside one that is not, close the 12 mm slit between them
-        for (const [r2, s, g] of [[c, e, 1], [o2, q, -1]]) if (r2 && s) for (const u of [0, 1]) { const A = dir === 'n' ? [i + u, j - .002 * g] : [i - .002 * g, j + u], B = dir === 'n' ? [i + u, j + s * g] : [i + s * g, j + u]; b.quad(rooms[r2].wall, [A[0], dh, A[1]], [B[0], dh, B[1]], [B[0], rooms[r2].h || def, B[1]], [A[0], rooms[r2].h || def, A[1]], [0, 0, .01, 1], { two: 1, tint: rooms[r2].tint }); }
+        // (only there: a filler standing in the middle of a flush wall shows through it as a row of black dots)
+        const stepped = (r2, u) => { const k = u ? 1 : -1, g = r2 === c ? 0 : 1, A = dir === 'n' ? [i + k, j - g] : [i - g, j + k], B = dir === 'n' ? [i + k, j - 1 + g] : [i - 1 + g, j + k]; if (at(...A) !== r2) return at(...B) !== r2; const o = at(...B); return o !== r2 && (rooms[r2].h || def) > (o ? rooms[o].h || def : 9); };
+        for (const [r2, s, g] of [[c, e, 1], [o2, q, -1]]) if (r2 && s) for (const u of [0, 1]) { if (stepped(r2, u)) continue; const A = dir === 'n' ? [i + u, j - .002 * g] : [i - .002 * g, j + u], B = dir === 'n' ? [i + u, j + s * g] : [i + s * g, j + u]; b.quad(rooms[r2].wall, [A[0], dh, A[1]], [B[0], dh, B[1]], [B[0], rooms[r2].h || def, B[1]], [A[0], rooms[r2].h || def, A[1]], [0, 0, .01, 1], { two: 1, tint: rooms[r2].tint }); }
         if (!d) { this.edges.set(key, 1); }
       }
     }
@@ -173,7 +175,7 @@ export class Zone {
   addDoor(d) {
     const w = d.w || 1, h = d.h || 2.1, n = d.dir === 'n', cx = n ? d.x + w / 2 : d.x, cz = n ? d.z : d.z + w / 2, ry = n ? 0 : Math.PI / 2, f = d.frame || 'woodD';
     // a jamb laps the wall it ends, but never a wall that meets it at a right angle: there it would show in the next room
-    const perp = s => { const x = n ? d.x + (s ? w : 0) : d.x, y = n ? d.z : d.z + (s ? w : 0); return n ? this.edges.has(`w${x},${y}`) || this.edges.has(`w${x},${y - 1}`) : this.edges.has(`n${x},${y}`) || this.edges.has(`n${x - 1},${y}`); }, lap = s => perp(n ? s : 1 - s) ? -.006 : .01;
+    const perp = s => { const x = n ? d.x + (s ? w : 0) : d.x, y = n ? d.z : d.z + (s ? w : 0); return n ? this.edges.has(`w${x},${y}`) || this.edges.has(`w${x},${y - 1}`) : this.edges.has(`n${x},${y}`) || this.edges.has(`n${x - 1},${y}`); }, lap = s => perp(n ? s : 1 - s) ? -.018 : .01;
     this.b.at(cx, 0, cz, ry, b => { b.box(f, -w / 2 + .05 - lap(0), 0, 0, .1, h, .22); b.box(f, w / 2 - .05 + lap(1), 0, 0, .1, h, .22); b.box(f, 0, h - .04, 0, w - .014, .1, .2); });
     for (const s of [-1, 1]) this.solids.push(n ? { x0: cx + s * w / 2 - .08, x1: cx + s * w / 2 + .08, z0: cz - .11, z1: cz + .11, h: 3 } : { x0: cx - .11, x1: cx + .11, z0: cz + s * w / 2 - .08, z1: cz + s * w / 2 + .08, h: 3 });
     (this.ways ||= []).push({ id: d.id || 'opening', cx, cz, n, w });
@@ -181,15 +183,21 @@ export class Zone {
     const flag = `d:${this.id}:${d.id}`, solid = n ? { x0: d.x, x1: d.x + w, z0: d.z - .06, z1: d.z + .06, h: 3, door: flag } : { x0: d.x - .06, x1: d.x + .06, z0: d.z, z1: d.z + w, h: 3, door: flag };
     this.solids.push(solid);
     const D = { ...d, flag, cx, cz, solid, n }; this.doors.push(D);
-    const swing = d.swing || 1;
+    const swing = d.swing || 1, metal = /metal/.test(d.tex || ''), lw = w === 1 ? w - .12 : w / 2 - .064;
+    // the handle stands off the leaf on both sides; k = which way from the hinge
+    const grip = (b, k) => { const x = k * (lw * .9 + (w === 1 ? 0 : 0)), y = (h - .05) * .535; for (const s of [-1, 1]) { b.limb('metalY', [x, y, s * .03], [x, y, s * .085], .011, .011, 5); metal ? b.box('metal', x - k * .06, y - .014, s * .085, .17, .028, .02, { noao: true }) : b.limb('metalY', [x + k * .008, y, s * .085], [x - k * .115, y - .006, s * .08], .012, .009, 5); } };
+    // a leaf has weight: the latch gives first, then it swings, overshoots a little when it opens and knocks once against the frame when it shuts
+    const move = (o, t, dt) => { const u = o.userData; if (u.a === undefined) { u.a = t; u.v = 0; u.t = t; return u.a; } if (u.t !== t) { u.t = t; u.w = u.a === 0 ? .14 : 0; } if (u.w > 0) { u.w -= dt; return u.a; } if (u.a === t && !u.v) return t; for (let n = Math.ceil(dt / .012), s = dt / n; n--;) { u.v += ((t - u.a) * (t ? 17 : 24) - u.v * (t ? 5.4 : 5.2)) * s; u.a += u.v * s; if (!t && u.a * u.s <= 0) { u.a = 0; u.v *= -.22; if (Math.abs(u.v) < .3) u.v = 0; } } if (t) u.s = Math.sign(t); if (Math.abs(t - u.a) < .002 && Math.abs(u.v) < .02) { u.a = t; u.v = 0; } return u.a; };
     this.dyn({ x: n ? d.x + .06 : d.x, y: 0, z: n ? d.z : d.z + w - .06, ry }, b => {
-      if (w === 1) b.box({ side: 'woodD', front: d.tex || 'door', back: d.tex || 'door' }, w / 2 - .06, 0, 0, w - .12, h - .05, .06, { mir: -1 }); // seen from behind the picture turns over, the handle stays off the hinge
-      else { b.box({ side: 'woodD', front: d.tex || 'door', back: d.tex || 'door' }, w / 4 - .032, 0, 0, w / 2 - .064, h - .05, .06, { mir: -1 }); }
-    }, (o, F, dt) => { const t = F[flag] ? -1.75 * swing : 0; o.rotation.y = ry + (o.userData.a = o.userData.a === undefined ? t : o.userData.a + (t - o.userData.a) * Math.min(1, dt * 7)); });
-    if (w > 1) this.dyn({ x: n ? d.x + w - .06 : d.x, y: 0, z: n ? d.z : d.z + .06, ry }, b => b.box({ side: 'woodD', front: d.tex || 'door', back: d.tex || 'door' }, -(w / 4 - .032), 0, 0, w / 2 - .064, h - .05, .06, { mir: 1 }),
-      (o, F, dt) => { const t = F[flag] ? 1.75 * swing : 0; o.rotation.y = ry + (o.userData.a = o.userData.a === undefined ? t : o.userData.a + (t - o.userData.a) * Math.min(1, dt * 7)); });
+      if (w === 1) b.box({ side: 'woodD', front: d.tex || 'door', back: d.tex || 'door' }, w / 2 - .06, 0, 0, w - .12, h - .05, .06, { mir: -1 }), b.at(-.06 + .0, 0, 0, 0, q => grip(q, 1)); // seen from behind the picture turns over, the handle stays off the hinge
+      else { b.box({ side: 'woodD', front: d.tex || 'door', back: d.tex || 'door' }, w / 4 - .032, 0, 0, w / 2 - .064, h - .05, .06, { mir: -1 }); grip(b, 1); }
+    }, (o, F, dt) => { o.rotation.y = ry + move(o, F[flag] ? -1.7 * swing : 0, dt); });
+    if (w > 1) this.dyn({ x: n ? d.x + w - .06 : d.x, y: 0, z: n ? d.z : d.z + .06, ry }, b => { b.box({ side: 'woodD', front: d.tex || 'door', back: d.tex || 'door' }, -(w / 4 - .032), 0, 0, w / 2 - .064, h - .05, .06, { mir: 1 }); grip(b, -1); },
+      (o, F, dt) => { o.rotation.y = ry + move(o, F[flag] ? 1.7 * swing : 0, dt); });
     this.uses.push({ id: d.id, x: cx, y: 1.1, z: cz, r: 1.9, door: D, label: d.label, need: d.need, lockMsg: d.lockMsg, when: d.when, hold: d.hold, act: d.act });
   }
+  // height of the stairs under (x, z); everywhere else the floor is flat
+  ground(x, z) { for (const r of this.ramps || []) if (x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1) return r.y0 + (r.y1 - r.y0) * (x - r.x0) / (r.x1 - r.x0); return 0; }
   solid(x, z, w, d, o = {}) { const s = { x0: x - w / 2, x1: x + w / 2, z0: z - d / 2, z1: z + d / 2, h: o.h === undefined ? 1 : o.h, when: o.when }; this.solids.push(s); return s; }
   lamp(x, y, z, c = [1, .78, .48], i = 1, r = 6, pw = true) { const l = { x, y, z, c, i, r, pw }; this.lamps.push(l); return l; }
   dyn(at, fn, update, o = {}) { const d = { at: { x: 0, y: 0, z: 0, ry: 0, ...at }, fn, update, ...o }; this.dyns.push(d); return d; }
@@ -270,16 +278,18 @@ export class Zone {
     } return true;
   }
   nav() {
-    const N = this.N = { w: this.size[0] * 2 + 1, h: this.size[1] * 2 + 1 }; N.g = new Uint8Array(N.w * N.h); N.d = new Map(); const r = .3;
+    const N = this.N = { w: this.size[0] * 2 + 1, h: this.size[1] * 2 + 1 }; N.g = new Uint8Array(N.w * N.h); N.d = new Map(); N.c = new Float32Array(N.w * N.h).fill(.9); const r = .3; // c = how far the nearest wall or piece of furniture is, up to .9 m
     for (let j = 0; j < N.h; j++) for (let i = 0; i < N.w; i++) {
       const x = i / 2, z = j / 2, k = j * N.w + i;
       if (this.at && !this.at(Math.floor(x), Math.floor(z))) { N.g[k] = 1; continue; }
-      for (const s of this.near(x, z)) { const dx = x - clamp(x, s.x0, s.x1), dz = z - clamp(z, s.z0, s.z1); if (dx * dx + dz * dz < r * r) { if (s.door || s.when) { let a = N.d.get(k); if (!a) N.d.set(k, a = []); a.push(s); } else { N.g[k] = 1; break; } } }
+      for (const s of this.near(x, z)) { const dx = x - clamp(x, s.x0, s.x1), dz = z - clamp(z, s.z0, s.z1), dd = Math.hypot(dx, dz); if (dd < N.c[k] && !s.door && !s.when) N.c[k] = dd; if (dd < r) { if (s.door || s.when) { let a = N.d.get(k); if (!a) N.d.set(k, a = []); a.push(s); } else { N.g[k] = 1; break; } } }
     }
   }
   cell(x, z) { return clamp(Math.round(z * 2), 0, this.N.h - 1) * this.N.w + clamp(Math.round(x * 2), 0, this.N.w - 1); }
+  // free room around a point of the grid
+  room(x, z) { return this.N.c[this.cell(x, z)]; }
   // pass(s): may this door / conditional solid be walked through. BFS with 8 directions, returns list of {x,z}
-  path(ax, az, bx, bz, pass, limit = 9000) {
+  path(ax, az, bx, bz, pass, limit = 9000, wide = 0, bar = null) { // wide: prefers the middle of rooms to the skirting board
     const N = this.N, free = k => { if (N.g[k]) return false; const d = N.d.get(k); return !d || d.every(pass); };
     let s = this.cell(ax, az), e = this.cell(bx, bz);
     const fix = c => { if (free(c)) return c; const cx = c % N.w, cy = c / N.w | 0; for (let r = 1; r < 5; r++) for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const x = cx + i, y = cy + j; if (x >= 0 && y >= 0 && x < N.w && y < N.h && free(y * N.w + x)) return y * N.w + x; } return -1; };
@@ -293,7 +303,7 @@ export class Zone {
       for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
         if (!i && !j) continue; const x = cx + i, y = cy + j; if (x < 0 || y < 0 || x >= N.w || y >= N.h) continue; const q = y * N.w + x;
         if (!free(q) || (i && j && (!free(cy * N.w + x) || !free(y * N.w + cx)))) continue;
-        const g = N.gs[k] + (i && j ? 1.414 : 1); if (g < N.gs[q]) { N.gs[q] = g; N.from[q] = k; push([g + Math.hypot(x - ex, y - ey), q]); }
+        if (bar && bar[q]) continue; const g = N.gs[k] + (i && j ? 1.414 : 1) * (N.c[q] < wide ? 1 + (wide - N.c[q]) * 5 : 1); if (g < N.gs[q]) { N.gs[q] = g; N.from[q] = k; push([g + Math.hypot(x - ex, y - ey), q]); }
       }
     }
     if (N.from[e] < 0) return null; const out = []; for (let k = e; k !== s && k >= 0; k = N.from[k]) out.push({ x: (k % N.w) / 2, z: (k / N.w | 0) / 2 }); return out.reverse();

@@ -108,7 +108,7 @@ export class Audio {
   async init(progress) {
     this.ctx = new (window.AudioContext || window.webkitAudioContext)(); const c = this.ctx;
     this.master = output(c, c.destination);
-    this.sfx = c.createGain(); this.sfx.connect(this.master); this.mus = c.createGain(); this.duck = c.createGain(); this.mus.connect(this.duck); this.duck.connect(this.master); this.vox = c.createGain(); this.vox.connect(this.master); this.send = c.createGain(); this.conv = c.createConvolver(); this.send.connect(this.conv); this.conv.connect(this.sfx);
+    this.sfx = c.createGain(); this.sfx.connect(this.master); this.mus = c.createGain(); this.duck = c.createGain(); this.mus.connect(this.duck); this.duck.connect(this.master); this.vox = c.createGain(); this.vox.connect(this.master); this.talk = c.createGain(); this.talk.connect(this.master); this.ear = { x: 0, y: 0, z: 0 }; this.send = c.createGain(); this.conv = c.createConvolver(); this.send.connect(this.conv); this.conv.connect(this.sfx);
     const R = c.sampleRate; const ir = c.createBuffer(2, R * 1.8 | 0, R); for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k); let y = 0; for (let i = 0; i < d.length; i++) { y += (noise() - y) * .4; d[i] = y * Math.exp(-i / R * 3.6); } } this.conv.buffer = ir;
     this.ready = true; this.setVol(); const score = this.open('music').then(p => { this.score = p; this.need('lullaby'); if (this.want) this.need(this.want[0]); return true; }, () => false);
     try { const p = await this.open('fx'), K = Object.keys(p.list); let n = 0; await Promise.all([0, 1, 2, 3, 4, 5].map(async () => { while (K.length) { await this.decode(p, K.shift()); progress && progress(++n / (n + K.length)); } })); this.real = true; } catch (e) { console.warn('recorded sounds are missing, using the synthesiser', e); }
@@ -129,9 +129,9 @@ export class Audio {
     } catch { }
     if (!total) open(); if (!alive) here(); await effects;
   }
-  setVol() { if (!this.ctx) return; this.master.gain.value = this.vol.master; this.mus.gain.value = this.vol.music * .8; this.sfx.gain.value = this.vol.sfx; this.vox.gain.value = this.vol.voice ?? 1; }
+  setVol() { if (!this.ctx) return; this.master.gain.value = this.vol.master; this.mus.gain.value = this.vol.music * .8; this.sfx.gain.value = this.vol.sfx; this.vox.gain.value = this.vol.voice ?? 1; this.talk.gain.value = this.vol.talk ?? 1; }
   resume() { if (this.ctx && this.ctx.state !== 'running') this.ctx.resume(); }
-  listen(x, y, z, yaw) { const l = this.ctx.listener, fx = -Math.sin(yaw), fz = -Math.cos(yaw), t = this.ctx.currentTime; if (l.positionX) { l.positionX.setTargetAtTime(x, t, .03); l.positionY.setTargetAtTime(y, t, .03); l.positionZ.setTargetAtTime(z, t, .03); l.forwardX.setTargetAtTime(fx, t, .03); l.forwardZ.setTargetAtTime(fz, t, .03); l.forwardY.value = 0; l.upY.value = 1; } else { l.setPosition(x, y, z); l.setOrientation(fx, 0, fz, 0, 1, 0); } }
+  listen(x, y, z, yaw) { this.ear = { x, y, z }; const l = this.ctx.listener, fx = -Math.sin(yaw), fz = -Math.cos(yaw), t = this.ctx.currentTime; if (l.positionX) { l.positionX.setTargetAtTime(x, t, .03); l.positionY.setTargetAtTime(y, t, .03); l.positionZ.setTargetAtTime(z, t, .03); l.forwardX.setTargetAtTime(fx, t, .03); l.forwardZ.setTargetAtTime(fz, t, .03); l.forwardY.value = 0; l.upY.value = 1; } else { l.setPosition(x, y, z); l.setOrientation(fx, 0, fz, 0, 1, 0); } }
   chain(o) { // {x,z,y,vol,ref,verb,cut}
     const c = this.ctx, g = c.createGain(); g.gain.value = o.vol ?? 1; let out = g; const n = { g }; if (o.cut) { n.f = c.createBiquadFilter(); n.f.type = 'lowpass'; n.f.frequency.value = o.cut; g.connect(n.f); out = n.f; }
     if (o.x !== undefined) { const p = n.p = c.createPanner(); p.panningModel = 'HRTF'; p.distanceModel = 'exponential'; p.refDistance = o.ref || 2.2; p.rolloffFactor = o.roll || 1.25; p.positionX.value = o.x; p.positionY.value = o.y ?? 1.2; p.positionZ.value = o.z; out.connect(p); out = p; }

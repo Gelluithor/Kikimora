@@ -1,0 +1,12 @@
+// Pictures of everything that moves the player by itself: stairs up and down, the lift, a door. node tools/rides.mjs -> rides.png
+import { launch, open, SHOT } from './lib.mjs'; import fs from 'node:fs'; const b = await launch(), p = await open(b, 'dev'), shots = []; let bad = 0;
+await p.evaluate(() => { dev.start(); Object.assign(G.f, { power: 1, punch: 1, switches: 1, steam: 1, 'i:kDryer': 1 }); S.talk = []; G.dir.tick = () => { }; }); await p.waitForTimeout(5500);
+const go = async (name, zone, x, z, key, want, ts) => {
+  await p.evaluate(([zone, x, z]) => { dev.tp(zone, x, z, 0); S.talk = []; }, [zone, x, z]); await p.waitForTimeout(700); await p.evaluate(k => G.use(me.id, k), key); let t0 = Date.now();
+  for (const t of ts) { await p.waitForTimeout(Math.max(0, t - (Date.now() - t0))); const s = await p.evaluate(() => [me.zone, +me.x.toFixed(1), +me.z.toFixed(1), +(S.gy || 0).toFixed(1), me.loading].join(' ')); shots.push([`${name} ${t} ${s}`, (await p.screenshot({ type: 'jpeg', quality: 80 })).toString('base64')]); }
+  for (let i = 0; i < 60 && (await p.evaluate(() => me.loading)); i++) await p.waitForTimeout(200); const e = await p.evaluate(() => [me.zone, me.loading, S.gy || 0, U.fade.value]); const ok = e[0] === want && !e[1] && !e[2]; if (!ok) bad++; console.log(ok ? 'ok ' : 'BAD', name, e.join(' '), Date.now() - t0, 'ms');
+};
+await go('up', 'mill', 34.4, 23.4, 'mill/up', 'offices', [500, 1300, 2100, 3600, 4400]); await go('down', 'offices', 19.2, 10.6, 'offices/down', 'mill', [700, 1500, 3100]);
+await go('lift', 'mill', 29, 1.6, 'mill/lift', 'dryers', [450, 1100, 2100, 4200, 5300, 7000, 9900]); await go('liftup', 'dryers', 5, 17.2, 'dryers/up', 'mill', [5600]); await go('door', 'mill', 17, 25, 'mill/out', 'village', [150, 450, 750, 1050]); await go('doorw', 'village', 70, 58.2, 'village/pub', 'pub', [150, 450, 750, 1050]);
+const q = await (await b.newContext({ viewport: { width: 1600, height: Math.ceil(shots.length / 4) * 225 } })).newPage(); await q.setContent('<body style="margin:0;background:#000;display:grid;grid-template-columns:repeat(4,1fr)">' + shots.map(([n, s]) => `<div style="position:relative"><img style="width:400px;display:block" src="data:image/jpeg;base64,${s}"><b style="position:absolute;top:2px;left:60px;color:#0f0;font:12px monospace">${n}</b></div>`).join('')); await q.waitForTimeout(400); await q.screenshot({ path: SHOT + 'rides.png' });
+console.log([...new Set(p.errs)].slice(0, 6).join('\n')); await b.close(); process.exit(bad ? 1 : 0);

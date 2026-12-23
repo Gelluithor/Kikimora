@@ -54,7 +54,7 @@ export function worldMat(name, moves = false) { // a thing that moves keeps its 
   m.colorNode = vec4(c.mul(tint), 1);
   m.emissiveNode = c.mul(tint).mul(la.add(lp.mul(U.power)));
   m.vertexNode = snapped();
-  if (t.userData.alpha) { m.opacityNode = s.a; m.alphaTest = .5; m.side = THREE.DoubleSide; m.transparent = false; }
+  if (t.userData.alpha) { m.opacityNode = s.a; m.maskShadowNode = s.a.greaterThan(.5); m.alphaTest = .5; m.side = THREE.DoubleSide; m.transparent = false; }
   mats.set(k, m); return m;
 }
 // characters and held things: one material per texture for everybody, each figure brings its own ambient light (userData.amb)
@@ -64,7 +64,7 @@ export function dynMat(name, extra = {}) {
   const tint = attribute('tint', 'vec3');
   m.colorNode = vec4(s.rgb.mul(tint), 1); m.emissiveNode = s.rgb.mul(tint).mul(amb).add(extra.glow ? vec3(...extra.glow) : vec3(0));
   m.vertexNode = snapped();
-  if (t.userData.alpha) { m.opacityNode = s.a; m.alphaTest = .5; m.side = THREE.DoubleSide; }
+  if (t.userData.alpha) { m.opacityNode = s.a; m.maskShadowNode = s.a.greaterThan(.5); m.alphaTest = .5; m.side = THREE.DoubleSide; }
   mats.set(k, m); return m;
 }
 
