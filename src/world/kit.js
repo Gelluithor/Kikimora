@@ -79,6 +79,12 @@ export class Builder {
   card(t, x, y, z, w, h, ry = 0, o = {}) { // flat decal facing +z before ry
     return this.at(x, y, z, ry, () => this.quad(t, [-w / 2, 0, 0], [w / 2, 0, 0], [w / 2, h, 0], [-w / 2, h, 0], o.uv || [0, 0, 1, 1], o), o.rx || 0, o.rz || 0);
   }
+  // a board standing free: picture in front, bare wood behind
+  board(t, x, y, z, w, h, ry = 0, o = {}) { return this.at(x, y, z, ry, () => this.box({ side: o.back || 'wood', front: t }, 0, 0, 0, w, h, o.d || .03, { noao: true, lit: o.lit })); }
+  // flat round plate facing up, the picture laid over it whole
+  disc(t, x, y, z, r, seg = 12, o = {}) {
+    return this.at(x, y, z, o.ry || 0, () => { const q = this.buf(t), base = q.p.length / 3, n = V(0, 1, 0).transformDirection(this.m), v = V(), tint = o.tint || this.tint, put = (a, c, u, w) => { v.set(a, 0, c).applyMatrix4(this.m); q.p.push(v.x, v.y, v.z); q.n.push(n.x, n.y, n.z); q.u.push(u, w); q.c.push(...tint); q.lit.push(o.lit || 0); }; put(0, 0, .5, .5); for (let i = 0; i <= seg; i++) { const a = i / seg * 6.2832, s = Math.sin(a), c = Math.cos(a); put(s * r, c * r, .5 + s * .49, .5 - c * .49); } const sz = this.size(t, o, 2 * r); for (let i = 0; i < seg; i++) { q.i.push(base, base + 1 + i, base + 2 + i); q.s.push(sz); } }, o.rx || 0, o.rz || 0);
+  }
   // a shut pair of doors: the leaves mirror each other, hinges outside and both handles at the meeting edge
   leaves(t, x, y, z, w, h, ry = 0, o = {}) { return this.at(x, y, z, ry, () => { this.card(t, -w / 4, 0, 0, w / 2, h, 0, { ...o, uv: [0, 0, 1, 1] }); this.card(t, w / 4, 0, 0, w / 2, h, 0, { ...o, uv: [1, 0, 0, 1] }); this.box('black', 0, 0, 0, .025, h, .01, { noao: true }); }); }
   // Every mesh carries two levels of detail in one index buffer: [far only | both | near only]. Far = first two parts, near = last two.
@@ -125,9 +131,9 @@ export class Zone {
     const at = (i, j) => (rows[j] && rows[j][i] && rows[j][i] !== '.' && rows[j][i] !== ' ') ? rows[j][i] : null; this.at = at;
     const dm = new Map(); for (const d of doors) for (let k = 0; k < (d.w || 1); k++) dm.set(d.dir === 'n' ? `n${d.x + k},${d.z}` : `w${d.x},${d.z + k}`, d);
     const b = this.b, def = o.h || 2.8;
-    const wall = (c, ax, az, bx, bz, y0, y1) => { // seen from room c, a->b left to right
+    const wall = (c, ax, az, bx, bz, y0, y1, la = 1, lb = 1) => { // seen from room c, a->b left to right
       const r = rooms[c], t = r.wall, h = r.h || def; if (y1 === undefined) y1 = h; if (y1 <= y0) return;
-      const e = y0 ? .03 : 0, ex = (bx - ax) * e, ez = (bz - az) * e, vs = r.dado ? Math.max(2.8, h) : (r.vs || 2), len = (1 + 2 * e) / (r.us || 2), u0 = (ax + az - e) / (r.us || 2); ax -= ex; az -= ez; bx += ex; bz += ez; // over a door the wall laps its neighbours, so vertex wobble opens no seam
+      const e = y0 ? .03 : 0, ex = (bx - ax) * e, ez = (bz - az) * e, vs = r.dado ? Math.max(2.8, h) : (r.vs || 2), len = (1 + (la + lb) * e) / (r.us || 2), u0 = (ax + az - e * la) / (r.us || 2); ax -= ex * la; az -= ez * la; bx += ex * lb; bz += ez * lb; // over a door the wall laps its neighbours, so vertex wobble opens no seam; at a corner it must not, the lap would stand in the next room
       b.quad(t, [ax, y0, az], [bx, y0, bz], [bx, y1, bz], [ax, y1, az], [u0, y0 / vs, u0 + len, y1 / vs], { sv: y1 - y0 > 1.5 ? 2 : 1, ao: s => { const y = y0 + (y1 - y0) * s; return .55 + .45 * Math.min(1, y / .9) - .25 * clamp((y - h + .6) / .6); }, tint: r.tint });
     };
     for (let j = 0; j <= H; j++) for (let i = 0; i <= W; i++) {
@@ -144,8 +150,11 @@ export class Zone {
         const key = `${dir}${i},${j}`, d = dm.get(key), dh = d ? (d.h || 2.1) : 0;
         // c sees the wall from inside its cell, o2 from the other side
         const hc = c ? rooms[c].h || def : 9, ho = o2 ? rooms[o2].h || def : 9, e = hc > ho ? .012 : 0, q = ho > hc ? .012 : 0; // the taller room's wall steps in front of the lower ceiling behind it
-        if (dir === 'n') { if (c) wall(c, i, j + e, i + 1, j + e, dh); if (o2) wall(o2, i + 1, j - q, i, j - q, dh); }
-        else { if (c) wall(c, i + e, j + 1, i + e, j, dh); if (o2) wall(o2, i - q, j, i - q, j + 1, dh); }
+        const S = (r2, x, y) => at(x, y) === r2 ? 1 : 0;
+        if (dir === 'n') { if (c) wall(c, i, j + e, i + 1, j + e, dh, undefined, S(c, i - 1, j), S(c, i + 1, j)); if (o2) wall(o2, i + 1, j - q, i, j - q, dh, undefined, S(o2, i + 1, j - 1), S(o2, i - 1, j - 1)); }
+        else { if (c) wall(c, i + e, j + 1, i + e, j, dh, undefined, S(c, i, j + 1), S(c, i, j - 1)); if (o2) wall(o2, i - q, j, i - q, j + 1, dh, undefined, S(o2, i - 1, j - 1), S(o2, i - 1, j + 1)); }
+        // where a stepped wall ends beside one that is not, close the 12 mm slit between them
+        for (const [r2, s, g] of [[c, e, 1], [o2, q, -1]]) if (r2 && s) for (const u of [0, 1]) { const A = dir === 'n' ? [i + u, j - .002 * g] : [i - .002 * g, j + u], B = dir === 'n' ? [i + u, j + s * g] : [i + s * g, j + u]; b.quad(rooms[r2].wall, [A[0], dh, A[1]], [B[0], dh, B[1]], [B[0], rooms[r2].h || def, B[1]], [A[0], rooms[r2].h || def, A[1]], [0, 0, .01, 1], { two: 1, tint: rooms[r2].tint }); }
         if (!d) { this.edges.set(key, 1); }
       }
     }
@@ -163,7 +172,9 @@ export class Zone {
   }
   addDoor(d) {
     const w = d.w || 1, h = d.h || 2.1, n = d.dir === 'n', cx = n ? d.x + w / 2 : d.x, cz = n ? d.z : d.z + w / 2, ry = n ? 0 : Math.PI / 2, f = d.frame || 'woodD';
-    this.b.at(cx, 0, cz, ry, b => { b.box(f, -w / 2 + .04, 0, 0, .1, h, .22); b.box(f, w / 2 - .04, 0, 0, .1, h, .22); b.box(f, 0, h - .04, 0, w, .1, .22); });
+    // a jamb laps the wall it ends, but never a wall that meets it at a right angle: there it would show in the next room
+    const perp = s => { const x = n ? d.x + (s ? w : 0) : d.x, y = n ? d.z : d.z + (s ? w : 0); return n ? this.edges.has(`w${x},${y}`) || this.edges.has(`w${x},${y - 1}`) : this.edges.has(`n${x},${y}`) || this.edges.has(`n${x - 1},${y}`); }, lap = s => perp(n ? s : 1 - s) ? -.006 : .01;
+    this.b.at(cx, 0, cz, ry, b => { b.box(f, -w / 2 + .05 - lap(0), 0, 0, .1, h, .22); b.box(f, w / 2 - .05 + lap(1), 0, 0, .1, h, .22); b.box(f, 0, h - .04, 0, w - .014, .1, .2); });
     for (const s of [-1, 1]) this.solids.push(n ? { x0: cx + s * w / 2 - .08, x1: cx + s * w / 2 + .08, z0: cz - .11, z1: cz + .11, h: 3 } : { x0: cx - .11, x1: cx + .11, z0: cz + s * w / 2 - .08, z1: cz + s * w / 2 + .08, h: 3 });
     (this.ways ||= []).push({ id: d.id || 'opening', cx, cz, n, w });
     if (!d.id) return;

@@ -1,4 +1,5 @@
 import { Zone, prop, HP, sign, paint, PW, L } from './common.js';
+import { flagTex, paperTex } from '../core/pictures.js';
 import { dist2, rng } from '../core/util.js';
 
 function ground(z, W, H, kind, rough = .13) {
@@ -27,9 +28,11 @@ export function road() {
   z.b.box('glow', vx - .55, .6, 118.94, .2, .2, .04, { tint: [1, .85, .6], lit: 1.4 });
   z.b.box('metalR', vx + 1.6, 0, 123.6, .5, .3, .3); z.b.box('metalR', vx + 1.6, .3, 123.6, .06, .06, .2);
   z.spawn('start', vx + 2.2, 124.6, .35); z.spawn('fromVillage', cx(8), 8, Math.PI);
-  z.doc('order', vx + .95, 1.1, 119.9, { bare: true, act: g => g.set('orderRead') });
+  // the work order: a clipboard leaning on a crate by the van, a storm lantern beside it, straight ahead when the game begins
+  prop.crate(z, vx + 1.75, 122, .2, { s: .7 }); z.b.box('planksD', vx + 1.75, .595, 122, .6, .42, .56, { ry: .3 }); z.b.at(vx + 1.75, 1.015, 122, .3, b => { b.cyl('metalR', -.2, 0, -.05, .07, .07, .05, 8); b.cyl('glow', -.2, .05, -.05, .04, .045, .11, 8, { tint: [1, .75, .4], lit: 1.7 }); b.cyl('metalR', -.2, .16, -.05, .065, .02, .05, 8); b.limb('metal', [-.27, .05, -.05], [-.25, .27, -.05], .006, .006, 4); b.limb('metal', [-.13, .05, -.05], [-.15, .27, -.05], .006, .006, 4); b.limb('metal', [-.25, .27, -.05], [-.15, .27, -.05], .006, .006, 4); b.box('metalD', .1, 0, -.12, .3, .2, .06); }); z.lamp(vx + 1.6, 1.4, 122.25, [1, .72, .4], 1.2, 4.5, false);
+  z.doc('order', vx + 1.86, 1.02, 122.02, { ry: .3, mesh: b => b.at(0, 0, .03, 0, q => { q.box('wood', 0, 0, 0, .27, .38, .012); q.card(paperTex(2), 0, .015, .016, .235, .325, 0, { lit: .35 }); q.box('metal', 0, .335, .012, .11, .035, .016); }, -.32), act: g => g.set('orderRead') });
   z.item('pliers', vx + 1.6, .37, 123.6, {}); z.pick('tea0', 'tea', vx + 1.35, .3, 123.62);
-  z.b.card(sign('HLUCHOV\n3 km', { w: 128, h: 64, bg: '#c9b23a' }), cx(110) + 3.6, 1.4, 110, 1.1, .55, -.3); z.b.box('metal', cx(110) + 3.6, 0, 109.95, .06, 1.5, .06);
+  z.b.board(sign('HLUCHOV\n3 km', { w: 128, h: 64, bg: '#c9b23a' }), cx(110) + 3.6, 1.4, 110.02, 1.1, .55, -.3, { back: 'metal' }); z.b.box('metal', cx(110) + 3.6, 0, 109.95, .06, 1.5, .06);
   // last year's van
   prop.van(z, cx(72) - 3, 72, .5, { snowed: true }); z.doc('oldvan', cx(72) - 1.9, 1.1, 72.6, { bare: true, label: L('Wipe the frost off the window', 'Otřít námrazu z okna') });
   prop.cross(z, cx(48) - 3.3, 48, .9); z.look('cross', cx(48) - 3.1, 1.3, 48.2, 'A wayside cross. Someone has wound the figure in thread, neatly, from the feet up. Only the ears are left free.', 'Boží muka. Někdo figuru pečlivě omotal nití od nohou nahoru. Volné nechal jen uši.');
@@ -38,10 +41,10 @@ export function road() {
   z.look('prints', cx(26) - .7, .1, 26, 'Boot prints, one person, walking. Here they stop. A different kind of print goes on from the same place. Three toes.', 'Otisky bot, jeden člověk, šel krokem. Tady končí. Z téhož místa pokračují jiné. Tři prsty.', { r: 2.6 });
   // chain
   const gx = cx(12); prop.lamppost(z, gx - 3.4, 11.5, 0, { dead: true }); for (const s of [-1, 1]) { z.b.box('metalR', gx + s * 2.9, 0, 12, .18, 1.2, .18); z.solid(gx + s * 3.9, 12, 2.1, .4, { h: 1.2 }); }
-  z.dyn({ x: gx, y: 0, z: 12 }, b => { for (let i = 0; i < 14; i++) { const t = i / 14, u = (i + 1) / 14; b.limb('metal', [-2.8 + t * 5.6, .95 - Math.sin(t * 3.14) * .28, 0], [-2.8 + u * 5.6, .95 - Math.sin(u * 3.14) * .28, 0], .028, .028, 4); } b.card(sign('ZÁKAZ\nVJEZDU', { w: 96, h: 64, bg: '#c4bda2', fg: '#7a1d17' }), 0, .42, .04, .8, .5); }, (m, F) => { m.visible = !F.chainCut; });
+  z.dyn({ x: gx, y: 0, z: 12 }, b => { for (let i = 0; i < 14; i++) { const t = i / 14, u = (i + 1) / 14; b.limb('metal', [-2.8 + t * 5.6, .95 - Math.sin(t * 3.14) * .28, 0], [-2.8 + u * 5.6, .95 - Math.sin(u * 3.14) * .28, 0], .028, .028, 4); } b.board(sign('ZÁKAZ\nVJEZDU', { w: 96, h: 64, bg: '#c4bda2', fg: '#7a1d17' }), 0, .42, .045, .8, .5, 0, { d: .02 }); }, (m, F) => { m.visible = !F.chainCut; });
   z.solids.push({ x0: gx - 3, x1: gx + 3, z0: 11.9, z1: 12.1, h: .9, when: F => !F.chainCut });
   z.use({ id: 'chain', x: gx, y: .8, z: 12, r: 2.4, hold: 2.5, label: L('Cut the chain', 'Přestřihnout řetěz'), when: F => !F.chainCut, need: 'pliers', lockMsg: L('Chained. You need something that cuts.', 'Je to na řetěz. Chce to něco, co stříhá.'), act: g => { g.set('chainCut'); g.sfx('chain', gx, 12); g.say('chain'); } });
-  z.b.card(sign('HLUCHOV', { w: 128, h: 48, bg: '#c4bda2' }), gx + 3.6, 1.3, 9, 1.5, .55, 0); z.b.box('metal', gx + 3.6, 0, 8.95, .07, 1.4, .07);
+  z.b.board(sign('HLUCHOV', { w: 128, h: 48, bg: '#c4bda2' }), gx + 3.6, 1.3, 9.01, 1.5, .55, 0, { back: 'metal' }); z.b.box('metal', gx + 3.6, 0, 8.95, .07, 1.4, .07);
   z.exit('toVillage', cx(3), 3, L('Walk into Hluchov', 'Vejít do Hluchova'), { zone: 'village', spawn: 'road' }, { r: 3.4, when: F => F.chainCut, surface: 'snow' });
   z.trigger('t-intro', vx + 2, 124, 8, 8, g => g.say('intro'));
   z.trigger('t-hum', cx(88), 88, 9, 3, g => g.sfx('knock', cx(84) + 3.3, 84));
@@ -63,7 +66,7 @@ export function village() {
   z.b.at(41.5, 0, 72, HP, b => { b.leaves('metaldoorR', -1.6, .05, .04, 2.6, 2.7); b.card('door', 2.2, .1, .04, 1.05, 2.1, 0); b.card(sign('HASIČSKÁ ZBROJNICE', { w: 256, h: 32, bg: '#7a1f1a', fg: '#eadfc4', border: null }), 0, 2.95, .06, 5, .55, 0); });
   z.b.box('brickD', 36, 0, 79, 2, 7.5, 2); z.b.box('snow', 36, 7.5, 79, 2.3, .2, 2.3); z.solid(36, 79, 2, 2, { h: 3 });
   prop.house(z, 34, 54, 16, 9, { ry: HP, fac: 'facB', h: 6.2, rows: 2, roof: 2.6, lit: .28, doorT: 'doorG' });
-  z.b.card(sign('MÍSTNÍ NÁRODNÍ VÝBOR HLUCHOV', { w: 256, h: 40, bg: '#a32a22', fg: '#efe5c8', border: null, star: true }), 38.6, 2.7, 54, 5.4, .8, HP); z.b.limb('metal', [38.5, 4.4, 51], [40, 5.8, 51], .03, .03, 4); z.b.quad('cloth', [38.9, 4.4, 51], [39.9, 5.3, 51], [39.9, 6.2, 51], [38.9, 5.4, 51], [0, 0, 1, 1], { tint: [1.9, .8, .8] });
+  z.b.card(sign('MÍSTNÍ NÁRODNÍ VÝBOR HLUCHOV', { w: 256, h: 40, bg: '#a32a22', fg: '#efe5c8', border: null, star: true }), 38.6, 2.7, 54, 5.4, .8, HP); for (const [q, su] of [[50.4, 0], [57.6, 1]]) { z.b.limb('metal', [38.5, 4.15, q], [39.95, 5.7, q], .03, .022, 5); z.b.cyl('metalY', 39.95, 5.7, q, .05, .01, .12, 6); const P = (t, d, w) => [38.72 + t * 1.15 + d * .1, 4.385 + t * 1.23 - d * (.98 - t * .12), q + w]; let a = 0; for (let i = 0; i < 4; i++) { const t0 = i / 4, t1 = (i + 1) / 4, n = [0, .07, -.03, .08, .02]; for (let j = 0; j < 2; j++) { const d0 = j / 2, d1 = (j + 1) / 2, W = (k, d) => n[k] * (.3 + d); z.b.quad(flagTex(su), P(t0, d1, W(i, d1)), P(t1, d1, W(i + 1, d1)), P(t1, d0, W(i + 1, d0)), P(t0, d0, W(i, d0)), [t0, 1 - d1, t1, 1 - d0], { two: 1 }); } } }
   prop.house(z, 76, 58, 18, 11, { ry: -HP, fac: 'facA', h: 4, roof: 3.4, lit: .75, doorT: 'doorR' });
   z.b.card(sign('HOSTINEC „U LÍPY"', { w: 256, h: 40, bg: '#2e3a2b', fg: '#dfcf9a' }), 70.4, 2.75, 58, 4.4, .7, -HP); z.b.card(sign('4. CENOVÁ SKUPINA', { w: 128, h: 24 }), 70.4, 1.6, 59.3, .9, .2, -HP);
   prop.house(z, 92, 64, 4.4, 4, { fac: 'brick', h: 5, roof: 1.6, wins: false, chim: false, doorT: 'metaldoor' }); z.b.card(sign('⚡ TS 04\nVYSOKÉ NAPĚTÍ\nŽIVOTU NEBEZPEČNO', { w: 128, h: 96, bg: '#c9b23a' }), 93.4, 1.5, 66.05, .9, .7, 0);
@@ -77,18 +80,19 @@ export function village() {
   z.look('chapel', 74, 1.2, 39.5, 'Locked since 1951, now a store for artificial fertiliser. Someone has pushed three candle ends under the door.', 'Zavřená od roku 1951, teď sklad umělých hnojiv. Někdo strčil pode dveře tři zbytky svíček.');
   // mill
   prop.house(z, 55, 7, 38, 14, { fac: 'brick', h: 11, rows: 3, roof: 0, lit: 0, door: 0, doorT: 'metaldoorR', front: false }); z.b.cyl('brickD', 68, 0, 3, 1.7, 1.1, 30, 9); z.b.card(sign('LINEX', { w: 256, h: 64, bg: '#1d1f1f', fg: '#d8cfae', border: null }), 55, 6.6, 14.1, 9, 2.2, 0); z.b.card(sign('n. p. ZÁVOD 04 HLUCHOV · PLNÍME PLÁN 5. PĚTILETKY', { w: 256, h: 20, bg: '#7a1f1a', fg: '#eadfc4', border: null }), 55, 3.6, 14.1, 11, .7, 0);
-  [38.2, 41.4, 44.6, 47.8, 62.2, 65.4, 68.6, 71.8].forEach((x, i) => [1, 4, 7.4].forEach((y, j) => { const on = j && (i * 3 + j) % 5 < 2; z.b.card(on ? 'winLit' : 'win', x, y, 14.08, 1.6, 1.8, 0, on ? { lit: .7, tint: [1, .8, .7] } : { lit: .16 }); })); // clear of both signs z.lamp(55, 4, 17, [1, .45, .25], 1.2, 10, false); prop.fence(z, 36, 17, 51, 17, { h: 1.7 }); prop.fence(z, 59, 17, 74, 17, { h: 1.7 });
-  z.b.card(sign('SE SOVĚTSKÝM SVAZEM NA VĚČNÉ ČASY\nA NIKDY JINAK', { w: 256, h: 48, bg: '#9c2a22', fg: '#efe5c8', border: null }), 46, 1.9, 17.12, 7, 1.3, 0);
+  [38.2, 41.4, 44.6, 47.8, 62.2, 65.4, 68.6, 71.8].forEach((x, i) => [1, 4, 7.4].forEach((y, j) => { const on = j && (i * 3 + j) % 5 < 2; z.b.card(on ? 'winLit' : 'win', x, y, 14.08, 1.6, 1.8, 0, on ? { lit: .7, tint: [1, .8, .7] } : { lit: .16 }); })); // clear of both signs
+  z.lamp(55, 4, 17, [1, .45, .25], 1.2, 10, false); prop.fence(z, 36, 17, 51, 17, { h: 1.7 }); prop.fence(z, 59, 17, 74, 17, { h: 1.7 });
+  z.b.board(sign('SE SOVĚTSKÝM SVAZEM NA VĚČNÉ ČASY\nA NIKDY JINAK', { w: 256, h: 48, bg: '#9c2a22', fg: '#efe5c8', border: null }), 45, 1.85, 17.3, 7, 1.3, 0, { d: .06 }); for (const q of [41.9, 45, 48.1]) { z.b.box('woodD', q, 0, 17.2, .12, 3.3, .12); z.b.limb('woodD', [q, 1.7, 17.15], [q, 0, 16.3], .045, .045, 4); } z.b.box('snow', 45, 3.15, 17.28, 7.05, .06, .14);
   // homes
   [[41, 92, 9, 7, HP, 'facA', 4], [69.5, 97, 9, 7, -HP, 'facD', 11], [20, 72, 9, 7, HP, 'facC', 23], [18, 50, 8, 7, HP, 'facA', 31], [88, 44, 9, 7, -HP, 'facB', 9], [45, 33, 8, 6, 0, 'facC', 26], [18, 90, 9, 7, HP, 'facB', 5], [92, 92, 9, 7, Math.PI, 'facA', 14], [61, 28, 7, 6, -HP, 'facD', 28]].forEach(([x, y, w, d, ry, fac, num]) => prop.house(z, x, y, w, d, { ry, fac, num, lit: .3, roof: 2.6 + R() }));
   // the linden and the square
   prop.deadtree(z, 55, 58, 1.9); z.b.cyl('concrete', 55, 0, 58, 2, 2, .35, 10); z.solid(55, 58, 3.4, 3.4, { h: .4 }); for (const a of [0, 1.57, 3.14, 4.71]) prop.bench(z, 55 + Math.sin(a) * 2.9, 58 + Math.cos(a) * 2.9, a);
   z.b.box('concrete', 47, 0, 50, 1.6, 1, 1.6); z.b.box('concrete', 47, 1, 50, 1, 2.2, 1); z.b.box('metalR', 47, 3.2, 50, .5, .5, .5, { ry: .78 }); z.solid(47, 50, 1.6, 1.6, { h: 2 }); z.b.card(sign('PADLÝM\n1914–1918\n1939–1945', { w: 64, h: 96, bg: '#6d6c66', border: null }), 47.52, 1.3, 50, .8, 1.2, HP);
-  z.b.box('woodD', 47, 0, 64, .1, 2, .1); z.b.box('woodD', 47, 0, 66.4, .1, 2, .1); z.b.box('wood', 47, .8, 65.2, .08, 1.2, 2.5); z.solid(47, 65.2, .2, 2.5, { h: 2 });
+  z.b.box('woodD', 47, 0, 63.93, .12, 2.06, .12); z.b.box('woodD', 47, 0, 66.47, .12, 2.06, .12); z.b.box('snow', 47, 2, 65.2, .2, .07, 2.42); z.b.box('wood', 47, .8, 65.2, .08, 1.2, 2.5); z.solid(47, 65.2, .2, 2.5, { h: 2 });
   z.b.card(sign('ZVEME VÁS\nNA SILVESTRA\nHostinec U Lípy\n31. 12. v 18 h', { w: 96, h: 128 }), 47.06, .9, 64.6, .75, 1, HP); z.b.card(sign('UHELNÉ\nPRÁZDNINY\nškoly uzavřeny', { w: 96, h: 96, bg: '#a9a287' }), 47.06, 1.05, 65.6, .7, .7, HP);
   z.look('board', 47.1, 1.4, 65.2, 'NEW YEAR\'S EVE AT THE PUB, 18:00. COAL HOLIDAYS, SCHOOLS CLOSED. And under the glass a sheet with 41 thumbprints and no text at all.', 'Silvestr v hospodě, uhelné prázdniny. A pod sklem list se 41 otisky palců a bez jediného slova.');
   prop.phonebooth(z, 63, 67.5, Math.PI / 1); z.fuse('booth', 63.25, 1.32, 67.9, { r: 2.4 });
-  z.b.box('metalB', 50, 0, 93, .08, 2.4, .08); z.b.card(sign('ČSAD\nHLUCHOV\nnáves', { w: 64, h: 64, bg: '#c9b23a' }), 50, 1.8, 93.06, .55, .55, 0); z.look('bus', 50, 1.6, 93, 'The timetable ends on 31 December 1968. After that somebody has carefully ruled the empty lines.', 'Jízdní řád končí 31. prosince 1968. Pak někdo pečlivě nalinkoval prázdné řádky.');
+  z.b.box('metalB', 50, 0, 93, .08, 2.4, .08); z.b.board(sign('ČSAD\nHLUCHOV\nnáves', { w: 64, h: 64, bg: '#c9b23a' }), 50, 1.8, 93.065, .55, .55, 0, { back: 'metal' }); z.look('bus', 50, 1.6, 93, 'The timetable ends on 31 December 1968. After that somebody has carefully ruled the empty lines.', 'Jízdní řád končí 31. prosince 1968. Pak někdo pečlivě nalinkoval prázdné řádky.');
   // lamps and loudspeakers
   [[51, 100, HP], [59, 86, -HP], [50.6, 76, HP], [45, 57, HP], [65.6, 62, -HP], [59, 45, -HP], [44, 41, HP], [80, 72.4, Math.PI], [60, 24, -HP], [80, 33, .8], [50.5, 26, HP]].forEach(([x, y, a], i) => { prop.lamppost(z, x, y, a, { dead: i === 9 }); if (i % 2 === 1) prop.speaker(z, x, y, 3.6, a + .7); });
   z.sounds.push({ n: 'pa', x: 55, z: 58, when: F => F.power && !F.marshOut });

@@ -4,9 +4,9 @@ Forty-one people once signed a paper saying they heard nothing. Something in the
 
 KIKIMORA is a first-person horror story for one to four players, with the look of late-nineties consoles and the paperwork of a country that preferred not to know.
 
-- Listen for the spinning wheel. While it turns, she is sitting. When it stops, put out your torch and hide.
-- Keep the stoves burning. She will not come near a fire.
+- Listen for the spinning wheel. While it turns, she is sitting. When it stops, put out your torch and hide. If you allow the microphone, she hears you breathe a word (optional, nothing is recorded).
+- Keep the stoves burning. She will not step into the light of a fire, but the light is small.
 - Cut each other free. Alone you have one blade. Together you have each other.
 - Read everything. The village kept very good records.
 
-Eight chapters, two endings, twelve hidden leaflets. The language is English (Czech in settings); every sign in the village is in Czech, as it was. Headphones recommended.
+Eight chapters, three endings, twelve hidden leaflets. The language is English (Czech in settings); every sign in the village is in Czech, as it was. Headphones recommended.

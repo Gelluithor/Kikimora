@@ -28,7 +28,7 @@ export class Game {
   fx(n, a = {}) { this.emit({ t: 'fx', n, a }); }
   sfx(n, x, z, vol) { this.sfxAt(this._z, n, x, z, vol); }
   sfxAt(zone, n, x, z, vol = 1) { this.emit({ t: 'sfx', n, zone, x, z, vol }); }
-  noise(zone, x, z, r) { this.dir.noise(zone, x, z, r); }
+  noise(zone, x, z, r, pid) { this.dir.noise(zone, x, z, r, pid); }
   later(s, fn) { this.timers.push({ s, fn, z: this._z }); }
   chapter(n) { if ((this.f.ch || 0) >= n) return; this.set('ch', n); this.emit({ t: 'chapter', n }); }
   save(manual) { const p = this._who || this.players.get(1); if (!p || !p.zone) return; const at = { zone: p.zone, x: p.x, z: p.z, yaw: p.yaw }; this.checkpoint = { f: { ...this.f }, at }; try { localStorage.setItem(SAVE, JSON.stringify({ f: this.f, at, diff: this.diff, when: Date.now() })); } catch { } this.emit({ t: 'saved', manual: manual ? 1 : 0 }); if (manual) this.sfx('punch', p.x, p.z); }
@@ -46,8 +46,8 @@ export class Game {
   }
   grab(p, by) {
     if (p.down > 0 || p.safeT > 0 || this.over) return; this.emit({ t: 'fx', n: 'grab', a: { id: p.id, by } }); this.sfxAt(p.zone, 'grab', p.x, p.z); const k = this.dir.k;
-    if ((this.f['n:blade'] || 0) > 0) { this.inc('n:blade', -1); p.safeT = 6; this.emit({ t: 'fx', n: 'cutfree', a: { id: p.id } }); if (by === 'k' && k) this.dir.set(k, KS.STUN, this.diff === 2 ? 5 : 8); return; }
-    this.down(p); if (by === 'k' && k) { this.dir.set(k, KS.BACK, 40); k.grace = 16; }
+    if ((this.f['n:blade'] || 0) > 0) { this.inc('n:blade', -1); p.safeT = 3.5; p.hidden = 0; this.emit({ t: 'fx', n: 'cutfree', a: { id: p.id } }); if (by === 'k' && k) this.dir.set(k, KS.STUN, [5, 3.5, 2.5][this.diff]), k.cut = 1; return; }
+    this.down(p); if (by === 'k' && k) { this.dir.set(k, KS.BACK, 40); k.grace = 9; }
   }
   down(p) { if (p.down > 0) return; p.down = this.solo ? 3 : [80, 60, 45][this.diff]; this.emit({ t: 'down', id: p.id, s: p.down }); this.checkOver(); }
   checkOver() { const l = [...this.players.values()].filter(p => p.zone); if (l.length && l.every(p => p.down > 0) && !this.over) { this.over = 4.6; this.emit({ t: 'over' }); } }
@@ -58,7 +58,7 @@ export class Game {
     if (m.a === 'tea' && F['n:tea'] > 0) { this.inc('n:tea', -1); this.emit({ t: 'fx', n: 'tea', a: { id: pid } }, pid); }
     if (m.a === 'box' && F['i:musicbox'] && !(this.lure && this.lure.cd > 0)) { this.lure = { zone: p.zone, x: p.x - Math.sin(p.yaw) * .7, z: p.z - Math.cos(p.yaw) * .7, t: 16, cd: 60 }; this.emit({ t: 'fx', n: 'lure', a: { zone: p.zone, x: this.lure.x, z: this.lure.z, t: 16 } }); }
     if (m.a === 'ping') this.emit({ t: 'fx', n: 'ping', a: { id: pid, zone: p.zone, x: m.x, y: m.y, z: m.z } });
-    if (m.a === 'froze') this.down(p); if (m.a === 'noise') this.noise(p.zone, p.x, p.z, Math.min(22, +m.r || 0)); if (m.a === 'revive') this.revive(pid, m.id);
+    if (m.a === 'froze') this.down(p); if (m.a === 'noise') this.noise(p.zone, p.x, p.z, Math.min(22, +m.r || 0), p.hidden ? pid : undefined); if (m.a === 'revive') this.revive(pid, m.id);
   }
   step(dt) { // fixed 20 Hz
     if (!this.running) return; const F = this.f;

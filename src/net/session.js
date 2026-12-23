@@ -4,7 +4,7 @@ import { getRoomsUrl, getInviteUrl, getInitialRoomCode, GAME_ID } from './room.j
 const api = () => globalThis.ManaRooms || MR.default || MR;
 const enc = new TextEncoder(), dec = new TextDecoder();
 export { getInviteUrl, getInitialRoomCode };
-export const PROTO = 3;
+export const PROTO = 4;
 export class Session {
   constructor() { this.role = 'solo'; this.id = 1; this.room = null; this.onmsg = null; this.onbin = null; this.onjoin = null; this.onleave = null; this.onclose = null; }
   get host() { return this.role !== 'guest'; }

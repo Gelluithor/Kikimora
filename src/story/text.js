@@ -136,18 +136,22 @@ Přijde, ať prostřeme, nebo ne."`] },
   barnote: { s: 'note', t: ['Under the tap', 'Pod pípou'], b: [
 `Vašek,
 
-if the chairman forgets his coat again, his cellar key is in the left pocket. Bring up the good slivovice, he will want it before midnight.
+I'm in the kitchen, so you'll have to fetch the slivovice yourself. It's down in the cellar, behind the barrels. The chairman has the key, left pocket of his coat. The coat is in the cloakroom, just take it, he won't notice.
 
-Do not stay down there. Do not count the people in the corner. There is nobody in the corner. It is flax. I put it there myself.
+And don't be frightened down there. In the corner there are three bundles of flax. Wound up like that, in the dark they look like people. I stood them there myself this morning.
 
-I put three.`,
+Three, Vašek. If you count more than three, leave the slivovice and come back up.
+
+                         Jarmila`,
 `Vašku,
 
-jestli předseda zas zapomene kabát, klíč od sklepa má v levé kapse. Vynes tu dobrou slivovici, před půlnocí ji bude chtít.
+jsem v kuchyni, pro slivovici si musíš dojít sám. Je dole ve sklepě za sudy. Klíč má předseda, v levé kapse kabátu. Kabát visí v šatně, klidně si ho vezmi, on si toho nevšimne.
 
-Nezdržuj se tam. Nepočítej ty lidi v rohu. V rohu nikdo není. To je len. Sám jsem ho tam dal.
+A nelekni se tam. V rohu stojí tři snopy lnu. Jak jsou omotané, vypadají potmě jako lidi. Ráno jsem je tam postavila sama.
 
-Dával jsem tři.`] },
+Tři, Vašku. Kdybys jich napočítal víc, nech slivovici slivovicí a pojď zpátky nahoru.
+
+                         Jarmila`] },
   witness: { s: 'note', t: ['Wound figure', 'Omotaná postava'], b: [
 `Flax, wound tight, layer on layer, by someone patient. Under it there is a coat. Under the coat something that was a person.
 
@@ -655,7 +659,7 @@ export const LEAFLETS = [
 
 const K = 'KOLÁŘ';
 export const TALK = {
-  intro: [[K, 'Dispatch to crew. Do you hear me? ... Good. You are the only car I could get up there.', 'Tady dispečink. Haló, slyšíte mě? ... Dobře. Jste jediný vůz, který jsem tam dostal.'], [K, 'It has dropped twenty-five degrees since noon. Half the country is going dark. But Hluchov is... particular.', 'Od poledne spadlo o pětadvacet stupňů. Půlka republiky je po tmě. Ale Hluchov je... zvláštní.'], [K, 'The work order is on the dashboard. Take the pliers from the back. And do not let that torch run down, it is a dynamo: you crank it.', 'Příkaz máte na palubce. Vezměte si zezadu kombinačky. A nenechte zhasnout baterku, je na dynamo: musíte točit.']],
+  intro: [[K, 'Dispatch to crew. Do you hear me? ... Good. You are the only car I could get up there.', 'Tady dispečink. Haló, slyšíte mě? ... Dobře. Jste jediný vůz, který jsem tam dostal.'], [K, 'It has dropped twenty-five degrees since noon. Half the country is going dark. But Hluchov is... particular.', 'Od poledne spadlo o pětadvacet stupňů. Půlka republiky je po tmě. Ale Hluchov je... zvláštní.'], [K, 'The work order is on the crates by the van. Take the pliers from the back. And do not let that torch run down, it is a dynamo: you crank it.', 'Příkaz leží na bednách vedle dodávky. Vezměte si zezadu kombinačky. A nenechte zhasnout baterku, je na dynamo: musíte točit.']],
   chain: [[K, 'The road is chained? That is... from before. Cut it. I will answer for it.', 'Cesta je na řetěz? To je... ještě z dřívějška. Přestřihněte to. Já si to zodpovím.']],
   village: [[K, 'You will see the square. Left of the linden is the fire station. There is a stove. Light it, or the cold will do the work for anyone else who wants to.', 'Uvidíte náves. Vlevo od lípy je hasičárna, jsou tam kamna. Zatopte, nebo vás zima dostane dřív než cokoli jiného.'], [K, 'And... if somebody knocks, do not go to look. Pipes. Old pipes.', 'A... kdyby někdo klepal, nechoďte se dívat. To jsou trubky. Staré trubky.']],
   power: [[K, 'I see you on the board. Lights in Hluchov. After... well. After a long time.', 'Vidím vás na panelu. V Hluchově se svítí. Po... no. Po dlouhé době.'], [K, 'It is New Year\'s Eve, they will all be at the pub. Go in, tell the chairman to sign your sheet, and you can go home.', 'Je Silvestr, budou všichni v hospodě. Zajděte tam, ať vám předseda podepíše výkaz, a můžete domů.']],
@@ -681,7 +685,7 @@ export const TALK = {
 
 // ordered objectives; first one whose flag is unset is current
 export const GOALS = [
-  { c: 1, f: 'orderRead', z: 'road', t: ['Read the work order in the van.', 'Přečti si v dodávce příkaz k práci.'] },
+  { c: 1, f: 'orderRead', z: 'road', t: ['Read the work order. It is on the crates beside the van.', 'Přečti si příkaz k práci. Leží na bednách vedle dodávky.'] },
   { c: 1, f: 'i:pliers', z: 'road', t: ['Take the pliers from the back of the van.', 'Vezmi zezadu z dodávky kombinačky.'] },
   { c: 1, f: 'chainCut', z: 'road', t: ['Follow the power line to Hluchov on foot.', 'Dojdi podél vedení pěšky do Hluchova.'] },
   { c: 1, f: 'stove:fire', z: 'fire', t: ['Get warm. The fire station (HASIČSKÁ ZBROJNICE) is on the left side of the square. You need coal and matches.', 'Zahřej se. Hasičská zbrojnice je na návsi vlevo. Potřebuješ uhlí a zápalky.'] },
