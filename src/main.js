@@ -1,0 +1,320 @@
+import './style.css';
+import * as THREE from 'three/webgpu';
+import { uniform } from 'three/tsl';
+import { initGfx, setRes, makeSnow, U, three, dynMat } from './core/gfx.js';
+import { Audio } from './core/audio.js';
+import { UI, T, tr, opt, saveOpt, QUALITY } from './game/ui.js';
+import { drawTitle } from './game/title.js';
+import { Session, getInviteUrl, getInitialRoomCode, PROTO } from './net/session.js';
+import { Game, KS } from './game/game.js';
+import { KikiModel, WitnessModel, Avatar, Rig } from './game/monsters.js';
+import { road, village, marsh } from './world/outdoor.js';
+import { fire, trafo, pub, cellar, mnv } from './world/indoor1.js';
+import { school, house, mill, offices, dryers } from './world/indoor2.js';
+import { TALK, ITEMS, LEAFLETS as LEAF } from './story/text.js';
+import { clamp, lerp, damp, angDiff, dist2 } from './core/util.js';
+
+const Q = new URLSearchParams(location.search), DEV = Q.has('dev'), $ = s => document.querySelector(s);
+const audio = new Audio(), net = new Session(); let ui, G, zones = {}, scene, camera, renderer;
+const me = { id: 1, x: 0, z: 0, yaw: 0, pitch: 0, zone: null, torch: 1, charge: 100, crouch: 0, hidden: 0, down: 0, crank: 0, mv: 0, warm: 100, stam: 1, loading: 0, name: '' };
+const S = { state: 'load', modal: false, paused: false, t: 0, shake: 0, hold: 0, holdKey: null, busy: 0, bob: 0, eye: 1.62, vx: 0, vz: 0, step: 0, threat: 0, timer: null, box: 0, ice: 0, frozenT: 0, grab: 0, glimpse: null, flares: [], doorT: 0, flick: 1, heart: 0, lampT: 0, idle: 0, talk: [], talkT: 0, crankT: 0 };
+const keys = new Set(); let lock = false, dragging = false, pad = null, padPrev = [], usingPad = false;
+const DOORLESS = new THREE.Vector3();
+
+// ============================================================ boot
+async function boot() {
+  ui = new UI($('#ui'), { modal: onModal, click: () => audio.play('torch', { vol: .25 }), opt: applyOpt });
+  const lc = ui.load.querySelector('canvas'); lc.width = 960; lc.height = 300; drawTitle(lc);
+  ui.loading(tr('Laying the power line', 'Natahuji vedení'), .05); await tick();
+  try { await initGfx($('#game'), { webgl: Q.has('webgl') || opt.api === 'webgl' }); } catch (e) { console.error(e); ui.loading(tr('This browser offers neither WebGPU nor WebGL2, so the game cannot start.', 'Prohlížeč neumí WebGPU ani WebGL2, hru nejde spustit.'), 0); window.manaGameReady && window.manaGameReady(); return; }
+  ({ scene, camera, renderer } = three); ui.apiAt = opt.api; setRes(opt.res); applyOpt(); renderer.onDeviceLost = () => { ui.loading(tr('The graphics card stopped responding. Reload the page: your last punch-in is saved.', 'Grafická karta přestala odpovídat. Obnov stránku, poslední píchnutí je uložené.'), 0); ui.load.classList.remove('off'); };
+  const mk = { road, fire, village, trafo, pub, cellar, mnv, school, house, mill, offices, dryers, marsh }; let i = 0; const n = Object.keys(mk).length;
+  for (const [k, f] of Object.entries(mk)) { ui.loading(tr('Building Hluchov', 'Stavím Hluchov'), .1 + .4 * i++ / n); await tick(); zones[k] = f(); scene.add(zones[k].group); }
+  for (const Z of Object.values(zones)) for (const D of Z.doors) { D.solid.locked = false; }
+  ui.loading(tr('Threading the wheel', 'Navlékám kolovrat'), .55); await tick(); buildView(); applyGfx();
+  audio.vol.music = opt.music; audio.vol.sfx = opt.sfx; await audio.init(p => ui.loading(tr('Threading the wheel', 'Navlékám kolovrat'), .55 + .42 * p));
+  G = new Game(net, zones, view); wireNet(); addEventListener('resize', () => setRes(opt.res));
+  ui.loading(tr('Lighting the stove', 'Zatápím'), .98); showBackdrop(); for (let k = 0; k < 3; k++) { frame(.016); await tick(); } await warmCast();
+  ui.loaded(); renderer.setAnimationLoop(loop); setInterval(bgTick, 100); window.manaGameReady && window.manaGameReady(); mainMenu(); const code = getInitialRoomCode(); if (code) joinMenu(code, true);
+  if (DEV) Object.assign(window, { G, me, S, zones, audio, U, three, net, ui, Game, KS, frame, dev: devTools() });
+}
+// draw everybody once under the ground of the loading screen, so the first time she steps out of the fog the picture does not stop
+async function warmCast() {
+  const av = new Avatar(1); scene.add(av.root); const all = [V.kiki, wits[0], wits[1], wits[2], wits[3], V.crew[0], V.boxm, av], next = () => Promise.race([new Promise(requestAnimationFrame), new Promise(r => setTimeout(r, 100))]), cull = []; await next(); frame(0);
+  for (const m of all) { m.root.visible = true; m.root.position.set(camera.position.x, -8, camera.position.z); m.root.traverse(o => { if (o.isMesh) { cull.push([o, o.frustumCulled]); o.frustumCulled = false; } }); }
+  await next(); three.pipeline.render(); await next(); for (const [o, c] of cull) o.frustumCulled = c; for (const m of all) m.root.visible = false; scene.remove(av.root);
+}
+const tick = () => new Promise(r => setTimeout(r, 0));
+function applyOpt(k) { audio.vol.music = opt.music; audio.vol.sfx = opt.sfx; audio.setVol(); U.bright.value = opt.bright; U.snapOn.value = opt.snap; U.grain.value = opt.grain ? .06 : 0; U.dither.value = opt.grain; ui.crt.className = opt.screen === 2 ? 'on' : ''; if (three.renderer) { three.renderer.domElement.classList.toggle('soft', opt.screen > 0); setRes(opt.res); applyGfx(); } if (!opt.fps) ui.fps.textContent = ''; if (k === 'lang' && G) { ui._g = null; } document.documentElement.lang = opt.lang; }
+
+// what costs frames, in one place. Lights that are switched off here are not compiled into the shaders at all
+function applyGfx() {
+  if (!V.torch) return; const L = V.torch, on = opt.shadow > 0; if (on && L.shadow.mapSize.x !== opt.shadow) { L.shadow.mapSize.set(opt.shadow, opt.shadow); if (L.shadow.map) { L.shadow.map.dispose(); L.shadow.map = null; } } if (L.castShadow !== on) L.castShadow = on;
+  V.pt[1].visible = !!opt.glow; V.mate.visible = net.role !== 'solo'; perf.skip = 3;
+}
+// frame rate: display, and the automatic quality that steps down when a machine keeps missing 40 frames a second
+const perf = { n: 0, t: 0, skip: 4, slow: 0, zone: null };
+function watch(ms) {
+  if (document.hidden || ms > 400) { perf.n = perf.t = 0; perf.skip = Math.max(perf.skip, 1.5); return; } if (me.zone !== perf.zone || me.loading) { perf.zone = me.zone; perf.skip = Math.max(perf.skip, 2); }
+  perf.n++; perf.t += ms; if (perf.t < 1000) return; const avg = perf.t / perf.n, warm = perf.skip <= 0; perf.skip -= perf.t / 1000; perf.n = perf.t = 0; if (opt.fps) ui.text(ui.fps, Math.round(1000 / avg) + ' fps');
+  if (opt.q !== 'auto' || !warm || S.state !== 'play') { perf.slow = 0; return; } perf.slow = avg > (opt.cap === 30 ? 40 : 25) ? perf.slow + 1 : 0;
+  if (perf.slow >= 4 && opt.auto > 0) { perf.slow = 0; opt.auto--; Object.assign(opt, QUALITY[opt.auto][1]); saveOpt(); applyOpt('auto'); }
+}
+
+// ============================================================ things that live in every scene
+const V = {}; const avatars = new Map(), wits = [];
+function buildView() {
+  V.torch = new THREE.SpotLight(0xffe2b0, 0, 28, .5, .55, 1.35); V.torch.castShadow = true; V.torch.shadow.mapSize.set(512, 512); V.torch.shadow.camera.near = .2; V.torch.shadow.camera.far = 24; V.torch.shadow.bias = -.004; V.torch.shadow.normalBias = .03; scene.add(V.torch, V.torch.target);
+  V.mate = new THREE.SpotLight(0xffdca6, 0, 22, .46, .6, 1.35); scene.add(V.mate, V.mate.target);
+  V.pt = [0, 1, 2].map(() => { const l = new THREE.PointLight(0xff8030, 0, 9, 1.6); scene.add(l); return l; });
+  V.snow = makeSnow(2600); scene.add(V.snow);
+  V.kiki = new KikiModel(); V.kiki.root.visible = false; scene.add(V.kiki.root); V.kikiPos = { x: 0, z: 0, yaw: 0, zone: null };
+  for (let i = 0; i < 26; i++) { const w = new WitnessModel(false, i); w.root.visible = false; scene.add(w.root); w.pos = null; wits.push(w); } V.crew = []; for (let i = 0; i < 6; i++) { const w = new WitnessModel(true); w.root.visible = false; scene.add(w.root); V.crew.push(w); }
+  // hands
+  V.hand = new Rig({ all: { at: [.27, -.27, -.5], fn: b => { b.limb('metalD', [0, 0, .12], [0, .0, -.15], .032, .036, 8); b.limb('metal', [0, 0, -.15], [0, 0, -.21], .036, .056, 8, { open: true }); b.at(0, 0, -.19, Math.PI, q => q.box('glow', 0, -.03, 0, .06, .06, .01)); const gl = { tint: [1.5, 1.35, 1.2] }; b.limb('clothK', [.035, -.05, .075], [.03, -.035, -.045], .046, .04, 7, gl); for (let i = 0; i < 4; i++) { const zz = -.045 + i * .031; b.limb('clothK', [.046, -.012, zz], [.012, .044, zz], .019, .018, 6, gl); b.limb('clothK', [.012, .044, zz], [-.036, .022, zz], .018, .015, 6, gl); } b.limb('clothK', [-.03, -.045, .05], [-.042, .012, -.03], .02, .016, 6, gl); b.limb('clothG', [.045, -.06, .07], [.07, -.075, .11], .058, .06, 8, { tint: [.6, .6, .6] }); b.limb('clothG', [0, -.03, .07], [.07, -.2, .36], .05, .075, 7); } }, crank: { in: 'all', at: [-.05, 0, .06], fn: b => { b.limb('metal', [0, 0, 0], [0, .06, 0], .006, .006, 4, { tint: [.45, .45, .45] }); b.limb('metal', [0, .06, 0], [-.04, .06, 0], .009, .009, 5, { tint: [.35, .3, .28] }); } } });
+  V.hand.root.traverse(o => { if (o.isMesh) { o.castShadow = false; o.frustumCulled = false; } }); camera.add(V.hand.root);
+  V.boxm = new Rig({ all: { fn: b => { b.box('woodL', 0, 0, 0, .2, .1, .15); b.box('metalY', .11, .04, 0, .04, .02, .02); b.box('metalY', .13, .04, 0, .015, .07, .015); } } }); V.boxm.root.visible = false; scene.add(V.boxm.root);
+}
+const lit = [0, 0, 0];
+
+// ============================================================ view events from the host
+const view = {
+  flags(k) { if (!G) return; ui.setGoal(G.running ? G.goal() : null); },
+  gone(id) { const a = avatars.get(id); if (a) { scene.remove(a.root); avatars.delete(id); } },
+  event(m) {
+    switch (m.t) {
+      case 'f': G.f[m.k] = m.v; view.flags(m.k); break;
+      case 'full': G.f = m.f; G.diff = m.diff; G.running = m.run; for (const p of m.ps) { const q = G.player(p.id); q.name = p.name; q.down = p.down; } if (m.run && S.state !== 'play') startPlay(); me.down = 0; ui.card.className = ''; view.flags(); break;
+      case 'goto': goTo(m); break;
+      case 'sfx': if (!m.zone || m.zone === me.zone) audio.play(m.n, m.x === undefined ? { vol: .9 } : { x: m.x, z: m.z, vol: m.vol ?? 1, ref: m.n === 'scream' ? 5 : 2.4 }); break;
+      case 'item': ui.toastMsg([`Taken: ${T2(m.id, 0)}`, `Získáno: ${T2(m.id, 1)}`]); break;
+      case 'doc': release(); audio.play('paper'); ui.doc(m.id); break;
+      case 'note': ui.toastMsg(['Your partner found a paper (Tab)', 'Parťák našel dokument (Tab)']); break;
+      case 'leaf': ui.toastMsg([`Leaflet ${G.f.leaflets}/12 (Tab)`, `Leták ${G.f.leaflets}/12 (Tab)`]); ui.toastMsg(LEAF[m.n]); break;
+      case 'say': S.talk.push(...TALK[m.id].map(l => [...l])); break;
+      case 'toast': ui.toastMsg(m.m); break; case 'tip': ui.tipMsg(m.m); break;
+      case 'chapter': setTimeout(() => { ui.chapter(m.n); audio.play('stingLow', { vol: .55 }); }, 900); break;
+      case 'saved': if (m.manual) ui.toastMsg(['Shift recorded', 'Směna zapsána']); break;
+      case 'down': { const p = m.id === me.id ? me : G.player(m.id); p.down = m.s; if (p === me) { me.hidden = 0; S.hold = 0; audio.play('whimper', { vol: .5 }); } else ui.toastMsg([`${p.name} has been taken. Cut them free!`, `${p.name} je v nitích. Vyprosti ho!`]); break; }
+      case 'up': { const p = m.id === me.id ? me : G.player(m.id); p.down = 0; if (p === me) { me.warm = Math.max(me.warm, 45); S.shake = .4; } break; }
+      case 'over': S.dead = 4.6; audio.play('sting', { vol: .9 }); ui.card.innerHTML = `<small>${tr('Nobody saw you go.', 'Nikdo vás neviděl odejít.')}</small><h2>${tr('END OF SHIFT', 'KONEC SMĚNY')}</h2>`; ui.card.className = 'over on'; break;
+      case 'fx': fx(m.n, m.a); break;
+      case 'names': for (const p of m.ps) G.player(p.id).name = p.name; if (S.lobby) S.lobby(); break;
+    }
+  },
+};
+
+const T2 = (id, i) => ITEMS[id][0][i];
+function fx(n, a) {
+  const mine = a.id === me.id;
+  if (n === 'grab') { if (mine) { S.grab = a.by === 'k' ? 1.5 : .5; S.shake = 1.2; U.flash.value = .5; audio.play('sting', { vol: .9 }); ui.close(); S.hold = 0; me.hidden = 0; } }
+  if (n === 'cutfree') { if (mine) { S.shake = 1; audio.play('cut', { vol: 1, delay: .5 }); ui.toastMsg(['You cut yourself free. The blade is gone.', 'Vyřízl ses. Páráček je pryč.']); } }
+  if (n === 'flare') { if (a.zone === me.zone) S.flares.push({ x: a.x - Math.sin(a.yaw) * .5, y: 1.4, z: a.z - Math.cos(a.yaw) * .5, vx: -Math.sin(a.yaw) * 15, vz: -Math.cos(a.yaw) * 15, vy: 1.4 + Math.sin(a.pitch) * 9, t: 4 }); if (mine) S.shake = .3; }
+  if (n === 'hit') ui.toastMsg(['She recoils from the light.', 'Uhnula před světlem.']);
+  if (n === 'tea') { me.warm = Math.min(100, me.warm + 45); audio.play('stove', { vol: .15 }); ui.toastMsg(['The tea is still hot. Better.', 'Čaj je ještě horký. Lepší.']); }
+  if (n === 'lure') { S.lure = { ...a }; S.box = 60; }
+  if (n === 'ping') { if (a.zone === me.zone) { S.ping = { ...a, t: 5 }; audio.play('ping', { vol: .5 }); } }
+  if (n === 'glimpse') { if (a.zone === me.zone) { S.glimpse = { ...a, t: a.t }; audio.play('stingLow', { vol: .6 }); } }
+  if (n === 'scare') { S.shake = .6; audio.play(a.k === 'dark' ? 'stingLow' : 'sting', { vol: .7 }); S.flick = 0; }
+  if (n === 'timer') S.timer = { t: a.s, m: a.t };
+  if (n === 'ending') ending(a.k);
+}
+function goTo(m) {
+  const go = () => { const Z = zones[m.zone], s = m.spawn ? Z.spawns[m.spawn] : m; const off = m.spawn ? (me.id - 1) * .55 : 0; if (me.zone) zones[me.zone].leave(); S.fresh = null; me.zone = m.zone; me.x = s.x + Math.cos(s.yaw || 0) * off; me.z = s.z - Math.sin(s.yaw || 0) * off; const p = { x: me.x, z: me.z }; Z.collide(p, .3, G.f); me.x = p.x; me.z = p.z; me.yaw = s.yaw || 0; me.pitch = 0; me.hidden = 0; me.loading = 0; Z.group.visible = true; S.vx = S.vz = 0; S.doorT = 0; if (S.lure && S.lure.zone !== me.zone) S.lure = null; S.flares = []; S.glimpse = null; S.safeIn = .8; for (const id of [...audio.loops.keys()]) if (id.startsWith('z:')) audio.loop(id, '', null); syncSelf(); updateDyn(1); };
+  if (m.quick) { me.warm = 100; me.charge = 100; go(); U.fade.value = 1; return; }
+  if (m.spawn) { me.loading = 1; S.doorT = 1.05; audio.play(m.snd === 'snow' ? 'snow0' : m.snd === 'metal' ? 'bigdoor' : 'door', { vol: .8 }); ui.doorAnim(m.snd); setTimeout(go, 900); setTimeout(() => audio.play('doorshut', { vol: .5 }), 1350); }
+  else { me.warm = Math.max(me.warm, 80); me.charge = 100; me.down = 0; S.dead = 0; ui.card.className = ''; go(); U.fade.value = 1; }
+}
+const syncSelf = () => { const p = G.players.get(me.id); if (p && p !== me) Object.assign(p, me); };
+
+async function ending(k) {
+  S.state = 'ending'; release(); ui.close(); ui.hud.style.display = 'none'; S.talk = []; S.timer = null; audio.song(null); G.running = net.host ? G.running : false; if (net.host) Game.wipe();
+  if (k === 'name') { ui.subtitle(tr('LOUDSPEAKERS', 'AMPLIÓNY'), 'Anežka Vránová. Třetího března 1959. Číslo popisné sedmnáct.', 8); audio.broadcast('Anežka Vránová. Narozená třetího března. Číslo sedmnáct.'); S.finale = 0; await wait(8600); audio.play('bell', { vol: .8 }); audio.play('bell', { vol: .8, delay: 3 }); await wait(1800); audio.song('end', 1, 3); } else { audio.play('paper'); await wait(1800); audio.play('doorshut'); await wait(1200); audio.song('menu', .8, 3); }
+  U.fade.value = 1; await ui.slides(ui.endingText(k, G.f.leaflets || 0)); if (k === 'sign') { audio.play('ring'); await wait(2500); audio.play('wheel', { vol: .7 }); await wait(3500); }
+  await ui.slides([['KIKIMORA', 'KIKIMORA'], ['For everyone who was asked, and said no one was there.', 'Pro všechny, kterých se ptali a kteří řekli, že tam nikdo není.'], [k === 'name' ? (G.f.leaflets >= 12 ? 'You found all twelve leaflets.' : `Leaflets found: ${G.f.leaflets || 0} of 12.`) : 'There is another way to answer.', k === 'name' ? (G.f.leaflets >= 12 ? 'Našli jste všech dvanáct letáků.' : `Nalezené letáky: ${G.f.leaflets || 0} z 12.`) : 'Dá se odpovědět i jinak.']], 6000); toMenu();
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+// ============================================================ net glue
+function wireNet() {
+  net.onmsg = (from, m) => {
+    if (net.host) { if (m.t === 'hello') { if (m.v !== PROTO) return net.send({ t: 'bad' }, from); const p = G.player(from); p.name = String(m.name || 'P' + from).slice(0, 14); G.join(from); net.send({ t: 'names', ps: names() }); view.event({ t: 'names', ps: names() }); if (S.state === 'play') ui.toastMsg([`${p.name} has joined the crew`, `${p.name} se přidal k četě`]); } else if (m.t === 'use') G.use(from, m.k, m.a); else if (m.t === 'act') G.action(from, m.m); }
+    else if (m.t === 'bad') { net.close(); toMenu(tr('The host is running a different version of the game. Reload the page.', 'Hostitel má jinou verzi hry. Obnovte stránku.')); } else view.event(m);
+  };
+  net.onbin = (from, b) => { if (net.host) { if (b[0] === 2 && G.players.has(from)) { const p = G.players.get(from), d = p.down; G.readP(new DataView(b.buffer, b.byteOffset, b.byteLength), 1, p); p.id = from; p.down = d; } } else if (b[0] === 1) G.readSnapshot(b, me.id); };
+  net.onleave = id => { const p = G.players.get(id); G.players.delete(id); view.gone(id); if (p) ui.toastMsg([`${p.name} has gone`, `${p.name} je pryč`]); net.send({ t: 'names', ps: names() }); if (S.lobby) S.lobby(); if (G.running) G.checkOver(); };
+  net.onclose = why => toMenu(why === 'host_left' || why === 'socket' ? tr('The line went dead: the host has left.', 'Spojení se přerušilo: hostitel odešel.') : tr('Connection lost.', 'Spojení ztraceno.') + ' ' + why);
+}
+const names = () => [...G.players.values()].map(p => ({ id: p.id, name: p.name }));
+const act = m => net.host ? G.action(me.id, m) : net.send({ t: 'act', m });
+const use = (k, a) => net.host ? G.use(me.id, k, a) : net.send({ t: 'use', k, a });
+const myName = () => opt.name || tr('Lineman ', 'Montér ') + me.id;
+function enlist() { me.id = net.id; G.players.clear(); for (const id of [...avatars.keys()]) view.gone(id); if (net.host) { me.name = myName(); G.players.set(me.id, me); } else { me.name = myName(); G.players.set(me.id, me); } }
+
+// ============================================================ menus
+function showBackdrop() { const Z = zones.village; for (const z of Object.values(zones)) z.leave(); S.fresh = null; Z.group.visible = true; me.zone = null; S.state = 'menu'; S.cam = 0; }
+function toMenu(msg) { net.close(); G.running = false; G.f = {}; G.players.clear(); for (const id of [...avatars.keys()]) view.gone(id); for (const id of [...audio.loops.keys()]) audio.loop(id, '', null); me.down = 0; me.hidden = 0; me.torch = 1; S.timer = null; S.talk = []; S.dead = 0; S.lure = null; S.finale = undefined; U.red.value = 0; ui.close(); ui.card.className = ''; ui.card.innerHTML = ''; ui.goal.classList.remove('on'); ui._g = ''; release(); S.lobby = null; S.paused = false; showBackdrop(); mainMenu(msg); }
+function mainMenu(msg) {
+  S.lobby = null; ui.hud.style.display = 'none'; const sv = Game.saved();
+  ui.menuShow(ui.title() + (msg ? `<p class="err">${msg}</p>` : '') + `${sv ? `<button data-a="cont">${tr('Continue', 'Pokračovat')}</button>` : ''}<button data-a="new">${tr('New shift, alone', 'Nová směna, sám')}</button><button data-a="host">${tr('New shift, with others', 'Nová směna, v partě')}</button>${sv ? `<button data-a="hostc">${tr('Continue with others', 'Pokračovat v partě')}</button>` : ''}<button data-a="join">${tr('Join by code', 'Přidat se kódem')}</button><button data-a="ctl">${tr('Controls', 'Ovládání')}</button><button data-a="opt">${tr('Settings', 'Nastavení')}</button><p>${tr('Headphones. A dark room. Better in two.', 'Sluchátka. Tma. Lepší ve dvou.')}</p>`, m => { m.onclick = e => { const a = e.target.dataset && e.target.dataset.a; if (!a) return; audio.resume(); ({ cont: () => solo(sv), new: () => diffMenu(d => solo(null, d)), host: () => diffMenu(d => hostMenu(null, d)), hostc: () => hostMenu(sv), join: () => joinMenu(''), ctl: () => ui.controls(() => mainMenu()), opt: () => ui.options(() => mainMenu()) })[a](); }; });
+}
+function diffMenu(go) { ui.menuShow(`<h2>${tr('How cold is it?', 'Jak velká je zima?')}</h2><button data-d="0">${tr('Thaw: for the story', 'Obleva: kvůli příběhu')}</button><button data-d="1">${tr('Frost: as intended', 'Mráz: jak to má být')}</button><button data-d="2">${tr('Calamity: for the brave', 'Kalamita: pro odvážné')}</button><button data-d="b">${tr('Back', 'Zpět')}</button>`, m => { m.onclick = e => { const d = e.target.dataset && e.target.dataset.d; if (d === undefined) return; d === 'b' ? mainMenu() : go(+d); }; }); }
+function solo(save, d) { net.close(); enlist(); startPlay(); G.begin(save, d); }
+async function hostMenu(save, d) {
+  ui.menuShow(`<h2>${tr('Calling the exchange', 'Volám ústřednu')}</h2>`); try { await net.open('host'); } catch (e) { return mainMenu(tr('The room server did not answer. Try again, or play alone.', 'Server místností neodpověděl. Zkus to znovu, nebo hraj sám.')); } enlist();
+  const draw = S.lobby = () => { const url = getInviteUrl(net.code); ui.menuShow(`<h2>${tr('The crew', 'Četa')}</h2><p>${tr('Tell the others this code:', 'Ostatním řekni tenhle kód:')}</p><div class="code">${net.code}</div>${url ? `<button data-a="copy">${tr('Copy the invite link', 'Zkopírovat pozvánku')}</button>` : ''}<ul></ul><button data-a="go">${save ? tr('Continue the shift', 'Pokračovat ve směně') : tr('Drive out', 'Vyjet')}</button><button data-a="b">${tr('Cancel', 'Zrušit')}</button><p>${tr('Up to four. They can also join later.', 'Až čtyři. Přidat se dá i později.')}</p>`, m => { m.querySelector('ul').append(...names().map(p => { const l = document.createElement('li'); l.textContent = p.name; return l; })); m.onclick = async e => { const a = e.target.dataset && e.target.dataset.a; if (a === 'copy') { try { await navigator.clipboard.writeText(url); e.target.textContent = tr('Copied', 'Zkopírováno'); } catch { e.target.textContent = url; } } if (a === 'b') toMenu(); if (a === 'go') { S.lobby = null; startPlay(); G.begin(save, d); net.send({ t: 'full', f: G.f, diff: G.diff, run: true, ps: names() }); } }; }); }; draw();
+}
+function joinMenu(code, auto) {
+  ui.menuShow(`<h2>${tr('Join a crew', 'Přidat se k četě')}</h2><p>${tr('Four letters from your partner:', 'Čtyři písmena od parťáka:')}</p><input type="text" maxlength="4" autocomplete="off" spellcheck="false" aria-label="code"><p></p><button data-a="go">${tr('Join', 'Přidat se')}</button><button data-a="b">${tr('Back', 'Zpět')}</button><p class="err"></p>`, m => {
+    const i = m.querySelector('input'), err = m.querySelector('.err'); i.value = code || ''; i.focus(); const go = async () => { const c = i.value.trim().toUpperCase(); if (c.length !== 4) { err.textContent = tr('The code has four letters.', 'Kód má čtyři písmena.'); return; } err.textContent = tr('Connecting. This can take ten seconds.', 'Spojuji. Může to trvat deset sekund.'); audio.resume(); try { net.close(); await net.open('guest', c); } catch (e) { err.textContent = ({ not_found: tr('No crew has that code.', 'Takový kód žádná četa nemá.'), full: tr('That crew is full.', 'Ta četa je plná.') })[e] || tr('Could not connect. Check the code and try again.', 'Nepodařilo se spojit. Zkontroluj kód a zkus to znovu.'); return; } enlist(); net.send({ t: 'hello', v: PROTO, name: myName() }); S.state = 'lobby'; if (!G.running) { S.lobby = () => ui.menuShow(`<h2>${tr('The crew', 'Četa')} ${net.code}</h2><ul></ul><p>${tr('Waiting for the host to drive out.', 'Čeká se, až hostitel vyjede.')}</p><button data-a="b">${tr('Leave', 'Odejít')}</button>`, q => { q.querySelector('ul').append(...[...G.players.values()].map(p => { const l = document.createElement('li'); l.textContent = p.name; return l; })); q.onclick = e => { if (e.target.dataset && e.target.dataset.a === 'b') toMenu(); }; }); S.lobby(); } };
+    i.onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') go(); }; m.onclick = e => { const a = e.target.dataset && e.target.dataset.a; if (a === 'go') go(); if (a === 'b') { net.close(); mainMenu(); } };
+  });
+}
+function startPlay() { S.state = 'play'; applyGfx(); S.lobby = null; S.paused = false; ui.menuHide(); ui.hud.style.display = 'block'; ui.card.className = ''; Object.assign(me, { warm: 100, charge: 100, torch: 1, down: 0, hidden: 0, stam: 1 }); S.talk = []; S.talkT = 0; S.finale = undefined; for (const Z of Object.values(zones)) Z.leave(); S.fresh = null; if (me.zone) zones[me.zone].group.visible = true; grabPointer(); }
+function pause() {
+  if (S.state !== 'play' || S.paused) return; S.paused = true; release(); const again = () => { S.paused = false; ui.menuHide(); grabPointer(); }, menu = () => { ui.menuShow(`<h2>${tr('Pause', 'Pauza')}</h2>${net.role !== 'solo' ? `<p>${tr('The shift goes on for the others. Code:', 'Pro ostatní směna běží dál. Kód:')} ${net.code}</p>` : ''}<button data-a="r">${tr('Back to work', 'Zpět do práce')}</button><button data-a="j">${tr('Order, papers, map', 'Úkol, papíry, mapa')}</button><button data-a="c">${tr('Controls', 'Ovládání')}</button><button data-a="o">${tr('Settings', 'Nastavení')}</button><button data-a="q">${tr('Leave for the menu', 'Odejít do menu')}</button>`, m => m.onclick = e => { const a = e.target.dataset && e.target.dataset.a; if (a) ({ r: again, j: () => { S.paused = false; ui.menuHide(); ui.journal(G, me); }, c: () => ui.controls(menu), o: () => ui.options(menu), q: () => toMenu() })[a](); }); }; S.unpause = again; menu();
+}
+
+// ============================================================ input
+function grabPointer() { const c = renderer.domElement; try { const p = c.requestPointerLock && c.requestPointerLock(); p && p.catch && p.catch(() => { }); } catch { } }
+function release() { try { document.exitPointerLock && document.exitPointerLock(); } catch { } keys.clear(); }
+function onModal(on) { S.modal = on; if (on) release(); else if (S.state === 'play' && !S.paused) grabPointer(); S.busy = .25; }
+const playing = () => S.state === 'play' && !S.modal && !S.paused;
+document.addEventListener('pointerlockchange', () => { const was = lock; lock = !!document.pointerLockElement; if (was && !lock && playing() && !S.grab && document.hasFocus() && !usingPad) S.lostLock = .25; });
+addEventListener('mousedown', e => { audio.resume(); if (playing() && e.target.id === 'view' || playing() && e.target === document.body) { if (!lock) { grabPointer(); dragging = true; } } });
+addEventListener('mouseup', () => dragging = false);
+addEventListener('mousemove', e => { if (!playing() || !(lock || dragging) || me.loading) return; usingPad = false; const k = .0022 * opt.sens; me.yaw -= clamp(e.movementX, -200, 200) * k; me.pitch = clamp(me.pitch - clamp(e.movementY, -200, 200) * k * (opt.invert ? -1 : 1), -1.45, 1.45); });
+addEventListener('keydown', e => {
+  audio.resume(); if (S.state === 'ending') { if (e.code === 'Space' && ui._skip) ui._skip(); return; } if (e.target.tagName === 'INPUT') return;
+  if (e.code === 'Tab') { e.preventDefault(); if (S.state !== 'play' || S.paused || e.repeat) return; if (ui.over) { if (ui.over.journal || ui.over.any) ui.close(); } else if (!S.dead) ui.journal(G, me); return; }
+  if (ui.over) { if (!e.repeat && (e.code === 'Escape' || (ui.over.any && ['KeyE'].includes(e.code) && S.busy <= 0))) { e.preventDefault(); ui.close(); } return; }
+  if (e.code === 'Escape' || e.code === 'KeyP') { if (S.state === 'play') S.paused ? S.unpause() : pause(); return; }
+  if (!playing()) return; if (['Space', 'ArrowUp', 'ArrowDown'].includes(e.code)) e.preventDefault(); usingPad = false; if (!e.repeat) { keys.add(e.code); press(e.code); }
+});
+addEventListener('keyup', e => keys.delete(e.code)); addEventListener('blur', () => keys.clear());
+const press = c => {
+  if (me.down > 0 || me.loading || S.grab > 0) return; ui.idle = 0; if (c === 'KeyE') S.tap = true; // a tap shorter than a frame still counts
+  if (c === 'KeyF') { me.torch = me.torch ? 0 : 1; audio.play('torch', { vol: .5 }); } if (c === 'KeyC') me.crouch = me.crouch ? 0 : 1;
+  if (c === 'KeyQ') { if (G.f['n:flare'] > 0) act({ a: 'flare', yaw: me.yaw, pitch: me.pitch }); else ui.tipMsg(['No flares.', 'Žádné světlice.']); } if (c === 'KeyT') { if (G.f['n:tea'] > 0) act({ a: 'tea' }); else ui.tipMsg(['The thermos is empty.', 'Termoska je prázdná.']); }
+  if (c === 'KeyG' && G.f['i:musicbox'] && !(S.box > 0)) act({ a: 'box' }); if (c === 'KeyV') { const d = 6; act({ a: 'ping', x: me.x - Math.sin(me.yaw) * d, y: 1.5 + Math.tan(me.pitch) * d, z: me.z - Math.cos(me.yaw) * d }); }
+};
+function readPad(dt) {
+  pad = [...(navigator.getGamepads ? navigator.getGamepads() : [])].find(p => p && p.connected && p.mapping === 'standard'); if (!pad) return; const b = pad.buttons.map(x => x.pressed), hit = i => b[i] && !padPrev[i]; const dz = v => Math.abs(v) < .16 ? 0 : (v - Math.sign(v) * .16) / .84, ax = pad.axes.map(dz);
+  if (b.some(Boolean) || ax.some(Boolean)) { usingPad = true; audio.resume(); }
+  if (S.state === 'menu' || S.state === 'lobby' || S.paused || ui.over) { const scope = ui.over ? ui.overlay : ui.menu, l = [...scope.querySelectorAll('button')], i = l.indexOf(document.activeElement); if (hit(12) || hit(14)) l[(i - 1 + l.length) % l.length]?.focus(); if (hit(13) || hit(15)) l[(i + 1) % l.length]?.focus(); if (hit(0)) { S.busy = .3; (l[i] || l[0])?.click(); } if (hit(1)) ui.over ? ui.close() : S.paused && S.unpause(); }
+  else if (S.state === 'play') { me.yaw -= ax[2] * Math.abs(ax[2]) * 2.9 * opt.sens * dt; me.pitch = clamp(me.pitch - ax[3] * Math.abs(ax[3]) * 2 * opt.sens * dt * (opt.invert ? -1 : 1), -1.45, 1.45); S.pad = { x: ax[0], y: ax[1], run: b[7] || b[10], use: b[0] && S.busy <= 0, crank: b[2] }; if (hit(1)) press('KeyC'); if (hit(3)) press('KeyF'); if (hit(5)) press('KeyQ'); if (hit(4)) press('KeyT'); if (hit(12)) press('KeyG'); if (hit(11)) press('KeyV'); if (hit(8)) ui.journal(G, me); if (hit(9)) pause(); } padPrev = b;
+}
+
+// ============================================================ looking at things
+const tmp = new THREE.Vector3(), fw = new THREE.Vector3(); let target = null;
+function findTarget() {
+  const Z = zones[me.zone], F = G.f; let best = null, bs = 1e9; camera.getWorldDirection(fw); const ey = S.eye; const test = (x, y, z, r, o, slack = 1) => { const dx = x - me.x, dy = y - ey, dz = z - me.z, d = Math.hypot(dx, dy, dz), h = Math.hypot(dx, dz); if (h > r) return; const c = (dx * fw.x + dy * fw.y + dz * fw.z) / (d || 1), a = Math.acos(clamp(c, -1, 1)), lim = Math.atan2(.42 * slack, d) + .08; if (a > lim && h > .55) return; const s = a / lim + d * .22 + (o.bias || 0); if (s >= bs) return; if (h > .7) { const t = 1 - .42 / h; if (!Z.los(me.x, me.z, me.x + dx * t, me.z + dz * t, F, 1.5)) return; } bs = s; best = o; };
+  if (me.hidden) return { kind: 'unhide', label: tr('Step out', 'Vylézt') };
+  for (const p of G.players.values()) if (p.id !== me.id && p.zone === me.zone && p.down > 0) test(p.x, .9, p.z, 2.6, { kind: 'revive', p, hold: 3, key: 'r' + p.id, label: tr('Cut them free: ', 'Vyprostit: ') + p.name, bias: -2 }, 2);
+  for (const u of Z.uses) { const c = Game.check(u, F); if (c.no) continue; const big = u.to || u.door ? 1.7 : 1; let label = T(u.label); if (u.door && !u.act) label = F[u.door.flag] ? tr('Close', 'Zavřít') : label; test(u.x, u.y, u.z, u.r, { kind: 'use', u, c, key: Z.id + '/' + u.id, hold: c.tip ? 0 : u.hold, label, bias: u.door && F[u.door.flag] ? 1.2 : u.to ? .5 : u.door ? .3 : u.id[0] === 'l' && u.look ? .35 : 0 }, big); }
+  for (const h of Z.hides) if (![...G.players.values()].some(p => p.id !== me.id && p.zone === me.zone && p.hidden && dist2(p.x, p.z, h.x, h.z) < .5)) test(h.x, 1.1, h.z, 1.9, { kind: 'hide', h, key: 'h' + h.x + h.z, label: h.kind === 'locker' ? tr('Hide in the locker', 'Schovat se do skříňky') : tr('Hide in the wardrobe', 'Schovat se do skříně'), bias: .4 }, 1.6);
+  return best;
+}
+function doUse(t) {
+  if (t.kind === 'unhide') { me.hidden = 0; me.x = S.hid.ox; me.z = S.hid.oz; me.yaw = S.hid.ry + Math.PI; audio.play('doorshut', { vol: .3 }); act({ a: 'noise', r: 3 }); return; }
+  if (t.kind === 'hide') { S.hid = t.h; me.hidden = 1; me.x = t.h.x; me.z = t.h.z; me.yaw = t.h.ry + Math.PI; me.pitch = 0; me.torch = 0; audio.play('door', { vol: .35, rate: 1.3 }); return; }
+  if (t.kind === 'revive') return act({ a: 'revive', id: t.p.id });
+  const u = t.u; if (t.c.tip) { audio.play('locked', { vol: .7 }); return ui.tipMsg(t.c.tip); } if (u.look) { return ui.tipMsg(u.look); }
+  if (u.puzzle) { ui.puzzle(u.puzzle, v => use(t.key, v)); return; } if (u.to) { if (me.loading) return; } use(t.key);
+}
+
+// ============================================================ the player
+function movePlayer(dt) {
+  const Z = zones[me.zone], F = G.f; const P = usingPad && S.pad || {}, free = playing() && !me.loading && !(me.down > 0) && S.grab <= 0 && !S.dead; let ix = 0, iz = 0; if (free && !me.hidden) { ix = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) + (P.x || 0); iz = (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) + (P.y || 0); } const l = Math.hypot(ix, iz); if (l > 1) { ix /= l; iz /= l; }
+  const wantRun = free && (keys.has('ShiftLeft') || keys.has('ShiftRight') || P.run) && l > .2 && iz < .4, cold = clamp((40 - me.warm) / 40, 0, 1); if (wantRun && S.stamLock <= 0) { if (me.crouch) me.crouch = 0; } const run = wantRun && me.stam > 0 && !(S.stamLock > 0); S.stamLock = Math.max(0, (S.stamLock || 0) - dt); me.stam = clamp(me.stam + (run ? -dt / (7.5 - cold * 3) : dt / (l > .1 ? 7 : 4)), 0, 1); if (run && me.stam <= 0) { S.stamLock = 2.2; audio.play('breath', { vol: .35, rate: 1.5 }); }
+  me.crank = free && (keys.has('KeyR') || P.crank) && me.charge < 100 && !me.hidden ? 1 : 0; const sp = (run ? 4.85 : me.crouch ? 1.35 : 2.75) * (me.crank && !run ? .7 : 1) * (S.hold > 0 ? .3 : 1) * (1 - cold * .15), sy = Math.sin(me.yaw), cy = Math.cos(me.yaw), tx = (ix * cy + iz * sy) * sp, tz = (-ix * sy + iz * cy) * sp;
+  S.vx = damp(S.vx, tx, 12, dt); S.vz = damp(S.vz, tz, 12, dt); if (!me.hidden && !me.loading) { const p = { x: me.x + S.vx * dt, z: me.z + S.vz * dt }; Z.collide(p, .3, F); for (const q of G.players.values()) if (q.id !== me.id && q.zone === me.zone && !(q.down > 0) && !q.hidden) { const d = dist2(p.x, p.z, q.x, q.z); if (d < .45 && d > .01) { p.x += (p.x - q.x) / d * dt; p.z += (p.z - q.z) / d * dt; } } p.x = clamp(p.x, .4, Z.size[0] - .4); p.z = clamp(p.z, .4, Z.size[1] - .4); me.x = p.x; me.z = p.z; }
+  const v = Math.hypot(S.vx, S.vz); me.mv = v < .3 || me.hidden ? 0 : run ? 3 : me.crouch ? 1 : 2; S.bob += v * dt * (me.crouch ? 2.5 : run ? 1.95 : 2.35); if (v > .4) { S.step += v * dt; const L = run ? 1.75 : me.crouch ? 1.1 : 1.35; if (S.step > L) { S.step = 0; const s = surf(Z); audio.play(s + (Math.random() * 3 | 0), { vol: (me.crouch ? .1 : run ? .55 : .3) }); } }
+  // torch: a dynamo. it dies in ninety seconds and it is loud to wake
+  if (me.torch && !me.hidden) me.charge = Math.max(0, me.charge - dt * (G.diff === 0 ? .7 : 1.05)); if (me.crank) { me.charge = Math.min(100, me.charge + dt * 27); S.crankT -= dt; if (S.crankT <= 0) { S.crankT = .27; audio.play('crank', { vol: .5, vary: .15 }); } }
+  // cold
+  const warmBy = Z.stoves.find(s => s.lit(F) && dist2(s.x, s.z, me.x, me.z) < 4.6 && !Z.blocked(s.lx, s.lz, me.x, me.z)), lan = Z.lanterns && Z.lanterns.some(q => dist2(q.x, q.z, me.x, me.z) < 3); S.safe = !!warmBy; if (!(me.down > 0) && !S.modalSolo) me.warm = clamp(me.warm + dt * (warmBy ? 9 : lan ? 1.5 : -(Z.cold || Z.indoorCold || .03) * (run ? .75 : 1) * [.5, .8, 1.15][G.diff]), 0, 100); if (me.warm <= 0 && !(me.down > 0) && !S.dead && playing()) { me.warm = 12; act({ a: 'froze' }); }
+  // the pond
+  if (Z.ice && Z.ice(me.x, me.z) && !me.loading) { let k = run ? .75 : -.35; for (const q of G.players.values()) if (q.id !== me.id && q.zone === me.zone && dist2(q.x, q.z, me.x, me.z) < 1.9) k = Math.max(k, .33); const o = S.ice; S.ice = clamp(S.ice + k * dt, 0, 1); if (Math.floor(S.ice * 4) > Math.floor(o * 4)) { audio.play('ice', { vol: .4 + S.ice * .5 }); S.shake = Math.max(S.shake, .15); if (o < .3) ui.tipMsg(['The ice is singing. Slow down, spread out.', 'Led zpívá. Zpomal, rozestup.']); } if (S.ice >= 1) { S.ice = 0; me.warm = Math.max(4, me.warm - 45); S.shake = 1; U.flash.value = .35; S.vx = S.vz = 0; S.stamLock = 4; audio.play('splash'); act({ a: 'noise', r: 16 }); ui.tipMsg(['You go through to the waist. The cold is like a hand.', 'Probořil ses po pás. Chlad je jako ruka.']); } } else S.ice = 0;
+  // hands on things
+  target = free ? findTarget() : null; const ek = keys.has('KeyE') || P.use || S.tap; S.tap = false; if (!ek) S.eUp = true; if (target && ek && S.busy <= 0) { if (target.hold) { if (S.holdKey !== target.key) { S.hold = 0; S.holdKey = target.key; } S.hold += dt / target.hold; if (S.hold >= 1) { S.hold = 0; S.busy = .5; S.eUp = false; doUse(target); } } else if (S.eUp) { S.eUp = false; S.busy = .12; doUse(target); } } else { S.hold = Math.max(0, S.hold - dt * 3); if (!ek) S.holdKey = null; }
+}
+const surf = Z => { if (Z.outdoor) return Z.ice && Z.ice(me.x, me.z) ? 'stone' : 'snow'; const r = Z.at(Math.floor(me.x), Math.floor(me.z)), f = r && Z.rooms[r].floor; return f && /plank|parq|wood/.test(f) ? 'wood' : 'stone'; };
+
+// ============================================================ frame
+let last = 0, simAcc = 0, netAcc = 0, lastSim = 0; const frozen = () => net.role === 'solo' && (S.modal || S.paused);
+function sim(dt) { simAcc += dt; let n = 0; while (simAcc >= .05 && n++ < 8) { simAcc -= .05; if (net.host && G.running && !frozen()) G.step(.05); } if (simAcc > .5) simAcc = 0; netAcc += dt; if (netAcc >= .066 && net.role !== 'solo' && G.running) { netAcc = 0; net.host ? net.bin(G.snapshot()) : G.sendMe(me); } lastSim = performance.now(); }
+function bgTick() { if (G && net.role !== 'solo' && performance.now() - lastSim > 220) sim(Math.min(.4, (performance.now() - lastSim) / 1000)); } // a hidden host tab must not freeze its guests
+function loop(t) { if (opt.cap && t - last < 1000 / opt.cap - 3) return; const ms = t - last, dt = Math.min(.1, ms / 1000 || .016); last = t; if (ms > 0) watch(ms); frame(dt); }
+function frame(dt) {
+  readPad(dt); S.t += dt; S.busy -= dt; if (S.lostLock > 0) { S.lostLock -= dt; if (S.lostLock <= 0 && playing() && !document.pointerLockElement) pause(); }
+  sim(dt); const F = G ? G.f : {}; if ((S.state === 'play' || S.state === 'ending') && me.zone) { const f2 = frozen(); if (S.state === 'play' && !f2) movePlayer(dt); playView(f2 ? 0 : dt, dt); } else menuView(dt); three.pipeline.render();
+}
+function applyZone(Z, dt, F) {
+  // the fog closes in a little when she is near; the world ends where it ends
+  const far = S.far = Z.fog[2] * (Z.outdoor ? opt.fogd * (1 - S.threat * .14) : 1); U.fogC.value.set(Z.fog[0]); U.fogN.value = Z.fog[1]; U.fogF.value = far; U.mist.value = Z.outdoor ? 1 : .35; camera.far = Z.outdoor ? far * 1.25 + 3 : far + 1; Z.stream(S.state === 'menu' ? camera.position.x : me.x, S.state === 'menu' ? camera.position.z : me.z, far, S.lod = Z.fog[1] + (far - Z.fog[1]) * .56, S.fresh !== Z.id); if (S.fresh !== Z.id) { S.fresh = Z.id; S.warm = 3; Z.warm(true); } else if (S.warm > 0 && !--S.warm) Z.warm(false); three.sky.visible = !!Z.outdoor; /* rooms are closed */ if (!Z.outdoor) scene.background.set(Z.fog[0]);
+  U.snow.value = Z.snow ?? 0; V.snow.visible = !!Z.snow; U.wind.value = 1 + Math.sin(S.t * .23) * .6; V.snow.geometry.setDrawRange(0, 6 * Math.round(2600 * opt.snowq * (Z.snow || 0))); { const d = U.drift.value; d.set((d.x + 1.9 * U.wind.value * dt) % 26, (d.y + .7 * U.wind.value * dt) % 26); } audio.reverb = Z.reverb;
+  const k = S.threat; let p = Z.power(F); if (S.flick < 1) S.flick = Math.min(1, S.flick + dt * .7); if (p) { const n = Math.sin(S.t * 31) * Math.sin(S.t * 17.3) * Math.sin(S.t * 7.1); p *= .94 + .06 * n; if (k > .35 && Math.random() < k * .28) p *= .25 + Math.random() * .6; if (S.flick < 1) p *= Math.random() < S.flick ? 1 : .1; } U.power.value = damp(U.power.value, p, p < U.power.value ? 30 : 14, dt);
+}
+function updateDyn(dt) { const Z = zones[me.zone || 'village']; for (const d of Z.dyns) if (d.update) d.update(d.obj, G ? G.f : {}, dt, S.t); }
+function menuView(dt) {
+  const Z = zones.village, F = { power: 1 }; S.cam += dt * .03; const a = S.cam + 2.5; camera.position.set(55 + Math.sin(a) * 9.5, 1.7 + Math.sin(S.cam * 3) * .15, 60 + Math.cos(a) * 9.5); camera.rotation.set(.1, a + .75, 0); camera.fov = 62; camera.updateProjectionMatrix(); S.threat = 0; U.threat.value = .06; U.cold.value = 0; U.red.value = 0; U.flash.value = 0; U.fade.value = damp(U.fade.value, .0, 1, dt); applyZone(Z, dt, F); for (const d of Z.dyns) if (d.update) d.update(d.obj, F, dt, S.t); U.beam.value.z = 0; V.torch.intensity = V.mate.intensity = 0; V.pt.forEach(l => l.intensity = 0); V.hand.root.visible = false; V.boxm.root.visible = false; for (const w of [...wits, ...V.crew]) w.root.visible = false;
+  // somebody is always standing just inside the lamplight
+  const K = V.kiki, ka = a + Math.PI + .2; K.root.visible = Math.sin(S.cam * 7) > .55; K.root.position.set(55 + Math.sin(ka) * 8, 0, 60 + Math.cos(ka) * 8); K.root.rotation.y = Math.atan2(camera.position.x - K.root.position.x, camera.position.z - K.root.position.z); K.pose(1, dt, 0); Z.sample(K.root.position.x, K.root.position.z, 1, lit); K.light(lit);
+  if (audio.ready && audio.ctx.state === 'running') { audio.song('menu', .9, 1); audio.loop('wind', 'wind', { vol: .3, verb: 0 }); }
+}
+function playView(dt, rdt) {
+  const Z = zones[me.zone], F = G.f; applyZone(Z, rdt, F); updateDyn(rdt); const M = G.monsters();
+  // camera
+  S.eye = damp(S.eye, me.down > 0 ? .55 : me.hidden ? 1.45 : me.crouch ? .95 : 1.62, 9, rdt); S.shake = Math.max(0, S.shake - rdt * 1.4); S.grab = Math.max(0, S.grab - rdt); const v = Math.hypot(S.vx, S.vz), b = opt.bob ? clamp(v / 3, 0, 1.3) : 0, sh = S.shake * S.shake * .07; if (S.dead) S.dead = Math.max(.001, S.dead - rdt);
+  camera.position.set(me.x + Math.cos(me.yaw) * Math.sin(S.bob * 1.0) * .028 * b + (Math.random() - .5) * sh, S.eye + Math.abs(Math.sin(S.bob)) * .045 * b + Math.sin(S.t * 1.5) * .006, me.z - Math.sin(me.yaw) * Math.sin(S.bob) * .028 * b + (Math.random() - .5) * sh); camera.rotation.set(me.pitch + (Math.random() - .5) * sh, me.yaw + (Math.random() - .5) * sh, Math.sin(S.bob) * .006 * b + (me.down > 0 ? .35 : 0)); const fov = opt.fov + (me.mv === 3 ? 5 : 0); camera.fov = damp(camera.fov, fov - S.threat * 5, 5, rdt); camera.updateProjectionMatrix();
+  // her
+  const K = V.kiki, k = M.k, kp = V.kikiPos; let kd = 99; K.root.visible = false;
+  if (S.grab > 0 && k && S.grab > .1) { const d = .72 + Math.sin(S.t * 30) * .03; K.root.visible = true; K.root.position.set(me.x - Math.sin(me.yaw) * d, -.36 + (S.eye - 1.62), me.z - Math.cos(me.yaw) * d); K.root.rotation.y = me.yaw; K.pose(3, rdt * 2, 2); K.root.updateMatrixWorld(true); K.p.head.getWorldPosition(tmp); const gx = me.x - Math.sin(me.yaw) * d - tmp.x, gy = S.eye - .1 - tmp.y, gz = me.z - Math.cos(me.yaw) * d - tmp.z; K.root.position.x += gx; K.root.position.y += gy; K.root.position.z += gz; K.light([.5, .4, .34]); me.pitch = damp(me.pitch, .02, 10, rdt); kd = 0; }
+  else if (k && k.zone === me.zone) { if (kp.zone !== me.zone || dist2(kp.x, kp.z, k.x, k.z) > 5) Object.assign(kp, { x: k.x, z: k.z, yaw: k.yaw, zone: me.zone }); const r = 1 - Math.exp(-(net.host ? 18 : 10) * rdt); kp.x += (k.x - kp.x) * r; kp.z += (k.z - kp.z) * r; kp.yaw += angDiff(kp.yaw, k.yaw) * Math.min(1, r * .8); K.root.visible = true; K.root.position.set(kp.x, 0, kp.z); K.root.rotation.y = kp.yaw; K.pose(k.st, rdt, k.sp); Z.sample(kp.x, kp.z, U.power.value, lit); K.light(lit); kd = dist2(kp.x, kp.z, me.x, me.z); } else kp.zone = null;
+  if (S.glimpse && !K.root.visible) { const q = S.glimpse; q.t -= rdt; const d = dist2(q.x, q.z, me.x, me.z); K.root.visible = true; K.root.position.set(q.x, 0, q.z); K.root.rotation.y = Math.atan2(me.x - q.x, me.z - q.z); K.pose(1, rdt, 0); Z.sample(q.x, q.z, U.power.value, lit); K.light(lit); if (q.t <= 0 || d < 8) { S.glimpse = null; S.flick = .2; } }
+  const los = kd < 25 && k && Z.los(me.x, me.z, k.x, k.z, F); const th = k && kd < 30 ? (k.st === KS.CHASE ? clamp(1.25 - kd / 17) : k.st === KS.SPIN ? clamp(.35 - kd / 30) : clamp(.75 - kd / 15)) * (los ? 1 : .7) : 0; S.threat = damp(S.threat, th, th > S.threat ? 3 : .8, rdt); U.threat.value = S.threat;
+  // witnesses: what you look at does not move, whatever the network says
+  const W = M.w[me.zone] || []; let wi = 0, ci = 0; const defs = Z.witnesses; for (let i = 0; i < W.length; i++) { const w = W[i]; const m = defs[i] && defs[i].crew ? V.crew[ci++] : wits[wi++]; if (!m) continue; m.root.visible = !!w.on; if (!w.on) { m.pos = null; continue; } if (!m.pos || m.zone !== me.zone) { m.pos = { x: w.x, z: w.z, yaw: w.yaw }; m.zone = me.zone; } const dx = m.pos.x - me.x, dz = m.pos.z - me.z, see = Math.abs(angDiff(me.yaw + Math.PI, Math.atan2(dx, dz))) < .8 && Z.los(me.x, me.z, m.pos.x, m.pos.z, F, 1.4); if (!see || dist2(m.pos.x, m.pos.z, w.x, w.z) > 1.6 || S.finale !== undefined) { m.pos.x = w.x; m.pos.z = w.z; m.pos.yaw = S.finale !== undefined ? Math.atan2(dx, dz) + Math.PI : w.yaw; m.set(w.k || 0); } m.root.position.set(m.pos.x, 0, m.pos.z); m.root.rotation.y = m.pos.yaw; Z.sample(m.pos.x, m.pos.z, U.power.value, lit); m.light(lit); } for (; wi < wits.length; wi++) { wits[wi].root.visible = false; wits[wi].pos = null; } for (; ci < V.crew.length; ci++) { V.crew[ci].root.visible = false; V.crew[ci].pos = null; }
+  // partners
+  let mate = null, md = 99; for (const p of G.players.values()) { if (p.id === me.id) continue; let a = avatars.get(p.id); if (!a) { a = new Avatar(p.id - 1); scene.add(a.root); avatars.set(p.id, a); a.pos = { x: p.x, z: p.z, yaw: p.yaw }; } const vis = p.zone === me.zone && !p.hidden && !p.loading; a.root.visible = vis; if (!vis) { a.pos.x = p.x; a.pos.z = p.z; continue; } const ox = a.pos.x, oz = a.pos.z, r = 1 - Math.exp(-12 * rdt); if (dist2(ox, oz, p.x, p.z) > 4) { a.pos.x = p.x; a.pos.z = p.z; } a.pos.x += (p.x - a.pos.x) * r; a.pos.z += (p.z - a.pos.z) * r; a.pos.yaw += angDiff(a.pos.yaw, p.yaw) * r; const sp = dist2(ox, oz, a.pos.x, a.pos.z) / Math.max(rdt, .001); a.sp = damp(a.sp || 0, sp, 8, rdt); a.root.position.set(a.pos.x, 0, a.pos.z); a.root.rotation.y = a.pos.yaw + Math.PI; a.pose(p, rdt, a.sp); Z.sample(a.pos.x, a.pos.z, U.power.value, lit); a.light(lit); a.stp = (a.stp || 0) + a.sp * rdt; if (a.stp > 1.4) { a.stp = 0; audio.play(surf(Z) + (Math.random() * 3 | 0), { x: a.pos.x, z: a.pos.z, vol: p.crouch ? .15 : .5 }); } if (p.crank && Math.random() < rdt * 3.6) audio.play('crank', { x: a.pos.x, z: a.pos.z, vol: .5 }); const d = dist2(p.x, p.z, me.x, me.z); if (p.torch && p.charge > 0 && !(p.down > 0) && d < md) { md = d; mate = [a, p]; } }
+  // light
+  const ch = me.charge / 100, weak = ch < .2 ? (Math.sin(S.t * 23) * Math.sin(S.t * 9.7) > -.3 ? 1 : .35) : 1, on = me.torch && !me.hidden && me.charge > 0 && !(me.down > 0) ? 1 : 0, ti = on * (6.5 + 15 * Math.pow(ch, .6)) * weak * (S.grab > 0 ? .3 : S.threat > .5 && Math.random() < .08 ? .2 : 1); V.torch.intensity = damp(V.torch.intensity, ti, 25, rdt); S.ly = S.ly === undefined ? me.yaw : S.ly + angDiff(S.ly, me.yaw) * (1 - Math.exp(-13 * rdt)); S.lp = damp(S.lp || 0, me.pitch, 13, rdt); const cp = Math.cos(S.lp), lx = -Math.sin(S.ly) * cp, ly2 = Math.sin(S.lp), lz = -Math.cos(S.ly) * cp; V.torch.position.set(me.x + Math.cos(me.yaw) * .22, S.eye - .2, me.z - Math.sin(me.yaw) * .22); V.torch.target.position.set(me.x + lx * 8, S.eye - .1 + ly2 * 8, me.z + lz * 8);
+  camera.updateMatrixWorld(); tmp.copy(V.torch.target.position).project(camera); U.beam.value.set(tmp.x * .5 + .5, .5 - tmp.y * .5, V.torch.intensity * (Z.outdoor ? .0062 : 0), camera.aspect);
+  // people and things in the fog: nobody behind it, simple ones deep inside it
+  for (const m of [...wits, ...V.crew, ...avatars.values()]) if (m.root.visible) { const d = dist2(m.root.position.x, m.root.position.z, me.x, me.z); if (d > S.far + .6) m.root.visible = false; else m.far(d > S.lod ? 1 : 0); } if (dist2(K.root.position.x, K.root.position.z, me.x, me.z) > S.far + 1) K.root.visible = false;
+  if (mate) { const [a, p] = mate, c = Math.cos(p.pitch); V.mate.position.set(a.pos.x - Math.sin(a.pos.yaw) * .45, p.crouch ? .9 : 1.3, a.pos.z - Math.cos(a.pos.yaw) * .45); V.mate.target.position.set(a.pos.x - Math.sin(a.pos.yaw) * c * 8, 1.3 + Math.sin(p.pitch) * 8, a.pos.z - Math.cos(a.pos.yaw) * c * 8); V.mate.intensity = 6 + p.charge * .13; } else V.mate.intensity = 0;
+  const st = Z.stoves.filter(s => s.lit(F)).sort((a, b) => dist2(a.x, a.z, me.x, me.z) - dist2(b.x, b.z, me.x, me.z)); for (let i = 0; i < 2; i++) { const l = V.pt[i], s = st[i]; if (s) { l.position.set(s.lx, .75, s.lz); l.color.set(0xff7a2a); l.intensity = 3.4 + Math.sin(S.t * 11) * .35 + Math.sin(S.t * 17.7) * .3; l.distance = 8; } else l.intensity = 0; }
+  const fl = V.pt[2]; fl.intensity = 0; for (const f of S.flares) { f.t -= rdt; const nx = f.x + f.vx * rdt, nz = f.z + f.vz * rdt; if (f.y > .1 && Z.los(f.x, f.z, nx, nz, F, 1.2)) { f.x = nx; f.z = nz; } else { f.vx = f.vz = 0; } f.vy -= 6 * rdt; f.y = Math.max(.1, Math.min(2.6, f.y + f.vy * rdt)); fl.position.set(f.x, f.y + .15, f.z); fl.color.set(0xff3a24); fl.distance = 16; fl.intensity = 16 * Math.min(1, f.t) * (.75 + Math.random() * .4); } S.flares = S.flares.filter(f => f.t > 0);
+  if (S.lure) { const q = S.lure; q.t -= rdt; V.boxm.root.visible = q.t > 0; V.boxm.root.position.set(q.x, 0, q.z); Z.sample(q.x, q.z, U.power.value, lit); V.boxm.light(lit); audio.loop('z:lure', 'lullaby', q.t > 0 ? { x: q.x, z: q.z, vol: .8 } : null); if (q.t <= 0) S.lure = null; } else V.boxm.root.visible = false; S.box = Math.max(0, S.box - rdt);
+  // hands
+  const h = V.hand; h.root.visible = !!me.torch && !me.hidden && !(me.down > 0) && S.grab <= 0; Z.sample(me.x, me.z, U.power.value, lit); h.light([lit[0] + .05 * on, lit[1] + .045 * on, lit[2] + .04 * on]); h.p.all.position.set(.27 + Math.sin(S.bob) * .012 * b, -.27 + Math.abs(Math.cos(S.bob)) * .012 * b - (me.crank ? .01 * Math.sin(S.t * 40) : 0), -.5); h.p.all.rotation.set(.04 + angDiff(S.lp, me.pitch) * .3, angDiff(me.yaw, S.ly) * .5 + .05, 0); if (me.crank) h.p.crank.rotation.y -= rdt * 17;
+  // screen
+  U.cold.value = damp(U.cold.value, clamp((45 - me.warm) / 45), 2, rdt); U.flash.value = damp(U.flash.value, 0, 6, rdt); U.red.value = damp(U.red.value, S.dead ? 1 : me.down > 0 ? .4 : 0, 2, rdt); if (S.state !== 'ending') U.fade.value = damp(U.fade.value, me.loading ? 1 : 0, me.loading ? 12 : 3.2, rdt);
+  if (S.finale !== undefined) { S.finale += rdt; U.flash.value = Math.max(0, (S.finale - 6.5) * .3); }
+  sound(rdt, Z, F, k, kd); hud(rdt, F); if (S.state === 'play') talk(rdt); if (me.down > 0 && net.role !== 'solo' && !S.dead) me.downT = (me.downT || me.down) - rdt; else me.downT = 0;
+}
+function sound(dt, Z, F, k, kd) {
+  if (!audio.ready || audio.ctx.state !== 'running') return; audio.listen(me.x, S.eye, me.z, me.yaw); const inside = !Z.outdoor;
+  audio.loop('wind', 'wind', { vol: inside ? .09 : .42 + .1 * Math.sin(S.t * .4), verb: 0 }); audio.loop('room', 'room', inside ? { vol: .5, verb: 0 } : null); audio.loop('z:hum', 'hum', Z.power(F) && inside ? { vol: .035, verb: 0 } : null);
+  Z.sounds.forEach((s, i) => { const d = dist2(s.x, s.z, me.x, me.z), on = s.when(F) && d < 60; audio.loop('z:s' + i, s.n, on ? { x: s.x, z: s.z, y: s.n === 'pa' ? 4 : 1, vol: (s.vol ?? { pa: .5, radio: .3, ring: .8, knocks: .9, wheel: .7, loom: .7 }[s.n] ?? .6), ref: s.ref || (s.n === 'pa' ? 7 : 2.2), cut: s.n === 'mill' ? 500 : undefined } : null); });
+  const st = Z.stoves.find(s => s.lit(F) && dist2(s.x, s.z, me.x, me.z) < 9); audio.loop('z:fire', 'fire', st ? { x: st.x, z: st.z, vol: .8 } : null);
+  // the rule of the whole game: the wheel turns, she sits. it stops, she does not.
+  const spin = k && k.zone === me.zone && k.st === KS.SPIN && !(Z.kiki && Z.kiki.silent); audio.loop('z:wheel', 'wheel', spin ? { x: k.x, z: k.z, vol: 1, ref: 5, roll: .8, cut: Z.blocked(k.x, k.z, me.x, me.z) ? 1300 : 5000 } : null); if (S.wasSpin && !spin && k && k.zone === me.zone) { audio.play('snap', { x: k.x, z: k.z, vol: 1, ref: 7 }); if (!F.taught && !S.taught) { S.taught = 1; ui.tipMsg(['The wheel has stopped.', 'Kolovrat zmlkl.']); } } S.wasSpin = spin;
+  if (k && k.zone === me.zone && k.st !== KS.SPIN && k.st !== KS.CHASE) { S.br = (S.br || 0) - dt; if (S.br <= 0) { S.br = 2.8 + Math.random() * 2; audio.play(Math.random() < .55 ? 'breath' : 'clicks', { x: k.x, z: k.z, vol: .75, ref: 2.6 }); } } if (k && k.zone === me.zone && k.sp > .2) { S.ks = (S.ks || 0) + k.sp * dt; if (S.ks > 1.15) { S.ks = 0; audio.play('stone' + (Math.random() * 3 | 0), { x: k.x, z: k.z, vol: k.st === KS.CHASE ? 1 : .6, rate: .7, ref: 3 }); } }
+  S.heart -= dt; if (S.threat > .22 && S.heart <= 0) { S.heart = 1.15 - S.threat * .7; audio.play('heart', { vol: S.threat * .8, verb: 0 }); }
+  if (S.state === 'ending') return; const chase = k && k.zone === me.zone && k.st === KS.CHASE && kd < 26; S.chT = chase ? 3.5 : Math.max(0, (S.chT || 0) - dt); audio.song(S.chT > 0 ? 'chase' : S.safe ? 'safe' : k && k.zone === me.zone && k.st !== KS.SPIN && k.st !== KS.BACK && kd < 15 ? 'hunt' : ['village', 'road', 'pub', 'mnv', 'offices'].includes(me.zone) ? 'amb1' : 'amb2', S.chT > 0 ? 1 : S.safe ? .6 : .7, S.chT > 0 ? .35 : S.safe ? 1.2 : 2.6);
+}
+const voiceOf = ([w, , cs]) => w === 'KOLÁŘ' ? 'radio' : w === 'TELEFON' && !cs.startsWith('(') ? 'phone' : null;
+function talk(dt) { S.talkT -= dt; if (S.talk.length) { const k = voiceOf(S.talk[0]); if (k && audio.ready && !audio.prep(S.talk[0][2], k) && (S.talkW = (S.talkW || 0) + dt) < 4) return; } if (S.talkT <= 0 && S.talk.length && !me.loading && !S.paused) { S.talkW = 0; const [w, en, cs] = S.talk.shift(), t = tr(en, cs), v = w === 'KOLÁŘ' || (w === 'TELEFON' && !cs.startsWith('(')) ? audio.say(cs, w === 'KOLÁŘ' ? 'radio' : 'phone') : (cs.startsWith('(tři') && audio.play('knock', { vol: .8 }), 2.4), s = Math.max(v + .5, 1.6 + t.length * .052); ui.subtitle(w, t, s); S.talkT = s + .15; } }
+function hud(dt, F) {
+  const t = target, a = usingPad; let mates = ''; for (const p of G.players.values()) if (p.id !== me.id) mates += `<div class="${p.down > 0 ? 'dn' : ''}">${String(p.name).replace(/[<>&]/g, '')}${p.down > 0 ? ' ' + tr('IS IN THE THREADS', 'JE V NITÍCH') : p.zone !== me.zone ? ' ·' : ''}</div>`;
+  let tm = ''; if (S.timer) { S.timer.t -= dt; if (S.timer.t <= 0 || (F.steam && S.timer.m[0][0] === 'P') || F.ending) S.timer = null; else tm = `${T(S.timer.m)} ${Math.ceil(S.timer.t)}`; } if (me.down > 0 && !S.dead) tm = tr('Hold on. Somebody has to cut you out.', 'Vydrž. Někdo tě musí vystříhat.') + (me.downT > 0 ? ' ' + Math.ceil(me.downT) : '');
+  ui.frame({ prompt: t && !me.loading ? t.label : '', key: a ? 'A' : 'E', hold: S.hold, warm: me.warm, charge: me.charge, f: F, pad: a, box: S.box, mates, timer: tm, hidden: me.hidden, down: me.down > 0 });
+  if (S.ping) { S.ping.t -= dt; tmp.set(S.ping.x, clamp(S.ping.y, .2, 3), S.ping.z).project(camera); const on = S.ping.t > 0 && tmp.z < 1; ui.ping.style.display = on ? 'block' : 'none'; if (on) { ui.ping.style.left = (tmp.x * .5 + .5) * innerWidth + 'px'; ui.ping.style.top = (-tmp.y * .5 + .5) * innerHeight + 'px'; ui.text(ui.ping, tr('here', 'tady')); } if (S.ping.t <= 0) S.ping = null; }
+  if (me.charge < 18 && me.torch && !S.toldCrank) { S.toldCrank = 1; ui.tipMsg(['The torch is dying. Hold R to crank it. She can hear that.', 'Baterka dochází. Drž R a natoč ji. Ona to slyší.']); }
+}
+
+// ============================================================ developer hooks (?dev)
+function devTools() { return { V, tp(z, x, zz, yaw = 0, pitch = 0) { goTo({ zone: z, x, z: zz, yaw }); me.pitch = pitch; }, start(f = {}) { solo(null, 1); Object.assign(G.f, f); view.flags(); }, release }; }
+boot();

@@ -1,0 +1,128 @@
+import * as THREE from 'three/webgpu';
+import { Builder, setLod } from '../world/kit.js';
+import { dynMat } from '../core/gfx.js';
+import { kikiParts, woundBody, woundArm, HELMET, avatarParts } from './bodies.js';
+import { clamp, angDiff, dist2, damp, lerp } from '../core/util.js';
+
+// ---------- rig: named pivots, each with its own little mesh
+export class Rig {
+  constructor(parts, glow = {}) {
+    this.root = new THREE.Group(); this.amb = new THREE.Color(.1, .1, .12); this.p = {};
+    for (const [n, d] of Object.entries(parts)) {
+      const g = new THREE.Group(); g.position.set(...(d.at || [0, 0, 0])); g.rotation.order = 'YXZ'; if (d.fn) { const b = new Builder(); d.fn(b); const m = b.build(null, null, 0, .06); m.traverse(o => { if (o.isMesh) { const t = o.userData.tex; o.userData.amb = this.amb; o.material = dynMat(t, glow[t] ? { glow: glow[t] } : {}); o.castShadow = true; o.receiveShadow = false; } }); g.add(m); }
+      (d.in ? this.p[d.in] : this.root).add(g); this.p[n] = g;
+    }
+  }
+  far(k) { if (k !== this._far) { this._far = k; setLod(this.root, k); } }
+  light(c) { this.amb.setRGB(c[0], c[1], c[2]); }
+}
+
+export class KikiModel extends Rig {
+  constructor() { super(...kikiParts()); this.p.head.traverse(o => { o.castShadow = false; }); /* her nose must not hide her eyes from the torch */ this.t = 0; this.jaw = 0; }
+  pose(st, dt, speed) { // stepped at 11 fps: she moves like something animated by hand
+    this.t += dt; this.acc = (this.acc || 0) + dt; if (this.acc < 1 / 11) return; this.acc = 0; const t = this.t, p = this.p, s = Math.sin, j = () => (Math.random() - .5); const jaw = st === 3 ? .62 + j() * .22 : st === 5 ? .8 : st === 4 ? .16 + s(t * 5) * .08 : .03 + Math.max(0, s(t * .9)) * .06; this.jaw += (jaw - this.jaw) * .6; p.jaw.rotation.x = this.jaw; p.jaw.position.y = -.06 - this.jaw * .03;
+    const w = t * (st === 3 ? 13 : speed > .3 ? 6.4 : 0), run = st === 3;
+    if (st === 0) { // spinning
+      p.hips.position.y = .62; p.torso.rotation.set(.18 + s(t * 2) * .03, s(t) * .05, 0); p.neck.rotation.x = .3; p.head.rotation.set(.12, s(t * .7) * .12, .08);
+      p.legL.position.y = p.legR.position.y = .6; p.legL.rotation.set(-1.25, .25, 0); p.legR.rotation.set(-1.25 + s(t * 6) * .12, -.25, 0); p.shinL.rotation.x = 1.5; p.shinR.rotation.x = 1.5 - s(t * 6) * .12; p.armR.rotation.set(-1.0 + s(t * 6) * .2, 0, .1); p.foreR.rotation.x = -.9; p.armL.rotation.set(-1.25, 0, -.1); p.foreL.rotation.x = -.7 + s(t * 3) * .15; return;
+    }
+    p.hips.position.y = 1.12 + (run ? Math.abs(s(w)) * .09 : Math.abs(s(w)) * .03) - (run ? .1 : 0); p.legL.position.y = p.legR.position.y = p.hips.position.y - .02;
+    p.torso.rotation.set(run ? .72 : .3 + s(t * 1.3) * .04, s(w) * .12, s(w * .5) * .05); p.neck.rotation.x = run ? -.35 : .05; p.head.rotation.set(run ? -.3 : -.12, st === 4 ? s(t * 2.2) * .9 : j() * .1, (Math.random() < .07 ? 1.1 : .12) * (s(t * .7) > 0 ? 1 : -1));
+    for (const [L, S, o] of [['legL', 'shinL', 0], ['legR', 'shinR', Math.PI]]) { p[L].rotation.set(s(w + o) * (run ? .95 : .5) - .22, 0, 0); p[S].rotation.x = Math.max(0, s(w + o + 1.2)) * (run ? 1.1 : .6) + .15; }
+    if (run) { p.armL.rotation.set(-1.75 + s(w) * .22, 0, -.12); p.armR.rotation.set(-1.75 - s(w) * .22, 0, .12); p.foreL.rotation.x = -.3 + j() * .2; p.foreR.rotation.x = -.3 + j() * .2; p.handL.rotation.x = p.handR.rotation.x = -.5 + j() * .5; }
+    else if (st === 5) { p.armL.rotation.set(-2.6, 0, -.5); p.armR.rotation.set(-2.6, 0, .5); p.foreL.rotation.x = p.foreR.rotation.x = -1.7; }
+    else { p.armL.rotation.set(-.25 + s(w) * .16, 0, .1); p.armR.rotation.set(-.35 - s(w) * .16, 0, -.1); p.foreL.rotation.x = -.35; p.foreR.rotation.x = -.6; p.handL.rotation.x = s(t * 3) * .2; p.handR.rotation.x = s(t * 3.4) * .25; }
+  }
+}
+
+export class WitnessModel extends Rig {
+  constructor(crew, v = 0) {
+    super({ body: { fn: b => { woundBody(b, crew ? 0 : v); if (crew) { HELMET(b); b.loft('metalY', [[.7, .262, .215], [.95, .262, .206], [1.1, .23, .186], [1.36, .285, .185], [1.45, .19, .145]], 10, { uv: [0, 0, 2, 2], skip: i => i === 4 || i === 5 }); } for (let i = 0; i < 4; i++) b.card('threads', Math.sin(i * 1.57) * .28, .1, Math.cos(i * 1.57) * .23, .34, 1.1, i * 1.57); } }, armA: { at: [.24, 1.37, .03], fn: b => woundArm(b, 1) }, armB: { at: [-.24, 1.37, .03], fn: b => woundArm(b, 0) } });
+  }
+  set(k) { this.p.armA.rotation.x = .9 - k * 1.1; this.p.armB.rotation.x = 1.1 - k * 1.2; this.p.body.rotation.x = k * .16; this.p.body.rotation.z = Math.sin(k * 40) * .05; }
+}
+
+// ---------- players as others see them
+export class Avatar extends Rig {
+  constructor(i) { super(avatarParts(i)); this.p.cocoon.visible = false; this.ph = 0; }
+  pose(P, dt, sp) {
+    const p = this.p, s = Math.sin, down = P.down > 0; p.cocoon.visible = down; for (const k of ['hips', 'legL', 'legR']) p[k].visible = !down; if (down) { p.cocoon.rotation.z = s(performance.now() / 160) * .05; return; }
+    this.ph += dt * sp * 3.1; const w = this.ph, a = clamp(sp / 4, 0, 1), cr = P.crouch ? 1 : 0; this.cr = damp(this.cr || 0, cr, 10, dt); const c = this.cr;
+    p.hips.position.y = .88 - c * .34 + Math.abs(s(w)) * .04 * a; p.legL.position.y = p.legR.position.y = p.hips.position.y - .02; p.torso.rotation.set(.05 + c * .45 + a * .12, s(w) * .08, 0); p.head.rotation.x = -P.pitch * .8 - c * .3;
+    p.legL.rotation.x = s(w) * .75 * a - c * 1.1; p.legR.rotation.x = -s(w) * .75 * a - c * 1.1; p.shinL.rotation.x = Math.max(0, -s(w - .7)) * a + c * 1.75; p.shinR.rotation.x = Math.max(0, s(w - .7)) * a + c * 1.75; p.armL.rotation.set(-s(w) * .6 * a - (P.crank ? 1.1 : 0), 0, .08); p.foreL.rotation.x = -.4 - (P.crank ? .6 + s(performance.now() / 60) * .2 : 0); p.armR.rotation.set((P.torch ? -.75 - P.pitch : s(w) * .6 * a), 0, -.08); p.foreR.rotation.x = P.torch ? -.8 : -.4;
+  }
+}
+
+// ============================================================ host side minds
+export const KS = { SPIN: 0, HUNT: 1, INVEST: 2, CHASE: 3, SEARCH: 4, STUN: 5, BACK: 6, LURED: 7 };
+const canPass = F => s => (s.door ? (F[s.door] || !s.locked) : s.when ? !s.when(F) : false);
+
+export class Director {
+  constructor(g) { this.g = g; this.k = null; this.w = {}; this.cool = 0; this.reset(20); }
+  reset(grace = 20) { this.k = null; this.cool = grace; this.w = {}; this.noises = []; }
+  noise(zone, x, z, r) { this.noises.push({ zone, x, z, r }); }
+  tick(dt) {
+    const g = this.g, F = g.f, live = [...g.players.values()].filter(p => !(p.down > 0) && p.zone && !p.loading);
+    this.cool -= dt; this.pick(dt, live); if (this.k) this.kiki(dt, live); this.witness(dt, live); this.noises = [];
+  }
+  pick(dt, live) {
+    const g = this.g, F = g.f, k = this.k;
+    if (k) { const Z = g.zones[k.zone], here = live.some(p => p.zone === k.zone); if (!Z.kiki || !Z.kiki.when(F)) { this.k = null; this.cool = 4; return; } k.alone = here ? 0 : (k.alone || 0) + dt;
+      if (k.follow) { k.follow.t -= dt; if (k.follow.t <= 0) { const f = k.follow, to = g.zones[f.zone]; k.follow = null; if (to.kiki && to.kiki.when(F) && live.some(p => p.zone === f.zone)) { const s = to.spawns[f.spawn]; const dirt = to.stoves.some(q => q.lit(F) && dist2(q.x, q.z, s.x, s.z) < 5); if (!dirt) { this.enter(f.zone, s.x, s.z, KS.SEARCH, 9); g.sfxAt(f.zone, 'bigdoor', s.x, s.z, .7); return; } } this.k = null; this.cool = 14; } return; }
+      if (!here && k.alone > (live.length ? 7 : 60)) { this.k = null; this.cool = 8; } return; }
+    if (this.cool > 0 || !live.length) return;
+    const cand = live.map(p => p.zone).filter(z => { const Z = g.zones[z]; return Z.kiki && Z.kiki.when(F) && Z.nests.length; }); if (!cand.length) return;
+    const zone = cand[Math.random() * cand.length | 0], Z = g.zones[zone], ps = live.filter(p => p.zone === zone); let best = null, bd = -1; for (const n of Z.nests) { const d = Math.min(...ps.map(p => dist2(p.x, p.z, n.x, n.z))) + Math.random() * 5; if (d > bd) { bd = d; best = n; } }
+    this.enter(zone, best.x, best.z, KS.SPIN, Z.kiki.first || this.spinT(Z)); this.k.nest = best;
+  }
+  spinT(Z) { const s = Z.kiki.spin; return (s[0] + Math.random() * (s[1] - s[0])) * (this.g.diff === 0 ? 1.4 : this.g.diff === 2 ? .7 : 1); }
+  enter(zone, x, z, st, t) { this.k = { zone, x, z, yaw: Math.random() * 6, st, t, see: new Map(), path: null, pt: 0, nest: this.g.zones[zone].nests[0], sp: 0, grace: 0 }; }
+  set(k, st, t) { if (k.st === st) return; const g = this.g; k.st = st; k.t = t; k.path = null; k.pt = 0; if (st === KS.CHASE) g.sfxAt(k.zone, 'scream', k.x, k.z, 1); if (st === KS.HUNT) g.sfxAt(k.zone, 'clicks', k.x, k.z, .5); if (st === KS.INVEST) g.sfxAt(k.zone, 'notice', k.x, k.z, .8); }
+  safe(Z, x, z, r = 4.4) { const F = this.g.f; for (const s of Z.stoves) if (s.lit(F) && dist2(s.lx, s.lz, x, z) < r && !Z.blocked(s.lx, s.lz, x, z)) return true; if (Z.kiki && Z.kiki.lantern) for (const l of Z.lanterns) if (dist2(l.x, l.z, x, z) < Z.kiki.lantern) return true; return false; }
+  go(k, Z, tx, tz, sp, dt) { // follow a path, open doors, refuse the warm
+    const F = this.g.f; k.pt -= dt; if (!k.path || k.pt <= 0) { k.path = Z.path(k.x, k.z, tx, tz, this.pass(Z)); k.pt = k.st === KS.CHASE ? .3 : 1; } if (!k.path || !k.path.length) { k.sp = 0; return !k.path ? null : true; }
+    let n = k.path[0]; while (n && dist2(n.x, n.z, k.x, k.z) < .3) { k.path.shift(); n = k.path[0]; } if (!n) { k.sp = 0; return true; }
+    const d = dist2(n.x, n.z, k.x, k.z), st = Math.min(d, sp * dt), nx = k.x + (n.x - k.x) / d * st, nz = k.z + (n.z - k.z) / d * st;
+    if (this.safe(Z, nx, nz) && !this.safe(Z, k.x, k.z)) { k.sp = 0; k.barred = (k.barred || 0) + dt; return null; }
+    for (const D of Z.doors) if (!F[D.flag] && dist2(D.cx, D.cz, nx, nz) < 1.1) { this.g.set(D.flag, 1); this.g.sfxAt(Z.id, 'door', D.cx, D.cz, 1); }
+    k.yaw += angDiff(k.yaw, Math.atan2(n.x - k.x, n.z - k.z)) * Math.min(1, dt * 7); k.x = nx; k.z = nz; k.sp = sp; return dist2(tx, tz, k.x, k.z) < .7;
+  }
+  pass(Z) { const F = this.g.f; return s => { if (s.door) { if (F[s.door]) return true; const D = Z.doors.find(d => d.flag === s.door); return !(D.need && !F['i:' + D.need]) && !(D.lockIf && D.lockIf(F)); } return !s.when || !s.when(F); }; }
+  kiki(dt, live) {
+    const g = this.g, k = this.k, F = g.f, Z = g.zones[k.zone], C = Z.kiki, ps = live.filter(p => p.zone === k.zone), hard = g.diff - 1, rage = C.rage && C.rage(F); k.t -= dt; k.grace -= dt; if (k.follow) return;
+    // eyes
+    let tgt = null, td = 1e9; for (const p of ps) { let v = k.see.get(p.id) || 0; const d = dist2(p.x, p.z, k.x, k.z); let sees = false; if (!p.hidden && k.grace <= 0 && !this.safe(Z, p.x, p.z)) { let r = (p.torch && p.charge > 5 ? 12.5 : 7) * (p.crouch ? .62 : 1) + (Z.power(F) && !Z.outdoor ? 2.5 : 0) + hard * 1.5; if (k.st === KS.SPIN) r *= .55; if (k.st === KS.CHASE) r = 22; if (Z.kiki.lantern) r *= .8; const fa = Math.abs(angDiff(k.yaw, Math.atan2(p.x - k.x, p.z - k.z))); if (d < r && (fa < 1.15 || d < 2.2 || k.st === KS.CHASE) && Z.los(k.x, k.z, p.x, p.z, F, p.crouch ? .9 : 1.35)) { sees = true; v += dt * (d < 3.5 ? 4 : 1.7 - d / r) * (k.st === KS.SPIN ? .6 : 1); } } if (!sees) v -= dt * .45; v = clamp(v, 0, 1.3); k.see.set(p.id, v); p.seen = sees; if (sees && d < td && (v > .75 || k.st === KS.CHASE)) { td = d; tgt = p; } }
+    if (rage && !tgt && k.st !== KS.STUN) for (const p of ps) { const d = dist2(p.x, p.z, k.x, k.z); if (!p.hidden && !this.safe(Z, p.x, p.z) && d < td) { td = d; tgt = p; } }
+    // ears
+    let heard = null; for (const n of this.noises) if (n.zone === k.zone) { const d = dist2(n.x, n.z, k.x, k.z), r = n.r / (1 + (Z.loud ? Z.loud(F) * .45 : 0)) * (k.st === KS.SPIN ? .62 : 1); if (d < r && !this.safe(Z, n.x, n.z)) heard = n; }
+    if (g.lure && g.lure.zone === k.zone && g.lure.t > 0 && k.st !== KS.STUN && !(k.st === KS.CHASE && td < 4)) { if (k.st !== KS.LURED) this.set(k, KS.LURED, 99); k.lx = g.lure.x; k.lz = g.lure.z; } else if (k.st === KS.LURED) this.set(k, KS.SEARCH, 5);
+    const base = [3.95, 4.25, 4.5][clamp(C.lvl, 0, 2)] + hard * .22, slow = Z.kiki.lantern ? .74 : rage ? .93 : 1;
+    if (tgt && k.st !== KS.STUN && k.st !== KS.LURED) { if (k.st !== KS.CHASE) this.set(k, KS.CHASE, 99); k.tx = tgt.x; k.tz = tgt.z; k.tid = tgt.id; k.lost = 0; }
+    switch (k.st) {
+      case KS.SPIN: k.sp = 0; if (heard && k.grace <= 0) { k.tx = heard.x; k.tz = heard.z; this.set(k, KS.INVEST, 12); } else if (k.t <= 0) this.set(k, KS.HUNT, 38 + Math.random() * 25); break;
+      case KS.HUNT: { if (heard) { k.tx = heard.x; k.tz = heard.z; this.set(k, KS.INVEST, 12); break; } if (k.gx === undefined || k.arr) { const near = ps[Math.random() * ps.length | 0], opt = Z.patrol.filter(p => !near || dist2(p.x, p.z, near.x, near.z) < 17); const q = (opt.length ? opt : Z.patrol)[Math.random() * (opt.length || Z.patrol.length) | 0] || k.nest; k.gx = q.x; k.gz = q.z; k.arr = 0; k.wait = 1 + Math.random() * 2; } const r = this.go(k, Z, k.gx, k.gz, 1.75 + C.lvl * .2, dt); if (r !== false) { k.wait -= dt; if (k.wait < 0) k.arr = 1; } if (k.t <= 0) this.set(k, KS.BACK, 40); break; }
+      case KS.INVEST: { if (heard) { k.tx = heard.x; k.tz = heard.z; k.t = Math.max(k.t, 6); } const r = this.go(k, Z, k.tx, k.tz, 2.7, dt); if (r !== false || k.t <= 0) this.set(k, KS.SEARCH, 7); break; }
+      case KS.CHASE: { const p = g.players.get(k.tid); if (!p || p.down > 0) { this.set(k, KS.BACK, 40); break; } if (p.zone !== k.zone) { if (p.lastExit && !k.follow) k.follow = { t: 3.2 + dist2(k.x, k.z, p.lastExit.x, p.lastExit.z) / 4, zone: p.zone, spawn: p.lastExit.spawn }; else this.set(k, KS.SEARCH, 5); break; }
+        if (!tgt) { k.lost += dt; if (k.lost < 1.1) { k.tx = p.x; k.tz = p.z; } if (p.hidden && k.lost < .9 && p.hidT < .9) { k.pull = p.id; } } const r = this.go(k, Z, k.tx, k.tz, base * slow, dt), d = dist2(p.x, p.z, k.x, k.z);
+        if (d < .95 && (!p.hidden || k.pull === p.id) && !this.safe(Z, p.x, p.z, 3.9)) { k.pull = null; g.grab(p, 'k'); break; } if (k.barred > 2.5) { k.barred = 0; this.set(k, KS.BACK, 40); k.grace = 6; break; } if ((r === true || r === null) && !tgt || k.lost > 5) { k.pull = null; this.set(k, KS.SEARCH, 10); } break; }
+      case KS.SEARCH: { if (heard) { k.tx = heard.x; k.tz = heard.z; this.set(k, KS.INVEST, 10); break; } k.st2 = (k.st2 || 0) - dt; if (k.st2 <= 0) { k.st2 = 2.4; const a = Math.random() * 6.28; k.sx = clamp((k.tx ?? k.x) + Math.cos(a) * 4, 1, Z.size[0] - 1); k.sz = clamp((k.tz ?? k.z) + Math.sin(a) * 4, 1, Z.size[1] - 1); k.path = null; } this.go(k, Z, k.sx, k.sz, 2.1, dt); if (k.t <= 0) this.set(k, C.silent ? KS.HUNT : KS.BACK, 40); break; }
+      case KS.STUN: { k.sp = 0; if (k.t <= 0) { this.set(k, KS.BACK, 40); k.grace = rage ? 1 : 7; } break; }
+      case KS.BACK: { const r = this.go(k, Z, k.nest.x, k.nest.z, 2.9, dt); if (heard && k.grace <= 0) { k.tx = heard.x; k.tz = heard.z; this.set(k, KS.INVEST, 10); break; } if (r !== false || k.t <= 0) { this.set(k, KS.SPIN, this.spinT(Z)); k.x = k.nest.x; k.z = k.nest.z; } break; }
+      case KS.LURED: { const r = this.go(k, Z, k.lx, k.lz, 3, dt); if (r) k.sp = 0; break; }
+    }
+  }
+  stun(p) { const k = this.k; if (!k || k.zone !== p.zone || k.st === KS.STUN) return false; const d = dist2(k.x, k.z, p.x, p.z), a = Math.abs(angDiff(p.yaw + Math.PI, Math.atan2(k.x - p.x, k.z - p.z))); if (d > 15 || (a > .5 && d > 2.5) || !this.g.zones[k.zone].los(p.x, p.z, k.x, k.z, this.g.f)) return false; this.set(k, KS.STUN, 7); this.g.sfxAt(k.zone, 'scream', k.x, k.z, 1); return true; }
+  witness(dt, live) {
+    const g = this.g, F = g.f; for (const zid of new Set(live.map(p => p.zone))) {
+      const Z = g.zones[zid]; if (!Z.witnesses.length) continue; const A = this.w[zid] || (this.w[zid] = Z.witnesses.map(w => ({ x: w.x, z: w.z, yaw: w.ry, d: w, k: 0, cd: 3 + Math.random() * 4, pt: 0 }))), ps = live.filter(p => p.zone === zid);
+      for (const w of A) {
+        w.on = !!w.d.when(F); if (!w.on || (w.d.wake && !w.d.wake(F))) { w.x = w.d.x; w.z = w.d.z; continue; } w.cd -= dt; let seen = false, t = null, td = 1e9;
+        for (const p of ps) { const d = dist2(p.x, p.z, w.x, w.z), lit = (p.torch && p.charge > 3) || Z.power(F) > .7 || Z.outdoor || d < 1.8; if (!p.hidden) { const a = Math.abs(angDiff(p.yaw + Math.PI, Math.atan2(w.x - p.x, w.z - p.z))); if (lit && d < (p.torch && p.charge > 3 ? 17 : 10) && a < .74 && Z.los(p.x, p.z, w.x, w.z, F, 1.45)) seen = true; if (dist2(p.x, p.z, w.d.x, w.d.z) < w.d.leash && d < td && !this.safe(Z, p.x, p.z)) { td = d; t = p; } } }
+        w.seen = seen; if (seen || w.cd > 0) continue; const tx = t ? t.x : w.d.x, tz = t ? t.z : w.d.z; if (!t && dist2(w.x, w.z, tx, tz) < .6) { w.k = 0; continue; }
+        w.pt -= dt; if (!w.path || w.pt < 0) { w.path = Z.path(w.x, w.z, tx, tz, this.pass(Z), 3500); w.pt = .8 + Math.random() * .5; } const n = w.path && w.path[0]; if (!n) continue; const d = dist2(n.x, n.z, w.x, w.z); if (d < .3) { w.path.shift(); continue; } const s = Math.min(d, (w.d.crew ? 1.7 : 2) * (1 + (g.diff - 1) * .2) * dt), nx = w.x + (n.x - w.x) / d * s, nz = w.z + (n.z - w.z) / d * s;
+        if (this.safe(Z, nx, nz) || A.some(o => o !== w && o.on && dist2(o.x, o.z, nx, nz) < .62 && dist2(o.x, o.z, tx, tz) < dist2(w.x, w.z, tx, tz))) continue; for (const D of Z.doors) if (!F[D.flag] && dist2(D.cx, D.cz, nx, nz) < .8) { g.set(D.flag, 1); g.sfxAt(zid, 'creak', D.cx, D.cz, .8); }
+        w.x = nx; w.z = nz; w.yaw = Math.atan2(tx - w.x, tz - w.z); w.k = t ? clamp(1.4 - td / 6, 0, 1) : 0; w.snd = (w.snd || 0) - dt; if (w.snd < 0) { w.snd = .8 + Math.random() * .5; g.sfxAt(zid, 'drag', w.x, w.z, .5); } if (t && td < .85) { g.grab(t, 'w'); w.x = w.d.x; w.z = w.d.z; w.cd = 9; w.path = null; }
+      }
+    }
+  }
+}

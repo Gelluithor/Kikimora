@@ -1,0 +1,3 @@
+import { launch, open } from './lib.mjs'; import fs from 'node:fs'; const b = await launch(), p = await open(b, 'dev'); await p.evaluate(() => { three.renderer.setAnimationLoop(null); }); await p.addScriptTag({ content: fs.readFileSync(new URL('./bot.js', import.meta.url), 'utf8') });
+const ids = await p.evaluate(() => Object.fromEntries(Object.values(zones).map(Z => [Z.id, Z.uses.map(u => u.id).join(' ')]))); if (process.argv[2] === 'ids') console.log(ids);
+for (const [seed, avoid] of JSON.parse(process.argv[3] || '[[1,[]]]')) console.log(JSON.stringify(await p.evaluate(([s, a]) => { try { return bot(s, a, 1500); } catch (e) { return e.stack; } }, [seed, avoid]), null, 1)); console.log(p.errs.join('\n')); await b.close();
