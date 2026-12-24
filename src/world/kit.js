@@ -230,8 +230,18 @@ export class Zone {
   };
   sample(x, z, p, out) { const L = this._L || (this._L = [0, 0, 0, 0, 0, 0]); this.light(x, 1.1, z, 0, .4, 0, L); out[0] = L[0] + L[3] * p; out[1] = L[1] + L[4] * p; out[2] = L[2] + L[5] * p; return out; }
 
+  // what can be taken or read lies on whatever is under it: lowered until it touches (up to 35 cm). `hang` = it is held by something else
+  settle() {
+    const I = this.dyns.filter(d => d.rest); if (!I.length) return; for (const d of I) { const b = new Builder(); d.fn(b); let lo = 9; for (const q of b.b.values()) for (let i = 1; i < q.p.length; i += 3) lo = Math.min(lo, q.p[i]); d.lo = d.at.y + lo; d.top = -9; }
+    for (const { p, i: T } of this.b.b.values()) for (let k = 0; k < T.length; k += 3) {
+      const a = T[k] * 3, b = T[k + 1] * 3, c = T[k + 2] * 3, x0 = Math.min(p[a], p[b], p[c]) - .06, x1 = Math.max(p[a], p[b], p[c]) + .06, z0 = Math.min(p[a + 2], p[b + 2], p[c + 2]) - .06, z1 = Math.max(p[a + 2], p[b + 2], p[c + 2]) + .06;
+      for (const d of I) { if (d.at.x < x0 || d.at.x > x1 || d.at.z < z0 || d.at.z > z1) continue; const X1 = p[b] - p[a], Z1 = p[b + 2] - p[a + 2], X2 = p[c] - p[a], Z2 = p[c + 2] - p[a + 2], D = X1 * Z2 - X2 * Z1; if (Math.abs(D) < 1e-7) continue;
+        for (const [ox, oz] of [[0, 0], [.05, 0], [-.05, 0], [0, .05], [0, -.05]]) { const x = d.at.x + ox - p[a], z = d.at.z + oz - p[a + 2], u = (x * Z2 - X2 * z) / D, v = (X1 * z - x * Z1) / D; if (u < 0 || v < 0 || u + v > 1) continue; const y = p[a + 1] + u * (p[b + 1] - p[a + 1]) + v * (p[c + 1] - p[a + 1]); if (y < d.lo + .012 && y > d.lo - .35 && y > d.top) d.top = y; } }
+    }
+    for (const d of I) if (d.top > -9) { const k = d.lo - d.top - .001; d.at.y -= k; for (const u of this.uses) if (k > .03 && u.x === d.at.x && u.z === d.at.z) u.y -= k; }
+  }
   finish() {
-    if (this.kiki && !this.kiki.silent) this.seats();
+    if (this.kiki && !this.kiki.silent) this.seats(); this.settle();
     this.group = new THREE.Group(); this.group.name = this.id; this.group.visible = false;
     const w = this.b.build(this.light, null, 14); this.group.add(w); this.blocks = w.userData.blocks; this.b = null; { const l = this.lamps.filter(q => q.halo !== false); if (this.outdoor && l.length) this.group.add(this.halos = makeHalos(l)); }
     for (const d of this.dyns) {

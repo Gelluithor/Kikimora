@@ -76,7 +76,7 @@ export const prop = {
   frame(z, x, y, len = 6, ry = 0) {
     z.b.at(x, 0, y, ry, b => {
       b.box('machine', -len / 2 - .2, 0, 0, .5, 1.5, .9); b.box('machine', len / 2 + .2, 0, 0, .5, 1.35, .9); b.box('metalD', 0, .1, 0, len, .5, .55); b.box('metal', 0, .75, 0, len, .06, .8); b.box('metal', 0, 1.5, 0, len, .05, .34); b.box('metalD', 0, 1.05, 0, len, .08, .12);
-      for (let i = 0; i < len * 3; i++) for (const s of [-1, 1]) { const px = -len / 2 + .2 + i / 3; b.cyl('linenW', px, .81, s * .28, .045, .03, .24, 5, { ur: 1 }); if (i % 2) b.cyl('flax', px, 1.55, s * .1, .08, .08, .22, 5, { ur: 1 }); }
+      for (let i = 0; i < Math.floor(len * 3 - .6); i++) for (const s of [-1, 1]) { const px = -len / 2 + .2 + i / 3; b.cyl('linenW', px, .81, s * .28, .045, .03, .24, 5, { ur: 1 }); if (i % 2) b.cyl('flax', px, 1.55, s * .1, .08, .08, .22, 5, { ur: 1 }); }
       const v = Math.abs(Math.round(x * 3 + y * 7)) % 3; b.quad(warp(len, v * 2), [-len / 2, 1.03, .29], [len / 2, 1.03, .29], [len / 2, 1.55, .1], [-len / 2, 1.55, .1], [0, 0, 1, 1]); b.quad(warp(len, v * 2 + 1), [-len / 2, 1.03, -.29], [len / 2, 1.03, -.29], [len / 2, 1.55, -.1], [-len / 2, 1.55, -.1], [0, 0, 1, 1]);
     }); sol(z, x, y, len + .9, .9, ry, { h: 1.55 });
   },
