@@ -1,6 +1,6 @@
 # Credits
 
-**Voices**: the characters were designed, and English was spoken, with [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) by OpenBMB (Apache 2.0). One Czech line of the dispatcher is spoken with [MOSS-TTS-Local-Transformer-v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5) by OpenMOSS (Apache 2.0). Both allow commercial use. Made on our own computer, chosen from several takes, cut and levelled; the game adds the radio, the telephone and the loudspeakers. Computer made: these voices were invented from a written description, no person was imitated. All the other Czech lines are living people's own recordings made for this game.
+**Voices**: the characters were designed, and English was spoken, with [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) by OpenBMB (Apache 2.0). It allows commercial use. Made on our own computer, chosen from several takes, cut and levelled; the game adds the radio, the telephone and the loudspeakers. Computer made: these voices were invented from a written description, no person was imitated. The Czech lines are living people's own recordings made for this game.
 
 **Music**: written for this game, played on samples of [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) by Versilian Studios (CC0).
 
