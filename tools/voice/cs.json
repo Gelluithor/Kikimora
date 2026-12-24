@@ -1,0 +1,499 @@
+[
+ {
+  "who": "k",
+  "key": "Dispatch to crew. Do you hear me? ... Good. You are the only car I could get up there.",
+  "text": "Dispečink volá četu. Slyšíte mě? ... Výborně. Jste jediní, koho se mi tam nahoru povedlo dostat.",
+  "mood": "work",
+  "say": "Dispečink volá četu. Slyšíte mě? ... Výborně. Jste jediní, koho se mi tam nahoru povedlo dostat."
+ },
+ {
+  "who": "k",
+  "key": "It has dropped twenty-five degrees since noon. Half the country is going dark. But Hluchov is... particular.",
+  "text": "Od oběda se ochladilo o pětadvacet stupňů. Půlka republiky je bez proudu. Ale s Hluchovem je to... jiné.",
+  "mood": "uneasy",
+  "say": "Od oběda se ochladilo o pětadvacet stupňů. Půlka republiky je bez proudu. Ale s Hluchovem je to... jiné."
+ },
+ {
+  "who": "k",
+  "key": "The work order is on the crates by the van. Take the pliers from the back. And do not let that torch run down, it is a dynamo: you crank it.",
+  "text": "Příkaz k práci leží na bednách vedle dodávky. Vzadu si vezměte kombinačky. A hlídejte si baterku. Je na dynamo, musíte ji natáčet kličkou.",
+  "mood": "work",
+  "say": "Příkaz k práci leží na bednách vedle dodávky. Vzadu si vezměte kombinačky. A hlídejte si baterku. Je na dynamo, musíte ji natáčet kličkou."
+ },
+ {
+  "who": "k",
+  "key": "The road is chained? That is... from before. Cut it. I will answer for it.",
+  "text": "Přes cestu je řetěz? Ten je tam... ještě z dřívějška. Přestřihněte ho, beru to na sebe.",
+  "mood": "uneasy",
+  "say": "Přes cestu je řetěz? Ten je tam... ještě z dřívějška. Přestřihněte ho, beru to na sebe."
+ },
+ {
+  "who": "k",
+  "key": "You will see the square. Left of the linden is the fire station. There is a stove. Light it, or the cold will do the work for anyone else who wants to.",
+  "text": "Za chvíli uvidíte náves. Vlevo od lípy je hasičárna a v ní kamna. Hned si zatopte, nebo tam umrznete.",
+  "mood": "work",
+  "say": "Za chvíli uvidíte náves. Vlevo od lípy je hasičárna a v ní kamna. Hned si zatopte, nebo tam umrznete."
+ },
+ {
+  "who": "k",
+  "key": "And... if somebody knocks, do not go to look. Pipes. Old pipes.",
+  "text": "A... kdybyste slyšeli klepání, nechoďte za ním. To jsou jen trubky. Staré trubky.",
+  "mood": "afraid",
+  "say": "A... kdybyste slyšeli klepání, nechoďte za ním. To jsou jen trubky. Staré trubky."
+ },
+ {
+  "who": "k",
+  "key": "I see you on the board. Lights in Hluchov. After... well. After a long time.",
+  "text": "Vidím to na panelu. V Hluchově se svítí. Po... po hodně dlouhé době.",
+  "mood": "awe",
+  "say": "Vidím to na panelu. V Hluchově se svítí. Po... po hodně dlouhé době."
+ },
+ {
+  "who": "k",
+  "key": "It is New Year's Eve, they will all be at the pub. Go in, tell the chairman to sign your sheet, and you can go home.",
+  "text": "Je Silvestr, všichni budou v hospodě. Nechte si od předsedy podepsat výkaz a můžete domů.",
+  "mood": "work",
+  "say": "Je Silvestr, všichni budou v hospodě. Nechte si od předsedy podepsat výkaz a můžete domů."
+ },
+ {
+  "who": "k",
+  "key": "Nobody? Forty-one places and nobody. ... How many places did you say?",
+  "text": "Nikdo tam není? Prostřeno pro jedenačtyřicet lidí a nikde nikdo? ... Kolik jste říkali, že je tam míst?",
+  "mood": "afraid",
+  "say": "Nikdo tam není? Prostřeno pro jedenačtyřicet lidí a nikde nikdo? ... Kolik jste říkali, že je tam míst?"
+ },
+ {
+  "who": "k",
+  "key": "Look for the chairman. His key opens the committee building, there is a telephone line out. Mine is only a radio.",
+  "text": "Najděte předsedu. Má klíč od národního výboru a tam je telefon ven. Já tu mám jenom vysílačku.",
+  "mood": "uneasy",
+  "say": "Najděte předsedu. Má klíč od národního výboru a tam je telefon ven. Já tu mám jenom vysílačku."
+ },
+ {
+  "who": "k",
+  "key": "Who was that? Who rang you? That exchange was taken out in seventy.",
+  "text": "Kdo to byl? Kdo vám to volal? Tu ústřednu přece zrušili už v sedmdesátém.",
+  "mood": "afraid",
+  "say": "Kdo to byl? Kdo vám to volal? Tu ústřednu přece zrušili už v sedmdesátém."
+ },
+ {
+  "who": "k",
+  "key": "Go to the committee. Go now, please.",
+  "text": "Jděte na národní výbor. Prosím vás, hned.",
+  "mood": "urgent",
+  "say": "Jděte na národní výbor. Prosím vás, hned."
+ },
+ {
+  "who": "k",
+  "key": "You opened the safe. Then you have read it. ... I would rather you had not read the last line.",
+  "text": "Takže jste otevřeli trezor. A četli jste to. ... Poslední podpis jste radši vidět neměli.",
+  "mood": "guilt",
+  "say": "Takže jste otevřeli trezor. A četli jste to. ... Poslední podpis jste radši vidět neměli."
+ },
+ {
+  "who": "k",
+  "key": "Hush. Listen. Do you hear a wheel? Stay where you are as long as you hear it.",
+  "text": "Ticho. Poslouchejte. Slyšíte ten kolovrat? Dokud ho slyšíte, nikam nechoďte.",
+  "mood": "hush",
+  "say": "Ticho. Poslouchejte. Slyšíte ten kolovrat? Dokud ho slyšíte, nikam nechoďte."
+ },
+ {
+  "who": "k",
+  "key": "I had a boy in that school. He sat by the door. He never asked me anything either.",
+  "text": "Do té školy chodil můj kluk. Seděl u dveří. Ani on se mě nikdy na nic nezeptal.",
+  "mood": "sad",
+  "say": "Do té školy chodil můj kluk. Seděl u dveří. Ani on se mě nikdy na nic nezeptal."
+ },
+ {
+  "who": "k",
+  "key": "You found... Do not say it on this frequency. Please. Not yet.",
+  "text": "Vy jste našli... Neříkejte to do vysílačky. Prosím. Ještě ne.",
+  "mood": "afraid",
+  "say": "Vy jste našli... Neříkejte to do vysílačky. Prosím. Ještě ne."
+ },
+ {
+  "who": "k",
+  "key": "There was a projector in the second classroom. She took the pictures, the teacher. All of them.",
+  "text": "Ve čtvrté třídě mají promítačku. Učitelka děti fotila. Všechny.",
+  "mood": "sad",
+  "say": "Ve čtvrté třídě mají promítačku. Učitelka děti fotila. Všechny."
+ },
+ {
+  "who": "k",
+  "key": "Seventeen. Up the lane, past the chapel. In there she does not spin. You will not hear her coming.",
+  "text": "Sedmnáctka. Běžte úvozem za kapličku. Tam kolovrat neuslyšíte. Ani ji, až půjde k vám.",
+  "mood": "hush",
+  "say": "Sedmnáctka. Běžte úvozem za kapličku. Tam kolovrat neuslyšíte. Ani ji, až půjde k vám."
+ },
+ {
+  "who": "k",
+  "key": "How do I know. ... I have had a lot of nights to think about it.",
+  "text": "Jak to vím? ... Měl jsem spoustu nocí na to, abych o tom přemýšlel.",
+  "mood": "guilt",
+  "say": "Jak to vím? ... Měl jsem spoustu nocí na to, abych o tom přemýšlel."
+ },
+ {
+  "who": "k",
+  "key": "It is turning, isn't it. I can hear it through your set.",
+  "text": "Už se točí, že ano? Slyším ho i přes vysílačku.",
+  "mood": "hush",
+  "say": "Už se točí, že ano? Slyším ho i přes vysílačku."
+ },
+ {
+  "who": "k",
+  "key": "She hears it too. She is leaving. Go to the shed.",
+  "text": "Ona ho slyší taky. Už odchází. Běžte do kůlny.",
+  "mood": "hush",
+  "say": "Ona ho slyší taky. Už odchází. Běžte do kůlny."
+ },
+ {
+  "who": "k",
+  "key": "Linex runs by itself. No workers, no orders, no thread on the books. It has fulfilled the plan ten years running.",
+  "text": "Linex běží sám. Nejsou tam dělníci ani zakázky a v účtech není jediná nit. A stejně už deset let plní plán.",
+  "mood": "uneasy",
+  "say": "Lineks běží sám. Nejsou tam dělníci ani zakázky a v účtech není jediná nit. A stejně už deset let plní plán."
+ },
+ {
+  "who": "k",
+  "key": "The machines will cover your steps. When you switch them off, they will not.",
+  "text": "Přes hluk strojů vaše kroky neuslyší. Jakmile je vypnete, uslyší všechno.",
+  "mood": "uneasy",
+  "say": "Přes hluk strojů vaše kroky neuslyší. Jakmile je vypnete, uslyší všechno."
+ },
+ {
+  "who": "k",
+  "key": "That is the lift down to the dryers. I have never told a crew to go down there. They all went on their own.",
+  "text": "Tím výtahem se jede dolů k sušárnám. Já tam nikdy nikoho neposlal. Každá četa tam šla sama od sebe.",
+  "mood": "guilt",
+  "say": "Tím výtahem se jede dolů k sušárnám. Já tam nikdy nikoho neposlal. Každá četa tam šla sama od sebe."
+ },
+ {
+  "who": "k",
+  "key": "Yes. There were others.",
+  "text": "Ano. Nejste první.",
+  "mood": "guilt",
+  "say": "Ano. Nejste první."
+ },
+ {
+  "who": "k",
+  "key": "I hear it. I always hear it. Pipes, I used to say. Air in the ducts.",
+  "text": "Slyším to. Slyším to pořád. Vždycky jsem říkal, že jsou to trubky. Že je to vzduch v potrubí.",
+  "mood": "broken",
+  "say": "Slyším to. Slyším to pořád. Vždycky jsem říkal, že jsou to trubky. Že je to vzduch v potrubí."
+ },
+ {
+  "who": "k",
+  "key": "Knock back. Nobody ever knocked back.",
+  "text": "Zaklepejte jí zpátky. To ještě nikdo neudělal.",
+  "mood": "sad",
+  "say": "Zaklepejte jí zpátky. To ještě nikdo neudělal."
+ },
+ {
+  "who": "k",
+  "key": "What is in there?",
+  "text": "Co je uvnitř?",
+  "mood": "afraid",
+  "say": "Co je uvnitř?"
+ },
+ {
+  "who": "k",
+  "key": "Boots. ... Yes. She would have taken her boots off. She was well brought up.",
+  "text": "Botičky. ... Ano. Ta by se zula. Byla to slušně vychovaná holka.",
+  "mood": "broken",
+  "say": "Botičky. ... Ano. Ta by se zula. Byla to slušně vychovaná holka."
+ },
+ {
+  "who": "k",
+  "key": "I locked it. The director gave the order and I turned the key and I heard her, and he asked me, is there someone, and I said no.",
+  "text": "Zamkl jsem to já. Ředitel to nařídil a já otočil klíčem. Slyšel jsem ji. Zeptal se mě, jestli tam někdo je, a já řekl, že ne.",
+  "mood": "broken",
+  "say": "Zamkl jsem to já. Ředitel to nařídil a já otočil klíčem. Slyšel jsem ji. Zeptal se mě, jestli tam někdo je, a já řekl, že ne."
+ },
+ {
+  "who": "k",
+  "key": "There is no work order. There never was. I type one every year.",
+  "text": "Žádný příkaz k práci neexistuje. Nikdy neexistoval. Píšu ho sám, každý rok znovu.",
+  "mood": "guilt",
+  "say": "Žádný příkaz k práci neexistuje. Nikdy neexistoval. Píšu ho sám, každý rok znovu."
+ },
+ {
+  "who": "k",
+  "key": "My locker, forty-one, by the culvert. Take the key. Then run, because now she knows that you know.",
+  "text": "U kanálu je moje skříňka, číslo jedenačtyřicet. Vezměte si z ní klíč. A pak utíkejte. Teď už ví, že to víte.",
+  "mood": "urgent",
+  "say": "U kanálu je moje skříňka, číslo jedenačtyřicet. Vezměte si z ní klíč. A pak utíkejte. Teď už ví, že to víte."
+ },
+ {
+  "who": "k",
+  "key": "That is the retting pond. They soaked the flax in it. Go from lantern to lantern. Do not run on the ice, and do not stand together.",
+  "text": "To je starý rybník, máčel se v něm len. Jděte od lucerny k lucerně. Na ledě neběhejte a nechoďte těsně u sebe.",
+  "mood": "uneasy",
+  "say": "To je starý rybník, máčel se v něm len. Jděte od lucerny k lucerně. Na ledě neběhejte a nechoďte těsně u sebe."
+ },
+ {
+  "who": "k",
+  "key": "The village has gone dark again. She has pulled it all to the mill. Cut the Linex feeder at the transformer, by hand. Then the amplifier will have power.",
+  "text": "Zase je všude tma. Všechnu elektřinu stáhla do fabriky. Běžte do trafostanice a ručně odpojte přívod pro Linex. Pak půjde zapnout zesilovač.",
+  "mood": "urgent",
+  "say": "Zase je všude tma. Všechnu elektřinu stáhla do fabriky. Běžte do trafostanice a ručně odpojte přívod pro Lineks. Pak půjde zapnout zesilovač."
+ },
+ {
+  "who": "k",
+  "key": "They will be standing in the square. The forty. They looked away once. Do not you do it.",
+  "text": "Na návsi budou stát lidé. Těch čtyřicet. Tenkrát se odvrátili. Vy se dívejte.",
+  "mood": "afraid",
+  "say": "Na návsi budou stát lidé. Těch čtyřicet. Tenkrát se odvrátili. Vy se dívejte."
+ },
+ {
+  "who": "k",
+  "key": "It stopped. Ten years, and it stopped. ... Go to the broadcasting room. Quickly.",
+  "text": "Je ticho. Po deseti letech je konečně ticho. ... A teď do rozhlasové ústředny. Pospěšte si.",
+  "mood": "urgent",
+  "say": "Je ticho. Po deseti letech je konečně ticho. ... A teď do rozhlasové ústředny. Pospěšte si."
+ },
+ {
+  "who": "k",
+  "key": "The valves need to warm up. Forty seconds. Watch the door. If you look at them they cannot come in.",
+  "text": "Elektronky se musejí nahřát, trvá to čtyřicet vteřin. Hlídejte dveře. Dokud se na ně díváte, dovnitř nemůžou.",
+  "mood": "urgent",
+  "say": "Elektronky se musejí nahřát, trvá to čtyřicet vteřin. Hlídejte dveře. Dokud se na ně díváte, dovnitř nemůžou."
+ },
+ {
+  "who": "t",
+  "key": "Good evening. Your van has been pulled out of the snow. The engine is running.",
+  "text": "Dobrý večer. Vaši dodávku už jsme vyprostili ze sněhu. Motor běží.",
+  "mood": "cold",
+  "say": "Dobrý večer. Vaši dodávku už jsme vyprostili ze sněhu. Motor běží."
+ },
+ {
+  "who": "t",
+  "key": "There is a form on the desk. It is a very short form.",
+  "text": "Na stole máte formulář. Je velice krátký.",
+  "mood": "cold",
+  "say": "Na stole máte formulář. Je velice krátký."
+ },
+ {
+  "who": "t",
+  "key": "Or you may read out a name that is in no register, to a village that is on no map. As you wish. It is your new year.",
+  "text": "Nebo můžete přečíst jméno, které není v žádné evidenci, vesnici, která není na žádné mapě. Jak chcete. Je to váš nový rok.",
+  "mood": "cold",
+  "say": "Nebo můžete přečíst jméno, které není v žádné evidenci, vesnici, která není na žádné mapě. Jak chcete. Je to váš nový rok."
+ },
+ {
+  "who": "k",
+  "key": "You found their notebooks. Jirka. The one who rang the works. The one who covered his ears. ... I typed those orders. I never asked what became of them.",
+  "text": "Našli jste jejich zápisky. Jirkovy. Toho, co volal na závod. I toho, co si zacpával uši. ... Ty příkazy jsem jim psal já. A nikdy jsem se nezeptal, co se s nimi stalo.",
+  "mood": "guilt",
+  "say": "Našli jste jejich zápisky. Jirkovy. Toho, co volal na závod. I toho, co si zacpával uši. ... Ty příkazy jsem jim psal já. A nikdy jsem se nezeptal, co se s nimi stalo."
+ },
+ {
+  "who": "k",
+  "key": "There is one signature she has not crossed out. Put your radio to the microphone. ... Let me say it myself.",
+  "text": "Zbývá jeden podpis, který ještě nepřeškrtla. Můj. Přiložte vysílačku k mikrofonu. ... Řeknu to sám.",
+  "mood": "firm",
+  "say": "Zbývá jeden podpis, který ještě nepřeškrtla. Můj. Přiložte vysílačku k mikrofonu. ... Řeknu to sám."
+ },
+ {
+  "who": "k",
+  "key": "Good, you have fire. There is a time clock by every stove in that village. Punch in. If something happens, that is where I will start looking for you.",
+  "text": "Dobře, máte oheň. U každých kamen v té vsi visí píchačky. Píchněte si. Kdyby se něco stalo, tam vás začnu hledat.",
+  "mood": "work",
+  "say": "Dobře, máte oheň. U každých kamen v té vsi visí píchačky. Píchněte si. Kdyby se něco stalo, tam vás začnu hledat."
+ },
+ {
+  "who": "k",
+  "key": "The transformer stands behind the pub, down the lane by the shop. You will need three fuses. There used to be one in the telephone box. Do not ask me why.",
+  "text": "Trafo stojí za hospodou, uličkou kolem Jednoty. Budete potřebovat tři pojistky. Jedna bývala v telefonní budce. Neptejte se proč.",
+  "mood": "uneasy",
+  "say": "Trafo stojí za hospodou, uličkou kolem Jednoty. Budete potřebovat tři pojistky. Jedna bývala v telefonní budce. Neptejte se proč."
+ },
+ {
+  "who": "k",
+  "key": "Smoke from number seventeen. If anyone were alive to see it, they would shut their curtains.",
+  "text": "Kouř ze sedmnáctky. Kdyby to měl kdo vidět, zatáhl by záclony.",
+  "mood": "sad",
+  "say": "Kouř ze sedmnáctky. Kdyby to měl kdo vidět, zatáhl by záclony."
+ },
+ {
+  "who": "k",
+  "key": "This is Jan Kolář. Foreman, shift C.",
+  "text": "Tady Jan Kolář. Mistr ze směny C.",
+  "mood": "firm",
+  "say": "Tady Jan Kolář. Mistr ze směny C."
+ },
+ {
+  "who": "k",
+  "key": "On New Year's Eve of sixty-eight I locked dryer number three. There was a child inside. I heard her knocking.",
+  "text": "Na Silvestra osmašedesát jsem zamkl sušárnu číslo tři. Uvnitř bylo dítě. Slyšel jsem, jak klepe.",
+  "mood": "guilt",
+  "say": "Na Silvestra osmašedesát jsem zamkl sušárnu číslo tři. Uvnitř bylo dítě. Slyšel jsem, jak klepe."
+ },
+ {
+  "who": "k",
+  "key": "They asked me if anyone was there. I said no. And then I signed it.",
+  "text": "Zeptali se mě, jestli tam někdo je. Řekl jsem, že ne. A potom jsem to podepsal.",
+  "mood": "guilt",
+  "say": "Zeptali se mě, jestli tam někdo je. Řekl jsem, že ne. A potom jsem to podepsal."
+ },
+ {
+  "who": "k",
+  "key": "Her name was Anežka Vránová. She was nine years old. There was someone there.",
+  "text": "Jmenovala se Anežka Vránová. Bylo jí devět let. Byla tam a já to věděl.",
+  "mood": "broken",
+  "say": "Jmenovala se Anežka Vránová. Bylo jí devět let. Byla tam a já to věděl."
+ },
+ {
+  "who": "n",
+  "key": "It is midnight. All over the country people are standing by cold radiators with a glass in their hand, and the radio plays the anthem.",
+  "text": "Je půlnoc. V celé republice stojí lidé u studených radiátorů, v ruce skleničku, a z rozhlasu hraje hymna.",
+  "mood": "tale",
+  "say": "Je půlnoc. V celé republice stojí lidé u studených radiátorů, v ruce skleničku, a z rozhlasu hraje hymna."
+ },
+ {
+  "who": "n",
+  "key": "In Hluchov the loudspeakers say a name instead.",
+  "text": "V Hluchově se místo ní ozve z ampliónů jméno.",
+  "mood": "tale",
+  "say": "V Hluchově se místo ní ozve z ampliónů jméno."
+ },
+ {
+  "who": "n",
+  "key": "Anežka Vránová. Born on the third of March 1959. House number seventeen.",
+  "text": "Anežka Vránová. Narozena třetího března 1959. Číslo popisné sedmnáct.",
+  "mood": "grave",
+  "say": "Anežka Vránová. Narozena třetího března, roku devatenáct set padesát devět. Číslo popisné sedmnáct."
+ },
+ {
+  "who": "n",
+  "key": "In the square forty figures turn round, one after another, and for the first time in ten years look in the right direction.",
+  "text": "Čtyřicet postav na návsi se jedna po druhé otočí. Poprvé po deseti letech se neodvracejí.",
+  "mood": "grave",
+  "say": "Čtyřicet postav na návsi se jedna po druhé otočí. Poprvé po deseti letech se neodvracejí."
+ },
+ {
+  "who": "n",
+  "key": "Somebody stops spinning.",
+  "text": "A kolovrat se zastaví.",
+  "mood": "warm",
+  "say": "A kolovrat se zastaví."
+ },
+ {
+  "who": "n",
+  "key": "In the morning the plough finds you by the linden. The driver says there has never been a village here. You give him the name. You make him write it down.",
+  "text": "Ráno vás u lípy najde řidič pluhu. Tvrdí, že tady nikdy žádná vesnice nebyla. Řeknete mu to jméno. A počkáte, až si ho zapíše.",
+  "mood": "warm",
+  "say": "Ráno vás u lípy najde řidič pluhu. Tvrdí, že tady nikdy žádná vesnice nebyla. Řeknete mu to jméno. A počkáte, až si ho zapíše."
+ },
+ {
+  "who": "n",
+  "key": "You hand him twelve leaflets, folded in three. He reads one. He looks at the road for a while. Then he puts it inside his coat, on the left side.",
+  "text": "Podáte mu dvanáct letáků přeložených natřikrát. Jeden si přečte a chvíli se dívá na silnici. Pak si ho schová pod kabát, na levou stranu.",
+  "mood": "warm",
+  "say": "Podáte mu dvanáct letáků přeložených natřikrát. Jeden si přečte a chvíli se dívá na silnici. Pak si ho schová pod kabát, na levou stranu."
+ },
+ {
+  "who": "n",
+  "key": "He carries it there for almost eleven years. In November 1989 he pins it to the linden, and for the first time nobody tears it down.",
+  "text": "Nosí ho tam skoro jedenáct let. V listopadu 1989 ho připíchne na lípu a poprvé ho nikdo nestrhne.",
+  "mood": "warm",
+  "say": "Nosí ho tam skoro jedenáct let. V listopadu devatenáct set osmdesát devět ho připíchne na lípu a poprvé ho nikdo nestrhne."
+ },
+ {
+  "who": "n",
+  "key": "It is a very short form.",
+  "text": "Ten formulář je opravdu krátký.",
+  "mood": "tale",
+  "say": "Ten formulář je opravdu krátký."
+ },
+ {
+  "who": "n",
+  "key": "The van is warm. The road has been ploughed. Nobody asks you anything, and you notice how pleasant that is.",
+  "text": "V dodávce je teplo a silnice je prohrnutá. Nikdo se tě na nic neptá. Překvapí tě, jak je to příjemné.",
+  "mood": "tale",
+  "say": "V dodávce je teplo a silnice je prohrnutá. Nikdo se tě na nic neptá. Překvapí tě, jak je to příjemné."
+ },
+ {
+  "who": "n",
+  "key": "In January you are given a better job. In spring, a flat.",
+  "text": "V lednu dostaneš lepší místo. Na jaře byt.",
+  "mood": "tale",
+  "say": "V lednu dostaneš lepší místo. Na jaře byt."
+ },
+ {
+  "who": "n",
+  "key": "Sometimes at night there is a noise in the pipes. Three short, and a pause.",
+  "text": "Někdy v noci se z trubek ozve klepání. Třikrát krátce, pak chvíli nic.",
+  "mood": "grave",
+  "say": "Někdy v noci se z trubek ozve klepání. Třikrát krátce, pak chvíli nic."
+ },
+ {
+  "who": "n",
+  "key": "Air in the ducts, you say, to nobody.",
+  "text": "„To je jen vzduch v potrubí,\" řekneš, i když jsi doma sám.",
+  "mood": "grave",
+  "say": "„To je jen vzduch v potrubí,\" řekneš, i když jsi doma sám."
+ },
+ {
+  "who": "n",
+  "key": "31 December 1979. The phone rings. An old man needs a crew for Hluchov. Behind the cold stove, somebody begins to spin.",
+  "text": "31. prosince 1979. Zvoní telefon. Nějaký starý pán shání četu do Hluchova. A za vyhaslými kamny se roztočí kolovrat.",
+  "mood": "grave",
+  "say": "Jednatřicátého prosince devatenáct set sedmdesát devět. Zvoní telefon. Nějaký starý pán shání četu do Hluchova. A za vyhaslými kamny se roztočí kolovrat."
+ },
+ {
+  "who": "n",
+  "key": "It is midnight. The loudspeakers crackle, and an old man says his own name first.",
+  "text": "Je půlnoc. V ampliónech zapraská a ozve se starý muž. Nejdřív řekne svoje vlastní jméno.",
+  "mood": "tale",
+  "say": "Je půlnoc. V ampliónech zapraská a ozve se starý muž. Nejdřív řekne svoje vlastní jméno."
+ },
+ {
+  "who": "n",
+  "key": "In the square forty mouths open and say it with him. They have known the words for ten years.",
+  "text": "Čtyřicet lidí na návsi to říká s ním. Ta slova znají už deset let.",
+  "mood": "grave",
+  "say": "Čtyřicet lidí na návsi to říká s ním. Ta slova znají už deset let."
+ },
+ {
+  "who": "n",
+  "key": "The red thread reaches the last signature and stops. Then somebody, very carefully, begins to wind it back.",
+  "text": "Červená nit dojde k poslednímu podpisu a zastaví se. Pak ji někdo začne opatrně namotávat zpátky.",
+  "mood": "tale",
+  "say": "Červená nit dojde k poslednímu podpisu a zastaví se. Pak ji někdo začne opatrně namotávat zpátky."
+ },
+ {
+  "who": "n",
+  "key": "Far away, a night dispatcher takes off his headphones. There is a car in the yard, and steps on the stairs. He puts on his good coat and unlocks the door for them.",
+  "text": "Daleko odtud si noční dispečer sundá sluchátka. Na dvoře zastavilo auto a po schodech někdo jde. Vezme si sváteční kabát a odemkne jim.",
+  "mood": "warm",
+  "say": "Daleko odtud si noční dispečer sundá sluchátka. Na dvoře zastavilo auto a po schodech někdo jde. Vezme si sváteční kabát a odemkne jim."
+ },
+ {
+  "who": "n",
+  "key": "On the road out of the village stand three old vans, one behind the other. Somebody has brushed the snow off the windscreens.",
+  "text": "U silnice za vesnicí stojí za sebou tři staré dodávky. Někdo jim z předních skel ometl sníh.",
+  "mood": "warm",
+  "say": "U silnice za vesnicí stojí za sebou tři staré dodávky. Někdo jim z předních skel ometl sníh."
+ },
+ {
+  "who": "n",
+  "key": "A year later, on New Year's Eve, the phone does not ring. You stay up anyway. At midnight you knock on the pipe, three times. And somewhere in the building, somebody knocks back.",
+  "text": "Za rok na Silvestra telefon nezazvoní. Stejně nejdeš spát. O půlnoci třikrát zaklepeš na trubku. A někde v domě ti někdo zaklepe zpátky.",
+  "mood": "warm",
+  "say": "Za rok na Silvestra telefon nezazvoní. Stejně nejdeš spát. O půlnoci třikrát zaklepeš na trubku. A někde v domě ti někdo zaklepe zpátky."
+ },
+ {
+  "who": "n",
+  "key": "NAME",
+  "text": "Anežka Vránová. Třetího března 1959. Číslo popisné sedmnáct.",
+  "mood": "grave",
+  "say": "Anežka Vránová. Třetího března, roku devatenáct set padesát devět. Číslo popisné sedmnáct."
+ },
+ {
+  "who": "n",
+  "key": "For everyone who was asked, and said no one was there.",
+  "text": "Pro všechny, kterých se ptali a kteří řekli, že tam nikdo není.",
+  "mood": "grave",
+  "say": "Pro všechny, kterých se ptali a kteří řekli, že tam nikdo není."
+ }
+]

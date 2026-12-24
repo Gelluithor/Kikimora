@@ -26,7 +26,7 @@ JAK NAHRÁVAT
 02-kolar-intro-2.mp3
   Kdo:     KOLÁŘ
   Nálada:  nesvůj, nejistě
-  Text:    Od poledne se ochladilo o pětadvacet stupňů. Půlka republiky je bez proudu. Ale s Hluchovem je to... jiné.
+  Text:    Od oběda se ochladilo o pětadvacet stupňů. Půlka republiky je bez proudu. Ale s Hluchovem je to... jiné.
 
 03-kolar-intro-3.mp3
   Kdo:     KOLÁŘ
@@ -86,7 +86,7 @@ JAK NAHRÁVAT
 11-kolar-phone1-3.mp3
   Kdo:     KOLÁŘ
   Nálada:  vystrašeně
-  Text:    Kdo to byl? Kdo vám to volal? Tu ústřednu přece zrušili v sedmdesátém roce.
+  Text:    Kdo to byl? Kdo vám to volal? Tu ústřednu přece zrušili už v sedmdesátém.
 
 12-kolar-phone1-4.mp3
   Kdo:     KOLÁŘ
@@ -133,7 +133,7 @@ JAK NAHRÁVAT
 18-kolar-house-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  šeptem
-  Text:    Sedmnáctka. Jděte úvozem za kapličku. Tam kolovrat neuslyšíte. Ani ji, až půjde k vám.
+  Text:    Sedmnáctka. Běžte úvozem za kapličku. Tam kolovrat neuslyšíte. Ani ji, až půjde k vám.
 
 19-kolar-house-2.mp3
   Kdo:     KOLÁŘ
@@ -146,7 +146,7 @@ JAK NAHRÁVAT
 20-kolar-wheel-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  šeptem
-  Text:    Už se točí, viďte? Slyším ho i přes vysílačku.
+  Text:    Už se točí, že ano? Slyším ho i přes vysílačku.
 
 21-kolar-wheel-2.mp3
   Kdo:     KOLÁŘ
@@ -234,7 +234,7 @@ JAK NAHRÁVAT
 34-kolar-midnight-1.mp3
   Kdo:     KOLÁŘ
   Nálada:  naléhavě, rychle
-  Text:    Ves je zase po tmě. Všechen proud si stáhla do fabriky. Jděte do trafostanice a ručně odpojte přívod pro Linex. Pak půjde zapnout zesilovač.
+  Text:    Zase je všude tma. Všechnu elektřinu stáhla do fabriky. Běžte do trafostanice a ručně odpojte přívod pro Linex. Pak půjde zapnout zesilovač.
 
 35-kolar-midnight-2.mp3
   Kdo:     KOLÁŘ
@@ -348,7 +348,7 @@ Vypravěč pod závěrečným obrazem.
 51-vypravec-konec-name-2.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  klidně, jako vyprávění
-  Text:    V Hluchově se místo ní z ampliónů ozve jméno.
+  Text:    V Hluchově se místo ní ozve z ampliónů jméno.
 
 52-vypravec-konec-name-3.mp3
   Kdo:     VYPRAVĚČ

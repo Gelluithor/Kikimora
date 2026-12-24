@@ -1,5 +1,5 @@
-// Makes the voices with ZONOS3-Mini (weights Apache 2.0, code MIT), running on this machine at 127.0.0.1:1919. Finished takes are skipped.
-// node tools/dub.mjs <folder> cs|en [takes] ; then tools/dubtest.mjs picks the takes, tools/dubpack.mjs packs them
+// Older way, kept for the list of lines (tools/lines.mjs uses its moods); the present voices are made in tools/voice. Makes the voices with ZONOS3-Mini (weights Apache 2.0, code MIT), running on this machine at 127.0.0.1:1919. Finished takes are skipped.
+// node tools/dub.mjs <folder> cs|en [takes]
 // Every line carries its own mood: an old man who has lied for ten years does not say everything in one tone.
 import fs from 'node:fs'; import crypto from 'node:crypto'; import path from 'node:path'; import { TALK, SPEECH, ENDINGS } from '../src/story/text.js'; const ROOT = path.resolve(process.argv[2]), lang = process.argv[3], TAKES = +process.argv[4] || 2, L = lang === 'cs' ? 2 : 1, out = `${ROOT}/takes-${lang}`; fs.mkdirSync(out, { recursive: true });
 const V = { wolfgang: 'default_ec650ef042ed1f14', rupert: 'default_3765f0d1140c05c0', liesel: 'default_09d206a5b067ae71', imogen: 'default_b78b28baf5c31a1d' };

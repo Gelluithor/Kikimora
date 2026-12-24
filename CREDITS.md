@@ -1,6 +1,6 @@
 # Credits
 
-**Voices**: English: [ZONOS3-Mini](https://github.com/Zyphra) by Zyphra (weights Apache 2.0, code MIT). Czech: [Pocket TTS](https://huggingface.co/kyutai/pocket-tts) by Kyutai with the [Czech model](https://huggingface.co/vvolhejn/pocket-tts-czech) by V. Volhejn (CC BY 4.0), derived from ParCzech4Speech by ÚFAL, Charles University (CC BY 4.0); edited (cut, levelled, radio effect); the colour of the voices comes from ZONOS3-Mini. Computer made; no person was recorded.
+**Voices**: the characters were designed, and English was spoken, with [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) by OpenBMB (Apache 2.0). Czech is spoken by the same characters with [MOSS-TTS-Local-Transformer-v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5) by OpenMOSS (Apache 2.0). Both allow commercial use. Made on our own computer, chosen from several takes, cut and levelled; the game adds the radio, the telephone and the loudspeakers. Computer made: the voices were invented from a written description, no person was recorded or imitated.
 
 **Music**: written for this game, played on samples of [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) by Versilian Studios (CC0).
 

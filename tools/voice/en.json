@@ -1,0 +1,499 @@
+[
+ {
+  "who": "k",
+  "key": "Dispatch to crew. Do you hear me? ... Good. You are the only car I could get up there.",
+  "text": "Dispatch to crew. Do you hear me? ... Good. You are the only car I could get up there.",
+  "mood": "work",
+  "say": "Dispatch to crew. Do you hear me? ... Good. You are the only car I could get up there."
+ },
+ {
+  "who": "k",
+  "key": "It has dropped twenty-five degrees since noon. Half the country is going dark. But Hluchov is... particular.",
+  "text": "It has dropped twenty-five degrees since noon. Half the country is going dark. But Hluchov is... particular.",
+  "mood": "uneasy",
+  "say": "It has dropped twenty-five degrees since noon. Half the country is going dark. But Hloohov is... particular."
+ },
+ {
+  "who": "k",
+  "key": "The work order is on the crates by the van. Take the pliers from the back. And do not let that torch run down, it is a dynamo: you crank it.",
+  "text": "The work order is on the crates by the van. Take the pliers from the back. And do not let that torch run down, it is a dynamo: you crank it.",
+  "mood": "work",
+  "say": "The work order is on the crates by the van. Take the pliers from the back. And do not let that torch run down, it is a dynamo: you crank it."
+ },
+ {
+  "who": "k",
+  "key": "The road is chained? That is... from before. Cut it. I will answer for it.",
+  "text": "The road is chained? That is... from before. Cut it. I will answer for it.",
+  "mood": "uneasy",
+  "say": "The road is chained? That is... from before. Cut it. I will answer for it."
+ },
+ {
+  "who": "k",
+  "key": "You will see the square. Left of the linden is the fire station. There is a stove. Light it, or the cold will do the work for anyone else who wants to.",
+  "text": "You will see the square. Left of the linden is the fire station. There is a stove. Light it, or the cold will do the work for anyone else who wants to.",
+  "mood": "work",
+  "say": "You will see the square. Left of the linden is the fire station. There is a stove. Light it, or the cold will do the work for anyone else who wants to."
+ },
+ {
+  "who": "k",
+  "key": "And... if somebody knocks, do not go to look. Pipes. Old pipes.",
+  "text": "And... if somebody knocks, do not go to look. Pipes. Old pipes.",
+  "mood": "afraid",
+  "say": "And... if somebody knocks, do not go to look. Pipes. Old pipes."
+ },
+ {
+  "who": "k",
+  "key": "I see you on the board. Lights in Hluchov. After... well. After a long time.",
+  "text": "I see you on the board. Lights in Hluchov. After... well. After a long time.",
+  "mood": "awe",
+  "say": "I see you on the board. Lights in Hloohov. After... well. After a long time."
+ },
+ {
+  "who": "k",
+  "key": "It is New Year's Eve, they will all be at the pub. Go in, tell the chairman to sign your sheet, and you can go home.",
+  "text": "It is New Year's Eve, they will all be at the pub. Go in, tell the chairman to sign your sheet, and you can go home.",
+  "mood": "work",
+  "say": "It is New Year's Eve, they will all be at the pub. Go in, tell the chairman to sign your sheet, and you can go home."
+ },
+ {
+  "who": "k",
+  "key": "Nobody? Forty-one places and nobody. ... How many places did you say?",
+  "text": "Nobody? Forty-one places and nobody. ... How many places did you say?",
+  "mood": "afraid",
+  "say": "Nobody? Forty-one places and nobody. ... How many places did you say?"
+ },
+ {
+  "who": "k",
+  "key": "Look for the chairman. His key opens the committee building, there is a telephone line out. Mine is only a radio.",
+  "text": "Look for the chairman. His key opens the committee building, there is a telephone line out. Mine is only a radio.",
+  "mood": "uneasy",
+  "say": "Look for the chairman. His key opens the committee building, there is a telephone line out. Mine is only a radio."
+ },
+ {
+  "who": "k",
+  "key": "Who was that? Who rang you? That exchange was taken out in seventy.",
+  "text": "Who was that? Who rang you? That exchange was taken out in seventy.",
+  "mood": "afraid",
+  "say": "Who was that? Who rang you? That exchange was taken out in seventy."
+ },
+ {
+  "who": "k",
+  "key": "Go to the committee. Go now, please.",
+  "text": "Go to the committee. Go now, please.",
+  "mood": "urgent",
+  "say": "Go to the committee. Go now, please."
+ },
+ {
+  "who": "k",
+  "key": "You opened the safe. Then you have read it. ... I would rather you had not read the last line.",
+  "text": "You opened the safe. Then you have read it. ... I would rather you had not read the last line.",
+  "mood": "guilt",
+  "say": "You opened the safe. Then you have read it. ... I would rather you had not read the last line."
+ },
+ {
+  "who": "k",
+  "key": "Hush. Listen. Do you hear a wheel? Stay where you are as long as you hear it.",
+  "text": "Hush. Listen. Do you hear a wheel? Stay where you are as long as you hear it.",
+  "mood": "hush",
+  "say": "Hush. Listen. Do you hear a wheel? Stay where you are as long as you hear it."
+ },
+ {
+  "who": "k",
+  "key": "I had a boy in that school. He sat by the door. He never asked me anything either.",
+  "text": "I had a boy in that school. He sat by the door. He never asked me anything either.",
+  "mood": "sad",
+  "say": "I had a boy in that school. He sat by the door. He never asked me anything either."
+ },
+ {
+  "who": "k",
+  "key": "You found... Do not say it on this frequency. Please. Not yet.",
+  "text": "You found... Do not say it on this frequency. Please. Not yet.",
+  "mood": "afraid",
+  "say": "You found... Do not say it on this frequency. Please. Not yet."
+ },
+ {
+  "who": "k",
+  "key": "There was a projector in the second classroom. She took the pictures, the teacher. All of them.",
+  "text": "There was a projector in the second classroom. She took the pictures, the teacher. All of them.",
+  "mood": "sad",
+  "say": "There was a projector in the second classroom. She took the pictures, the teacher. All of them."
+ },
+ {
+  "who": "k",
+  "key": "Seventeen. Up the lane, past the chapel. In there she does not spin. You will not hear her coming.",
+  "text": "Seventeen. Up the lane, past the chapel. In there she does not spin. You will not hear her coming.",
+  "mood": "hush",
+  "say": "Seventeen. Up the lane, past the chapel. In there she does not spin. You will not hear her coming."
+ },
+ {
+  "who": "k",
+  "key": "How do I know. ... I have had a lot of nights to think about it.",
+  "text": "How do I know. ... I have had a lot of nights to think about it.",
+  "mood": "guilt",
+  "say": "How do I know. ... I have had a lot of nights to think about it."
+ },
+ {
+  "who": "k",
+  "key": "It is turning, isn't it. I can hear it through your set.",
+  "text": "It is turning, isn't it. I can hear it through your set.",
+  "mood": "hush",
+  "say": "It is turning, isn't it. I can hear it through your set."
+ },
+ {
+  "who": "k",
+  "key": "She hears it too. She is leaving. Go to the shed.",
+  "text": "She hears it too. She is leaving. Go to the shed.",
+  "mood": "hush",
+  "say": "She hears it too. She is leaving. Go to the shed."
+ },
+ {
+  "who": "k",
+  "key": "Linex runs by itself. No workers, no orders, no thread on the books. It has fulfilled the plan ten years running.",
+  "text": "Linex runs by itself. No workers, no orders, no thread on the books. It has fulfilled the plan ten years running.",
+  "mood": "uneasy",
+  "say": "Linnex runs by itself. No workers, no orders, no thread on the books. It has fulfilled the plan ten years running."
+ },
+ {
+  "who": "k",
+  "key": "The machines will cover your steps. When you switch them off, they will not.",
+  "text": "The machines will cover your steps. When you switch them off, they will not.",
+  "mood": "uneasy",
+  "say": "The machines will cover your steps. When you switch them off, they will not."
+ },
+ {
+  "who": "k",
+  "key": "That is the lift down to the dryers. I have never told a crew to go down there. They all went on their own.",
+  "text": "That is the lift down to the dryers. I have never told a crew to go down there. They all went on their own.",
+  "mood": "guilt",
+  "say": "That is the lift down to the dryers. I have never told a crew to go down there. They all went on their own."
+ },
+ {
+  "who": "k",
+  "key": "Yes. There were others.",
+  "text": "Yes. There were others.",
+  "mood": "guilt",
+  "say": "Yes. There were others."
+ },
+ {
+  "who": "k",
+  "key": "I hear it. I always hear it. Pipes, I used to say. Air in the ducts.",
+  "text": "I hear it. I always hear it. Pipes, I used to say. Air in the ducts.",
+  "mood": "broken",
+  "say": "I hear it. I always hear it. Pipes, I used to say. Air in the ducts."
+ },
+ {
+  "who": "k",
+  "key": "Knock back. Nobody ever knocked back.",
+  "text": "Knock back. Nobody ever knocked back.",
+  "mood": "sad",
+  "say": "Knock back. Nobody ever knocked back."
+ },
+ {
+  "who": "k",
+  "key": "What is in there?",
+  "text": "What is in there?",
+  "mood": "afraid",
+  "say": "What is in there?"
+ },
+ {
+  "who": "k",
+  "key": "Boots. ... Yes. She would have taken her boots off. She was well brought up.",
+  "text": "Boots. ... Yes. She would have taken her boots off. She was well brought up.",
+  "mood": "broken",
+  "say": "Boots. ... Yes. She would have taken her boots off. She was well brought up."
+ },
+ {
+  "who": "k",
+  "key": "I locked it. The director gave the order and I turned the key and I heard her, and he asked me, is there someone, and I said no.",
+  "text": "I locked it. The director gave the order and I turned the key and I heard her, and he asked me, is there someone, and I said no.",
+  "mood": "broken",
+  "say": "I locked it. The director gave the order and I turned the key and I heard her, and he asked me, is there someone, and I said no."
+ },
+ {
+  "who": "k",
+  "key": "There is no work order. There never was. I type one every year.",
+  "text": "There is no work order. There never was. I type one every year.",
+  "mood": "guilt",
+  "say": "There is no work order. There never was. I type one every year."
+ },
+ {
+  "who": "k",
+  "key": "My locker, forty-one, by the culvert. Take the key. Then run, because now she knows that you know.",
+  "text": "My locker, forty-one, by the culvert. Take the key. Then run, because now she knows that you know.",
+  "mood": "urgent",
+  "say": "My locker, forty-one, by the culvert. Take the key. Then run, because now she knows that you know."
+ },
+ {
+  "who": "k",
+  "key": "That is the retting pond. They soaked the flax in it. Go from lantern to lantern. Do not run on the ice, and do not stand together.",
+  "text": "That is the retting pond. They soaked the flax in it. Go from lantern to lantern. Do not run on the ice, and do not stand together.",
+  "mood": "uneasy",
+  "say": "That is the retting pond. They soaked the flax in it. Go from lantern to lantern. Do not run on the ice, and do not stand together."
+ },
+ {
+  "who": "k",
+  "key": "The village has gone dark again. She has pulled it all to the mill. Cut the Linex feeder at the transformer, by hand. Then the amplifier will have power.",
+  "text": "The village has gone dark again. She has pulled it all to the mill. Cut the Linex feeder at the transformer, by hand. Then the amplifier will have power.",
+  "mood": "urgent",
+  "say": "The village has gone dark again. She has pulled it all to the mill. Cut the Linnex feeder at the transformer, by hand. Then the amplifier will have power."
+ },
+ {
+  "who": "k",
+  "key": "They will be standing in the square. The forty. They looked away once. Do not you do it.",
+  "text": "They will be standing in the square. The forty. They looked away once. Do not you do it.",
+  "mood": "afraid",
+  "say": "They will be standing in the square. The forty. They looked away once. Do not you do it."
+ },
+ {
+  "who": "k",
+  "key": "It stopped. Ten years, and it stopped. ... Go to the broadcasting room. Quickly.",
+  "text": "It stopped. Ten years, and it stopped. ... Go to the broadcasting room. Quickly.",
+  "mood": "urgent",
+  "say": "It stopped. Ten years, and it stopped. ... Go to the broadcasting room. Quickly."
+ },
+ {
+  "who": "k",
+  "key": "The valves need to warm up. Forty seconds. Watch the door. If you look at them they cannot come in.",
+  "text": "The valves need to warm up. Forty seconds. Watch the door. If you look at them they cannot come in.",
+  "mood": "urgent",
+  "say": "The valves need to warm up. Forty seconds. Watch the door. If you look at them they cannot come in."
+ },
+ {
+  "who": "t",
+  "key": "Good evening. Your van has been pulled out of the snow. The engine is running.",
+  "text": "Good evening. Your van has been pulled out of the snow. The engine is running.",
+  "mood": "cold",
+  "say": "Good evening. Your van has been pulled out of the snow. The engine is running."
+ },
+ {
+  "who": "t",
+  "key": "There is a form on the desk. It is a very short form.",
+  "text": "There is a form on the desk. It is a very short form.",
+  "mood": "cold",
+  "say": "There is a form on the desk. It is a very short form."
+ },
+ {
+  "who": "t",
+  "key": "Or you may read out a name that is in no register, to a village that is on no map. As you wish. It is your new year.",
+  "text": "Or you may read out a name that is in no register, to a village that is on no map. As you wish. It is your new year.",
+  "mood": "cold",
+  "say": "Or you may read out a name that is in no register, to a village that is on no map. As you wish. It is your new year."
+ },
+ {
+  "who": "k",
+  "key": "You found their notebooks. Jirka. The one who rang the works. The one who covered his ears. ... I typed those orders. I never asked what became of them.",
+  "text": "You found their notebooks. Jirka. The one who rang the works. The one who covered his ears. ... I typed those orders. I never asked what became of them.",
+  "mood": "guilt",
+  "say": "You found their notebooks. Yirka. The one who rang the works. The one who covered his ears. ... I typed those orders. I never asked what became of them."
+ },
+ {
+  "who": "k",
+  "key": "There is one signature she has not crossed out. Put your radio to the microphone. ... Let me say it myself.",
+  "text": "There is one signature she has not crossed out. Put your radio to the microphone. ... Let me say it myself.",
+  "mood": "firm",
+  "say": "There is one signature she has not crossed out. Put your radio to the microphone. ... Let me say it myself."
+ },
+ {
+  "who": "k",
+  "key": "Good, you have fire. There is a time clock by every stove in that village. Punch in. If something happens, that is where I will start looking for you.",
+  "text": "Good, you have fire. There is a time clock by every stove in that village. Punch in. If something happens, that is where I will start looking for you.",
+  "mood": "work",
+  "say": "Good, you have fire. There is a time clock by every stove in that village. Punch in. If something happens, that is where I will start looking for you."
+ },
+ {
+  "who": "k",
+  "key": "The transformer stands behind the pub, down the lane by the shop. You will need three fuses. There used to be one in the telephone box. Do not ask me why.",
+  "text": "The transformer stands behind the pub, down the lane by the shop. You will need three fuses. There used to be one in the telephone box. Do not ask me why.",
+  "mood": "uneasy",
+  "say": "The transformer stands behind the pub, down the lane by the shop. You will need three fuses. There used to be one in the telephone box. Do not ask me why."
+ },
+ {
+  "who": "k",
+  "key": "Smoke from number seventeen. If anyone were alive to see it, they would shut their curtains.",
+  "text": "Smoke from number seventeen. If anyone were alive to see it, they would shut their curtains.",
+  "mood": "sad",
+  "say": "Smoke from number seventeen. If anyone were alive to see it, they would shut their curtains."
+ },
+ {
+  "who": "k",
+  "key": "This is Jan Kolář. Foreman, shift C.",
+  "text": "This is Jan Kolář. Foreman, shift C.",
+  "mood": "firm",
+  "say": "This is Jan Kolář. Foreman, Shift C."
+ },
+ {
+  "who": "k",
+  "key": "On New Year's Eve of sixty-eight I locked dryer number three. There was a child inside. I heard her knocking.",
+  "text": "On New Year's Eve of sixty-eight I locked dryer number three. There was a child inside. I heard her knocking.",
+  "mood": "guilt",
+  "say": "On New Year's Eve of sixty-eight I locked dryer number three. There was a child inside. I heard her knocking."
+ },
+ {
+  "who": "k",
+  "key": "They asked me if anyone was there. I said no. And then I signed it.",
+  "text": "They asked me if anyone was there. I said no. And then I signed it.",
+  "mood": "guilt",
+  "say": "They asked me if anyone was there. I said no. And then I signed it."
+ },
+ {
+  "who": "k",
+  "key": "Her name was Anežka Vránová. She was nine years old. There was someone there.",
+  "text": "Her name was Anežka Vránová. She was nine years old. There was someone there.",
+  "mood": "broken",
+  "say": "Her name was Anežka Vránová. She was nine years old. There was someone there."
+ },
+ {
+  "who": "n",
+  "key": "It is midnight. All over the country people are standing by cold radiators with a glass in their hand, and the radio plays the anthem.",
+  "text": "It is midnight. All over the country people are standing by cold radiators with a glass in their hand, and the radio plays the anthem.",
+  "mood": "tale",
+  "say": "It is midnight. All over the country people are standing by cold radiators with a glass in their hand, and the radio plays the anthem."
+ },
+ {
+  "who": "n",
+  "key": "In Hluchov the loudspeakers say a name instead.",
+  "text": "In Hluchov the loudspeakers say a name instead.",
+  "mood": "tale",
+  "say": "In Hloohov the loudspeakers say a name instead."
+ },
+ {
+  "who": "n",
+  "key": "Anežka Vránová. Born on the third of March 1959. House number seventeen.",
+  "text": "Anežka Vránová. Born on the third of March 1959. House number seventeen.",
+  "mood": "grave",
+  "say": "Anežka Vránová. Born on the third of March nineteen fifty-nine. House number seventeen."
+ },
+ {
+  "who": "n",
+  "key": "In the square forty figures turn round, one after another, and for the first time in ten years look in the right direction.",
+  "text": "In the square forty figures turn round, one after another, and for the first time in ten years look in the right direction.",
+  "mood": "grave",
+  "say": "In the square forty figures turn round, one after another, and for the first time in ten years look in the right direction."
+ },
+ {
+  "who": "n",
+  "key": "Somebody stops spinning.",
+  "text": "Somebody stops spinning.",
+  "mood": "warm",
+  "say": "Somebody stops spinning."
+ },
+ {
+  "who": "n",
+  "key": "In the morning the plough finds you by the linden. The driver says there has never been a village here. You give him the name. You make him write it down.",
+  "text": "In the morning the plough finds you by the linden. The driver says there has never been a village here. You give him the name. You make him write it down.",
+  "mood": "warm",
+  "say": "In the morning the plough finds you by the linden. The driver says there has never been a village here. You give him the name. You make him write it down."
+ },
+ {
+  "who": "n",
+  "key": "You hand him twelve leaflets, folded in three. He reads one. He looks at the road for a while. Then he puts it inside his coat, on the left side.",
+  "text": "You hand him twelve leaflets, folded in three. He reads one. He looks at the road for a while. Then he puts it inside his coat, on the left side.",
+  "mood": "warm",
+  "say": "You hand him twelve leaflets, folded in three. He reads one. He looks at the road for a while. Then he puts it inside his coat, on the left side."
+ },
+ {
+  "who": "n",
+  "key": "He carries it there for almost eleven years. In November 1989 he pins it to the linden, and for the first time nobody tears it down.",
+  "text": "He carries it there for almost eleven years. In November 1989 he pins it to the linden, and for the first time nobody tears it down.",
+  "mood": "warm",
+  "say": "He carries it there for almost eleven years. In November nineteen eighty-nine he pins it to the linden, and for the first time nobody tears it down."
+ },
+ {
+  "who": "n",
+  "key": "It is a very short form.",
+  "text": "It is a very short form.",
+  "mood": "tale",
+  "say": "It is a very short form."
+ },
+ {
+  "who": "n",
+  "key": "The van is warm. The road has been ploughed. Nobody asks you anything, and you notice how pleasant that is.",
+  "text": "The van is warm. The road has been ploughed. Nobody asks you anything, and you notice how pleasant that is.",
+  "mood": "tale",
+  "say": "The van is warm. The road has been ploughed. Nobody asks you anything, and you notice how pleasant that is."
+ },
+ {
+  "who": "n",
+  "key": "In January you are given a better job. In spring, a flat.",
+  "text": "In January you are given a better job. In spring, a flat.",
+  "mood": "tale",
+  "say": "In January you are given a better job. In spring, a flat."
+ },
+ {
+  "who": "n",
+  "key": "Sometimes at night there is a noise in the pipes. Three short, and a pause.",
+  "text": "Sometimes at night there is a noise in the pipes. Three short, and a pause.",
+  "mood": "grave",
+  "say": "Sometimes at night there is a noise in the pipes. Three short, and a pause."
+ },
+ {
+  "who": "n",
+  "key": "Air in the ducts, you say, to nobody.",
+  "text": "Air in the ducts, you say, to nobody.",
+  "mood": "grave",
+  "say": "Air in the ducts, you say, to nobody."
+ },
+ {
+  "who": "n",
+  "key": "31 December 1979. The phone rings. An old man needs a crew for Hluchov. Behind the cold stove, somebody begins to spin.",
+  "text": "31 December 1979. The phone rings. An old man needs a crew for Hluchov. Behind the cold stove, somebody begins to spin.",
+  "mood": "grave",
+  "say": "The thirty-first of December, nineteen seventy-nine. The phone rings. An old man needs a crew for Hloohov. Behind the cold stove, somebody begins to spin."
+ },
+ {
+  "who": "n",
+  "key": "It is midnight. The loudspeakers crackle, and an old man says his own name first.",
+  "text": "It is midnight. The loudspeakers crackle, and an old man says his own name first.",
+  "mood": "tale",
+  "say": "It is midnight. The loudspeakers crackle, and an old man says his own name first."
+ },
+ {
+  "who": "n",
+  "key": "In the square forty mouths open and say it with him. They have known the words for ten years.",
+  "text": "In the square forty mouths open and say it with him. They have known the words for ten years.",
+  "mood": "grave",
+  "say": "In the square forty mouths open and say it with him. They have known the words for ten years."
+ },
+ {
+  "who": "n",
+  "key": "The red thread reaches the last signature and stops. Then somebody, very carefully, begins to wind it back.",
+  "text": "The red thread reaches the last signature and stops. Then somebody, very carefully, begins to wind it back.",
+  "mood": "tale",
+  "say": "The red thread reaches the last signature and stops. Then somebody, very carefully, begins to wind it back."
+ },
+ {
+  "who": "n",
+  "key": "Far away, a night dispatcher takes off his headphones. There is a car in the yard, and steps on the stairs. He puts on his good coat and unlocks the door for them.",
+  "text": "Far away, a night dispatcher takes off his headphones. There is a car in the yard, and steps on the stairs. He puts on his good coat and unlocks the door for them.",
+  "mood": "warm",
+  "say": "Far away, a night dispatcher takes off his headphones. There is a car in the yard, and steps on the stairs. He puts on his good coat and unlocks the door for them."
+ },
+ {
+  "who": "n",
+  "key": "On the road out of the village stand three old vans, one behind the other. Somebody has brushed the snow off the windscreens.",
+  "text": "On the road out of the village stand three old vans, one behind the other. Somebody has brushed the snow off the windscreens.",
+  "mood": "warm",
+  "say": "On the road out of the village stand three old vans, one behind the other. Somebody has brushed the snow off the windscreens."
+ },
+ {
+  "who": "n",
+  "key": "A year later, on New Year's Eve, the phone does not ring. You stay up anyway. At midnight you knock on the pipe, three times. And somewhere in the building, somebody knocks back.",
+  "text": "A year later, on New Year's Eve, the phone does not ring. You stay up anyway. At midnight you knock on the pipe, three times. And somewhere in the building, somebody knocks back.",
+  "mood": "warm",
+  "say": "A year later, on New Year's Eve, the phone does not ring. You stay up anyway. At midnight you knock on the pipe, three times. And somewhere in the building, somebody knocks back."
+ },
+ {
+  "who": "n",
+  "key": "NAME",
+  "text": "Anežka Vránová. The third of March 1959. House number seventeen.",
+  "mood": "grave",
+  "say": "Anežka Vránová. The third of March nineteen fifty-nine. House number seventeen."
+ },
+ {
+  "who": "n",
+  "key": "For everyone who was asked, and said no one was there.",
+  "text": "For everyone who was asked, and said no one was there.",
+  "mood": "grave",
+  "say": "For everyone who was asked, and said no one was there."
+ }
+]
