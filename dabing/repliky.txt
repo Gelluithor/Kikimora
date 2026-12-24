@@ -84,7 +84,7 @@ Jan Kolář, noční dispečer, kolem sedmdesáti. Unavený, laskavý, něco taj
     Takže jste otevřeli trezor. A četli jste to. ... Poslední podpis jste radši vidět neměli.
 
 14  (šeptem)
-    Ticho. Poslouchejte. Slyšíte ten kolovrat? Dokud ho slyšíte, nikam nechoďte.
+    Ticho. Poslouchejte. Slyšíte ten kolovrat? Dokud ho slyšíte, pospěšte si.
 
 --- Ve škole.
 
@@ -377,7 +377,7 @@ Jan Kolář, noční dispečer, kolem sedmdesáti. Unavený, laskavý, něco taj
     You opened the safe. Then you have read it. ... I would rather you had not read the last line.
 
 14  (šeptem)
-    Hush. Listen. Do you hear a wheel? Stay where you are as long as you hear it.
+    Hush. Listen. Do you hear a wheel? While you can still hear it, hurry.
 
 --- Ve škole.
 

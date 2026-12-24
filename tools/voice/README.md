@@ -19,3 +19,5 @@ Speech recognition only measures; it is not part of the game.
 
 All Czech lines are people's own recordings; the computer made Czech above is only a spare: `dabing/nahravky/`, with the times of the lines in the json beside it.
 `python live.py lines.json recording.wav live` cleans and cuts it (the wav is the mp3 decoded to 48 kHz); `picks.json` puts those files in place of the made ones, then steps 4 and 5 as above.
+
+Line 13 (Kolář, "Dokud ho slyšíte, pospěšte si.") is joined from two of his recordings: line 13 up to 6.42 s and the last words of line 35 (6.92 to 7.72 s), 0.06 s apart, at the same level.

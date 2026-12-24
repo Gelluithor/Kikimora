@@ -92,10 +92,10 @@
  },
  {
   "who": "k",
-  "key": "Hush. Listen. Do you hear a wheel? Stay where you are as long as you hear it.",
-  "text": "Ticho. Poslouchejte. Slyšíte ten kolovrat? Dokud ho slyšíte, nikam nechoďte.",
+  "key": "Hush. Listen. Do you hear a wheel? While you can still hear it, hurry.",
+  "text": "Ticho. Poslouchejte. Slyšíte ten kolovrat? Dokud ho slyšíte, pospěšte si.",
   "mood": "hush",
-  "say": "Ticho. Poslouchejte. Slyšíte ten kolovrat? Dokud ho slyšíte, nikam nechoďte."
+  "say": "Ticho. Poslouchejte. Slyšíte ten kolovrat? Dokud ho slyšíte, pospěšte si."
  },
  {
   "who": "k",

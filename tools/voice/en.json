@@ -92,10 +92,10 @@
  },
  {
   "who": "k",
-  "key": "Hush. Listen. Do you hear a wheel? Stay where you are as long as you hear it.",
-  "text": "Hush. Listen. Do you hear a wheel? Stay where you are as long as you hear it.",
+  "key": "Hush. Listen. Do you hear a wheel? While you can still hear it, hurry.",
+  "text": "Hush. Listen. Do you hear a wheel? While you can still hear it, hurry.",
   "mood": "hush",
-  "say": "Hush. Listen. Do you hear a wheel? Stay where you are as long as you hear it."
+  "say": "Hush. Listen. Do you hear a wheel? While you can still hear it, hurry."
  },
  {
   "who": "k",
