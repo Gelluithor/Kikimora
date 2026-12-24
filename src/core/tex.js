@@ -198,7 +198,7 @@ export const hasTex = n => cache.has(n);
 
 // ---- Czech signage. Lines auto-fit. Everything painted on set stays Czech whatever the UI language.
 export function sign(text, o = {}) {
-  const { w = 128, h = 64, bg = '#b5ad94', fg = '#1c1a17', border = fg, font = 'bold', face = 'Arial Narrow, Arial, sans-serif', pad = 6, seed = text, wear = .5, star = false } = o;
+  const { w = 128, h = 64, bg = '#b5ad94', fg = '#1c1a17', border = fg, font = 'bold', face = 'Arial Narrow, Arial, sans-serif', pad = 6, seed = text, wear = .5, star = false, dial = 0 } = o; // dial: the words stand this part of the width apart, a little higher, with room for a pointer below
   const name = 'sign:' + text + w + h + bg + fg + star;
   if (cache.has(name)) return name;
   const [c, x] = canvas(w, h), R = rng(seed);
@@ -209,7 +209,7 @@ export function sign(text, o = {}) {
   x.font = `${font} ${s}px ${face}`; const mw = Math.max(...lines.map(l => x.measureText(l).width)); const avail = w - pad * 2 - (star ? h * .7 : 0);
   if (mw > avail) { s *= avail / mw; x.font = `${font} ${s}px ${face}`; }
   const ox = star ? h * .35 : 0;
-  lines.forEach((l, i) => x.fillText(l, w / 2 + ox, h / 2 + (i - (lines.length - 1) / 2) * s * 1.12));
+  if (dial) { const q = text.split(' '); x.font = `${font} ${h * .56}px ${face}`; q.forEach((l, i) => x.fillText(l, w * (.5 + (i - (q.length - 1) / 2) * dial), h * .42)); } else lines.forEach((l, i) => x.fillText(l, w / 2 + ox, h / 2 + (i - (lines.length - 1) / 2) * s * 1.12));
   if (star) { x.save(); x.translate(h * .42, h / 2); x.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, r = i % 2 ? h * .11 : h * .28; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.fill(); x.restore(); }
   dirty(x, w, h, R, 14, 6, wear);
   for (let i = 0; i < 12 * wear; i++) { x.fillStyle = `rgba(70,40,20,${R() * .5})`; x.fillRect(R() * w, R() < .5 ? R() * 5 : h - R() * 6, 2 + R() * 5, 2 + R() * 4); }
