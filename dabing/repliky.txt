@@ -41,7 +41,7 @@ Jan Kolář, noční dispečer, kolem sedmdesáti. Unavený, laskavý, něco taj
 03  (věcně, pracovně)
     Příkaz k práci leží na bednách vedle dodávky. Vzadu si vezměte kombinačky. A hlídejte si baterku. Je na dynamo, musíte ji natáčet kličkou.
 
---- U zavřené brány s řetězem.
+--- Hráči uviděli řetěz přes cestu.
 
 04  (nesvůj, nejistě)
     Přes cestu je řetěz? Ten je tam... ještě z dřívějška. Přestřihněte ho, beru to na sebe.
@@ -99,7 +99,7 @@ Jan Kolář, noční dispečer, kolem sedmdesáti. Unavený, laskavý, něco taj
 17  (smutně, pomalu)
     Ve čtvrté třídě mají promítačku. Učitelka děti fotila. Všechny.
 
---- V domě číslo 17.
+--- Ve škole, hned po promítnutí diapozitivů. Kolář posílá hráče do domu číslo 17.
 
 18  (šeptem)
     Sedmnáctka. Běžte úvozem za kapličku. Tam kolovrat neuslyšíte. A ani ji, až půjde k vám.
@@ -161,7 +161,7 @@ Jan Kolář, noční dispečer, kolem sedmdesáti. Unavený, laskavý, něco taj
 33  (nesvůj, nejistě)
     To je starý rybník, máčel se v něm len. Jděte od lucerny k lucerně. Na ledě neběhejte a nechoďte těsně u sebe.
 
---- Blíží se půlnoc.
+--- Hráči vylezli od rybníka zpátky do vesnice a je tma. Blíží se půlnoc.
 
 34  (naléhavě, rychle)
     Zase je všude tma. Všechnu elektřinu stáhla do fabriky. Běžte do trafostanice a ručně odpojte přívod pro Linex. Pak půjde zapnout zesilovač.
@@ -334,7 +334,7 @@ Jan Kolář, noční dispečer, kolem sedmdesáti. Unavený, laskavý, něco taj
 03  (věcně, pracovně)
     The work order is on the crates by the van. Take the pliers from the back. And do not let that torch run down, it is a dynamo: you crank it.
 
---- U zavřené brány s řetězem.
+--- Hráči uviděli řetěz přes cestu.
 
 04  (nesvůj, nejistě)
     The road is chained? That is... from before. Cut it. I will answer for it.
@@ -392,7 +392,7 @@ Jan Kolář, noční dispečer, kolem sedmdesáti. Unavený, laskavý, něco taj
 17  (smutně, pomalu)
     There was a projector in the second classroom. She took the pictures, the teacher. All of them.
 
---- V domě číslo 17.
+--- Ve škole, hned po promítnutí diapozitivů. Kolář posílá hráče do domu číslo 17.
 
 18  (šeptem)
     Seventeen. Up the lane, past the chapel. In there she does not spin. You will not hear her coming.
@@ -454,7 +454,7 @@ Jan Kolář, noční dispečer, kolem sedmdesáti. Unavený, laskavý, něco taj
 33  (nesvůj, nejistě)
     That is the retting pond. They soaked the flax in it. Go from lantern to lantern. Do not run on the ice, and do not stand together.
 
---- Blíží se půlnoc.
+--- Hráči vylezli od rybníka zpátky do vesnice a je tma. Blíží se půlnoc.
 
 34  (naléhavě, rychle)
     The village has gone dark again. She has pulled it all to the mill. Cut the Linex feeder at the transformer, by hand. Then the amplifier will have power.

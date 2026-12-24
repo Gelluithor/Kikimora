@@ -2,7 +2,7 @@ import * as THREE from 'three/webgpu';
 import { abs, dot, float, normalize, normalView, positionView, sin, smoothstep, time, vec3, vec4 } from 'three/tsl';
 import { Builder, setLod } from '../world/kit.js';
 import { dynMat } from '../core/gfx.js';
-import { kikiParts, woundBody, woundArm, HELMET, avatarParts } from './bodies.js';
+import { kikiParts, woundBody, woundArm, over, sleeve, HELMET, avatarParts } from './bodies.js';
 import { clamp, angDiff, dist2, damp, lerp } from '../core/util.js';
 
 let gm = null; const ghostMat = () => { if (gm) return gm; const m = gm = new THREE.MeshBasicNodeMaterial(), rim = float(1).sub(abs(dot(normalize(normalView), normalize(positionView.negate())))); m.colorNode = vec4(vec3(1, .62, .22).mul(sin(time.mul(3.2)).mul(.18).add(.82)), smoothstep(.38, .92, rim).mul(.95).add(.06)); m.transparent = true; m.depthTest = m.depthWrite = false; m.fog = false; return m; };
@@ -44,7 +44,7 @@ export class KikiModel extends Rig {
 
 export class WitnessModel extends Rig {
   constructor(crew, v = 0) {
-    super({ body: { fn: b => { woundBody(b, crew ? 0 : v); if (crew) { HELMET(b); b.loft('metalY', [[.7, .262, .215], [.95, .262, .206], [1.1, .23, .186], [1.36, .285, .185], [1.45, .19, .145]], 10, { uv: [0, 0, 2, 2], skip: i => i === 4 || i === 5 }); } for (let i = 0; i < 4; i++) b.card('threads', Math.sin(i * 1.57) * .28, .1, Math.cos(i * 1.57) * .23, .34, 1.1, i * 1.57); } }, armA: { at: [.24, 1.37, .03], fn: b => woundArm(b, 1) }, armB: { at: [-.24, 1.37, .03], fn: b => woundArm(b, 0) } });
+    super({ body: { fn: b => { woundBody(b, crew ? 0 : v); if (crew) { HELMET(b); over(b, 'metalY', [[.7, .034], [1.08, .026], [1.45, .024]], { uv: [0, 0, 2, 2] }); over(b, 'linenW', [[.86, .042], [.92, .042]], { uv: [0, 0, 3, .3] }); } for (let i = 0; i < 4; i++) b.card('threads', Math.sin(i * 1.57) * (v ? .33 : .28), .1, Math.cos(i * 1.57) * (v ? .28 : .23), .34, 1.1, i * 1.57); } }, armA: { in: 'body', at: [.24, 1.37, .03], fn: b => woundArm(b, 1, sleeve(v, crew)) }, armB: { in: 'body', at: [-.24, 1.37, .03], fn: b => woundArm(b, 0, sleeve(v, crew)) } });
   }
   set(k) { this.p.armA.rotation.x = .9 - k * 1.1; this.p.armB.rotation.x = 1.1 - k * 1.2; this.p.body.rotation.x = k * .16; this.p.body.rotation.z = Math.sin(k * 40) * .05; }
 }
@@ -112,10 +112,11 @@ export class Director {
     let n = k.path[0]; while (n && dist2(n.x, n.z, k.x, k.z) < .3) { k.path.shift(); n = k.path[0]; } if (!n) { k.sp = 0; return true; }
     const d = dist2(n.x, n.z, k.x, k.z), st = Math.min(d, sp * dt), nx = k.x + (n.x - k.x) / d * st, nz = k.z + (n.z - k.z) / d * st;
     if (!(k.brave > 0) && this.safe(Z, nx, nz) && !this.safe(Z, k.x, k.z)) { k.sp = 0; k.barred = (k.barred || 0) + dt; return null; }
-    for (const D of Z.doors) if (!F[D.flag] && dist2(D.cx, D.cz, nx, nz) < 1.1) { if (k.dw !== D.flag) { k.dw = D.flag; k.dwT = this.g.diff === 2 ? .45 : .75; this.g.sfxAt(Z.id, 'locked', D.cx, D.cz, 1); } k.dwT -= dt; if (k.dwT > 0) { k.sp = 0; return false; } /* a shut door holds her for a moment */ k.dw = null; this.g.set(D.flag, 1); this.g.sfxAt(Z.id, 'door', D.cx, D.cz, 1); }
+    for (const D of Z.doors) if (!F[D.flag] && dist2(D.cx, D.cz, nx, nz) < 1.1 && !this.locked(D)) { if (k.dw !== D.flag) { k.dw = D.flag; k.dwT = this.g.diff === 2 ? .45 : .75; this.g.sfxAt(Z.id, 'locked', D.cx, D.cz, 1); } k.dwT -= dt; if (k.dwT > 0) { k.sp = 0; return false; } /* a shut door holds her for a moment */ k.dw = null; this.g.set(D.flag, 1); this.g.sfxAt(Z.id, 'door', D.cx, D.cz, 1); }
     k.yaw += angDiff(k.yaw, Math.atan2(n.x - k.x, n.z - k.z)) * Math.min(1, dt * 7); { const q = { x: nx, z: nz }; Z.collide(q, clamp(Math.min(Z.room(n.x, n.z), Z.room(k.x, k.z)) - .03, .28, .44), F); k.x = q.x; k.z = q.z; } /* her shoulders stay out of the plaster */ k.sp = sp; return dist2(tx, tz, k.x, k.z) < .7;
   }
-  pass(Z) { const F = this.g.f; return s => { if (s.door) { if (F[s.door]) return true; const D = Z.doors.find(d => d.flag === s.door); return !(D.need && !F['i:' + D.need]) && !(D.lockIf && D.lockIf(F)); } return !s.when || !s.when(F); }; }
+  locked(D) { const F = this.g.f; return !!(D.need && !F['i:' + D.need]) || !!(D.lockIf && D.lockIf(F)); } // what is locked for the players is locked for everybody
+  pass(Z) { const F = this.g.f; return s => { if (s.door) { if (F[s.door]) return true; const D = Z.doors.find(d => d.flag === s.door); return !this.locked(D); } return !s.when || !s.when(F); }; }
   kiki(dt, live) {
     const g = this.g, k = this.k, F = g.f, Z = g.zones[k.zone], C = Z.kiki, ps = live.filter(p => p.zone === k.zone), hard = g.diff - 1, rage = C.rage && C.rage(F); k.t -= dt; k.grace -= dt; if (k.follow) return;
     if (k.leave) { const s = Z.spawns[C.leave]; if (k.st !== KS.BACK) this.set(k, KS.BACK, 99); if (this.go(k, Z, s.x, s.z, 2.6, dt) === true) k.leave = 99; return; }
@@ -158,7 +159,7 @@ export class Director {
         for (const p of ps) { const d = dist2(p.x, p.z, w.x, w.z), lit = (p.torch && p.charge > 3) || Z.power(F) > .7 || Z.outdoor || d < 1.8; if (!p.hidden) { const a = Math.abs(angDiff(p.yaw + Math.PI, Math.atan2(w.x - p.x, w.z - p.z))); if (lit && d < (p.torch && p.charge > 3 ? 17 : 10) && a < .74 && Z.los(p.x, p.z, w.x, w.z, F, 1.45)) seen = true; if (dist2(p.x, p.z, w.d.x, w.d.z) < w.d.leash && d < td && !this.safe(Z, p.x, p.z)) { td = d; t = p; } } }
         w.seen = seen; if (seen || w.cd > 0) continue; const tx = t ? t.x : w.d.x, tz = t ? t.z : w.d.z; if (!t && dist2(w.x, w.z, tx, tz) < .6) { w.k = 0; continue; }
         w.pt -= dt; if (!w.path || w.pt < 0) { w.path = Z.path(w.x, w.z, tx, tz, this.pass(Z), 3500); w.pt = .8 + Math.random() * .5; } const n = w.path && w.path[0]; if (!n) continue; const d = dist2(n.x, n.z, w.x, w.z); if (d < .3) { w.path.shift(); continue; } const s = Math.min(d, (w.d.crew ? 1.15 : 2) * (1 + (g.diff - 1) * .2) * dt), q = { x: w.x + (n.x - w.x) / d * s, z: w.z + (n.z - w.z) / d * s }; Z.collide(q, clamp(Math.min(Z.room(n.x, n.z), Z.room(w.x, w.z)) - .03, .28, .36), F); const nx = q.x, nz = q.z;
-        if (this.safe(Z, nx, nz) || A.some(o => o !== w && o.on && dist2(o.x, o.z, nx, nz) < .62 && dist2(o.x, o.z, tx, tz) < dist2(w.x, w.z, tx, tz))) continue; for (const D of Z.doors) if (!F[D.flag] && dist2(D.cx, D.cz, nx, nz) < .8) { g.set(D.flag, 1); g.sfxAt(zid, 'creak', D.cx, D.cz, .8); }
+        if (this.safe(Z, nx, nz) || A.some(o => o !== w && o.on && dist2(o.x, o.z, nx, nz) < .62 && dist2(o.x, o.z, tx, tz) < dist2(w.x, w.z, tx, tz))) continue; for (const D of Z.doors) if (!F[D.flag] && dist2(D.cx, D.cz, nx, nz) < .8 && !this.locked(D)) { g.set(D.flag, 1); g.sfxAt(zid, 'creak', D.cx, D.cz, .8); }
         w.x = nx; w.z = nz; w.yaw = Math.atan2(tx - w.x, tz - w.z); w.k = t ? clamp(1.4 - td / 6, 0, 1) : 0; w.snd = (w.snd || 0) - dt; if (w.snd < 0) { w.snd = .8 + Math.random() * .5; g.sfxAt(zid, 'drag', w.x, w.z, .5); } if (t && td < .85) { g.grab(t, 'w'); w.cd = w.d.crew ? 16 : 10; w.path = null; }
       }
     }

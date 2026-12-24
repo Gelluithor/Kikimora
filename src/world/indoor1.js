@@ -108,7 +108,8 @@ export function cellar() {
   prop.sacks(z, 9.2, 4.9, HP, { n: 4, t: 'flax' }); prop.sacks(z, 17.1, 3.2, HP, { n: 6, t: 'flax' }); for (let i = 0; i < 5; i++) prop.webs(z, 9.6 + i * 1.7, .12 + (i % 2) * .1, 0, { w: 1.7, h: 2.3 }); prop.webs(z, 8.06, 4.2, HP, { w: 2.6, h: 2.3 });
   // the chairman holds the key
   z.dyn({ x: 13.4, y: 0, z: 1.1 }, b => figure(b, .1), () => { }); z.solid(13.4, 1.1, .6, .6, { h: 1.7 }); z.item('kMnv', 13.48, .945, 1.428, { mesh: hung, label: L('Unwind the key from its fingers', 'Vymotat klíč z prstů'), act: (g) => { g.sfx('powerdown', 13, 3); g.fx('scare', { k: 'dark' }); g.set('cellarDark'); } }); z.doc('witness', 13.4, 1.3, 1.5, { bare: true, label: L('Examine the figure', 'Prohlédnout postavu') });
-  z.witnesses.push({ x: 10.2, z: 1.2, ry: 0, leash: 40, when: F => F.pubIn && !F.phone1, wake: F => F['i:kMnv'] }, { x: 16.4, z: 1, ry: 0, leash: 40, when: F => F.pubIn && !F.phone1, wake: F => F['i:kMnv'] }, { x: 10.2, z: 12, ry: PI, leash: 40, when: F => F.pubIn && !F.phone1, wake: F => F['i:kMnv'] });
+  // three stand here, one of them comes alive when the light goes
+  for (const [x, y, ry, alive] of [[16.4, 1, 0, 1], [10.2, 1.2, 0, 0], [10.2, 12, PI, 0]]) z.witnesses.push({ x, z: y, ry, leash: 40, when: F => F.pubIn && !F.phone1, wake: F => alive && F['i:kMnv'] });
   for (const [x, y] of [[4, 3], [13, 3.4], [5, 7], [13, 7], [4, 10.6], [13, 10.6]]) prop.bulb(z, x, y, 2.4, { drop: .3, i: .85, r: 5.5 }); z.leaflet(5, 11.4, .12, 12.55); z.pick('tea4', 'tea', 6.72, 1.74, 8.37); z.pick('bl2', 'blade', 7.2, .03, 12.2);
   return z.finish();
 }

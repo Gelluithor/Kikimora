@@ -21,3 +21,6 @@ All Czech lines are people's own recordings; the computer made Czech above is on
 `python live.py lines.json recording.wav live` cleans and cuts it (the wav is the mp3 decoded to 48 kHz); `picks.json` puts those files in place of the made ones, then steps 4 and 5 as above.
 
 Line 13 (Kolář, "Dokud ho slyšíte, pospěšte si.") is joined from two of his recordings: line 13 up to 6.42 s and the last words of line 35 (6.92 to 7.72 s), 0.06 s apart, at the same level.
+
+The narrator and the telephone are cleaned by `python clean.py telefon-a-vypravec-cesky.json recording.wav live` instead of `live.py`: she is heard without any radio, so clicks and hiss between the words have to go completely.
+Line 62: the recording ends the word "Hluchova" after "Hluch". The rest is hers too: "o" from "Hluchově" (line 50) and "va" from "slova" (line 64), see `join` in the json.

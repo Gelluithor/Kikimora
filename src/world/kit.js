@@ -201,7 +201,7 @@ export class Zone {
     }, (o, F, dt) => { o.rotation.y = ry + move(o, F[flag] ? -1.5 * swing : 0, dt); });
     if (w > 1) this.dyn({ x: n ? d.x + pb : d.x, y: 0, z: n ? d.z : d.z + w - pb, ry }, b => { leaf(b, lv, -1); grip(b, -1); },
       (o, F, dt) => { o.rotation.y = ry + move(o, F[flag] ? 1.5 * swing : 0, dt); });
-    this.uses.push({ id: d.id, x: cx, y: 1.1, z: cz, r: 1.9, door: D, label: d.label, need: d.need, lockMsg: d.lockMsg, when: d.when, hold: d.hold, act: d.act });
+    this.uses.push({ id: d.id, x: cx, y: 1.1, z: cz, r: 1.9, door: D, label: d.label, need: d.need, lockMsg: d.lockMsg, lockIf: d.lockIf, when: d.when, hold: d.hold, act: d.act });
   }
   // height of the stairs under (x, z); everywhere else the floor is flat
   ground(x, z) { for (const r of this.ramps || []) if (x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1) return r.y0 + (r.y1 - r.y0) * (x - r.x0) / (r.x1 - r.x0); return 0; }
