@@ -39,7 +39,7 @@ Object.assign(Zone.prototype, {
       prop.wheel(this, wx, wz, n.ry + Math.PI); const g = this.dyn({ x: wx + s * .11, y: .84, z: wz + c * .11, ry: n.ry + Math.PI }, b => prop.wheelRim(b)); this.rims.push({ n, d: g }); this.solid(wx, wz, .55, .55, { h: 1 }); this.solid(n.x, n.z, .3, .3, { h: .45 }).pl = 1;
     }
   },
-  exit(id, x, z, label, to, o = {}) { this.use({ id, x, z, y: 1.1, r: 2.1, label, to, ...o }); },
+  exit(id, x, z, label, to, o = {}) { this.use({ id, x, z, y: 1.1, r: 3, wide: .8, label, to, ...o }); }, // wide: half the width of the way; it is hit anywhere from the floor to the lintel
   item(id, x, y, z, o = {}) { // unique story item
     const flag = 'i:' + id, when = o.when; this.dyn({ x, y, z, ry: o.ry || 0 }, o.mesh || meshFor(id), (m, F) => { m.visible = !F[flag] && (!when || when(F)); }, { glint: true, rest: !o.hang && !o.mesh });
     this.use({ id: 'get-' + id, x, y: y + .05, z, r: o.r || 2.1, label: o.label || L('Take: ' + ITEMS[id][0][0], 'Vzít: ' + ITEMS[id][0][1]), when: F => !F[flag] && (!when || when(F)), act: (g, w) => { g.item(id); if (o.act) o.act(g, w); } });

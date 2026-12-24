@@ -42,7 +42,7 @@ async function boot() {
   G = new Game(net, zones, view); wireNet(); addEventListener('resize', () => setRes(opt.res));
   ui.loading(tr('Lighting the stove', 'Zatápím'), .98); showBackdrop(); for (let k = 0; k < 3; k++) { frame(.016); await tick(); } await warmCast();
   ui.loaded(); renderer.setAnimationLoop(loop); setInterval(bgTick, 100); window.manaGameReady && window.manaGameReady(); mainMenu(); const code = getInitialRoomCode(); if (code) crewAsk(() => joinMenu(code, true));
-  if (DEV) Object.assign(window, { G, me, S, zones, audio, U, three, net, ui, mic, voice, opt, ESC, keys, Game, KS, V, frame, dev: devTools() });
+  if (DEV) Object.assign(window, { G, me, S, zones, audio, U, three, net, ui, mic, voice, opt, ESC, keys, Game, KS, V, frame, aim: findTarget, dev: devTools() });
 }
 // draw everybody once under the ground of the loading screen, so the first time she steps out of the fog the picture does not stop
 async function warmCast() {
@@ -292,10 +292,10 @@ function readPad(dt) {
 // ============================================================ looking at things
 const tmp = new THREE.Vector3(), fw = new THREE.Vector3(); let target = null;
 function findTarget() {
-  const Z = zones[me.zone], F = G.f; let best = null, bs = 1e9; camera.getWorldDirection(fw); const ey = S.eye; const test = (x, y, z, r, o, slack = 1) => { const dx = x - me.x, dy = y - ey, dz = z - me.z, d = Math.hypot(dx, dy, dz), h = Math.hypot(dx, dz); if (h > r) return; const c = (dx * fw.x + dy * fw.y + dz * fw.z) / (d || 1), a = Math.acos(clamp(c, -1, 1)), lim = Math.atan2(.42 * slack, d) + .08; if (a > lim && h > .55) return; const s = a / lim + d * .22 + (o.bias || 0); if (s >= bs) return; if (h > .7) { const t = 1 - .42 / h; if (!Z.los(me.x, me.z, me.x + dx * t, me.z + dz * t, F, 1.5)) return; } bs = s; best = o; };
+  const Z = zones[me.zone], F = G.f; let best = null, bs = 1e9; camera.getWorldDirection(fw); const ey = S.eye; const test = (x, y, z, r, o, slack = 1, wide = 0) => { const dx = x - me.x, dy = y - ey, dz = z - me.z, d = Math.hypot(dx, dy, dz), h = Math.hypot(dx, dz); if (h > r) return; const c = (dx * fw.x + dy * fw.y + dz * fw.z) / (d || 1), lim = Math.atan2(.42 * slack, d) + .08; let a = Math.acos(clamp(c, -1, 1)); if (wide) { const side = Math.abs(angDiff(Math.atan2(fw.x, fw.z), Math.atan2(dx, dz))), up = Math.asin(clamp(fw.y, -1, 1)); a = Math.hypot(Math.max(0, side - Math.asin(Math.min(.9, wide / (h || .01)))), Math.max(0, up - Math.atan2(2.4 - ey, h), Math.atan2(.1 - ey, h) - up)); } if (a > lim && h > .55) return; const s = a / lim + d * .22 + (o.bias || 0); if (s >= bs) return; if (h > .7) { const t = 1 - .42 / h; if (!Z.los(me.x, me.z, me.x + dx * t, me.z + dz * t, F, 1.5)) return; } bs = s; best = o; };
   if (me.hidden) return { kind: 'unhide', label: tr('Step out', 'Vylézt') };
   for (const p of G.players.values()) if (p.id !== me.id && p.zone === me.zone && p.down > 0) test(p.x, .9, p.z, 2.6, { kind: 'revive', p, hold: 3, key: 'r' + p.id, label: tr('Cut them free: ', 'Vyprostit: ') + p.name, bias: -2 }, 2);
-  for (const u of Z.uses) { const c = Game.check(u, F); if (c.no) continue; const big = u.to || u.door ? 1.7 : 1; let label = T(u.label); if (u.door && !u.act) label = F[u.door.flag] ? tr('Close', 'Zavřít') : label; test(u.x, u.y, u.z, u.r, { kind: 'use', u, c, key: Z.id + '/' + u.id, hold: c.tip ? 0 : u.hold, label, bias: u.door && F[u.door.flag] ? 1.2 : u.to ? .5 : u.door ? .3 : u.id[0] === 'l' && u.look ? .35 : 0 }, big); }
+  for (const u of Z.uses) { const c = Game.check(u, F); if (c.no) continue; const big = u.to || u.door ? 1.7 : 1; let label = T(u.label); if (u.door && !u.act) label = F[u.door.flag] ? tr('Close', 'Zavřít') : label; test(u.x, u.y, u.z, u.r, { kind: 'use', u, c, key: Z.id + '/' + u.id, hold: c.tip ? 0 : u.hold, label, bias: u.door && F[u.door.flag] ? 1.2 : u.to ? .9 : u.door ? .3 : u.id[0] === 'l' && u.look ? .35 : 0 }, big, u.wide); }
   for (const h of Z.hides) { const who = inside(h); test(h.x, 1.1, h.z, 1.9, { kind: 'hide', h, who, key: 'h' + h.x + h.z, label: who ? tr('Occupied: ', 'Obsazeno: ') + who.name : h.kind === 'locker' ? tr('Hide in the locker', 'Schovat se do skříňky') : tr('Hide in the wardrobe', 'Schovat se do skříně'), bias: .4 }, 1.6); }
   return best;
 }

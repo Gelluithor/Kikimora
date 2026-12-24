@@ -45,7 +45,7 @@ export function road() {
   z.solids.push({ x0: gx - 3, x1: gx + 3, z0: 11.9, z1: 12.1, h: .9, when: F => !F.chainCut });
   z.use({ id: 'chain', x: gx, y: .8, z: 12, r: 2.4, hold: 2.5, label: L('Cut the chain', 'Přestřihnout řetěz'), when: F => !F.chainCut, need: 'pliers', lockMsg: L('Chained. You need something that cuts.', 'Je to na řetěz. Chce to něco, co stříhá.'), act: g => { g.set('chainCut'); g.sfx('chain', gx, 12); g.say('chain'); } });
   z.b.board(sign('HLUCHOV', { w: 128, h: 48, bg: '#c4bda2' }), gx + 3.6, 1.3, 9.01, 1.5, .55, 0, { back: 'metal' }); z.b.box('metal', gx + 3.6, 0, 8.95, .07, 1.4, .07);
-  z.exit('toVillage', cx(3), 3, L('Walk into Hluchov', 'Vejít do Hluchova'), { zone: 'village', spawn: 'road' }, { r: 3.4, when: F => F.chainCut, surface: 'snow' });
+  z.exit('toVillage', cx(3), 3, L('Walk into Hluchov', 'Vejít do Hluchova'), { zone: 'village', spawn: 'road' }, { r: 4.6, wide: 2.2, when: F => F.chainCut, surface: 'snow' });
   z.trigger('t-intro', vx + 2, 124, 8, 8, g => g.say('intro'));
   z.trigger('t-hum', cx(88), 88, 9, 3, g => g.sfx('knock', cx(84) + 3.3, 84));
   z.trigger('t-glimpse', cx(40), 40, 9, 3, g => g.fx('glimpse', { zone: 'road', x: cx(18) + 1.5, z: 24.5, t: 2.6, far: 1 }));
@@ -107,7 +107,7 @@ export function village() {
   for (const [x, y, w, d] of [[55, .3, S, 1], [.3, 55, 1, S], [S - .3, 55, 1, S], [24, S - .3, 54, 1], [84, S - .3, 54, 1]]) z.solid(x, y, w, d, { h: 3 });
   z.solid(55, S - .3, 8, 1, { h: 1 });
   // doors
-  z.exit('road', 55, 107, L('Back to the van', 'Zpět k dodávce'), { zone: 'road', spawn: 'fromVillage' }, { r: 3, when: F => !F.power, surface: 'snow' });
+  z.exit('road', 55, 107, L('Back to the van', 'Zpět k dodávce'), { zone: 'road', spawn: 'fromVillage' }, { r: 4.2, wide: 2.2, when: F => !F.power, surface: 'snow' });
   z.exit('fire', 41.8, 69.8, L('HASIČSKÁ ZBROJNICE: enter fire station', 'Hasičská zbrojnice'), { zone: 'fire', spawn: 'in' });
   z.exit('pub', 70, 58, L('HOSTINEC: enter the pub', 'Hostinec U Lípy'), { zone: 'pub', spawn: 'in' }, { lockIf: F => !F.power && L('Dark, and locked from inside. No light, no New Year\'s Eve.', 'Tma a zamčeno zevnitř. Není proud, není Silvestr.') });
   z.exit('mnv', 39, 54, L('MNV: enter committee building', 'Místní národní výbor'), { zone: 'mnv', spawn: 'in' }, { need: 'kMnv', lockMsg: L('Locked. A brass plate: MNV.', 'Zamčeno. Mosazný štítek: MNV.') });
@@ -116,7 +116,7 @@ export function village() {
   z.use({ id: 'sealed', x: 95, y: 1.2, z: 22.5, hold: 3, label: L('Break the seal', 'Strhnout pečeť'), when: F => !F.seal, lockIf: F => !F.slides && L('A red seal of the District Committee over the lock. No reason to break it. Not yet.', 'Přes zámek rudá pečeť ONV. Není důvod ji trhat. Zatím.'), act: (g, w) => { g.set('seal'); g.doc('seal', w); g.sfx('chain', 95, 22); g.chapter(5); g.say('house'); } });
   z.dyn({ x: 95, y: 1, z: 22.06 }, b => b.card(sign('ZAPEČETĚNO\nONV ŠUMPERK', { w: 96, h: 64, bg: '#b8ae90', fg: '#8a1f1a' }), 0, 0, 0, .6, .4), (m, F) => { m.visible = !F.seal; });
   z.exit('house', 95, 22.5, L('Enter No. 17', 'Vejít do č. p. 17'), { zone: 'house', spawn: 'in' }, { when: F => F.seal });
-  z.exit('mill', 55, 14.6, L('LINEX: enter the mill', 'Vejít do Linexu'), { zone: 'mill', spawn: 'in' }, { r: 2.4, lockIf: F => (!F['i:pass'] && L('The gate hums under your palm. It wants a card, not a visitor.', 'Vrata pod dlaní bzučí. Chtějí píchačku, ne návštěvu.')) || (F.marshOut && L('The gate is wound shut, layer on layer.', 'Vrata jsou zamotaná, vrstva na vrstvě.')) });
+  z.exit('mill', 55, 14.6, L('LINEX: enter the mill', 'Vejít do Linexu'), { zone: 'mill', spawn: 'in' }, { r: 3.4, wide: 1.4, lockIf: F => (!F['i:pass'] && L('The gate hums under your palm. It wants a card, not a visitor.', 'Vrata pod dlaní bzučí. Chtějí píchačku, ne návštěvu.')) || (F.marshOut && L('The gate is wound shut, layer on layer.', 'Vrata jsou zamotaná, vrstva na vrstvě.')) });
   z.spawn('road', 55, 103, 0); z.spawn('fire', 43, 69.8, -HP); z.spawn('pub', 69, 58, HP); z.spawn('mnv', 40, 54, -HP); z.spawn('trafo', 92, 67.6, Math.PI); z.spawn('school', 30, 34.6, Math.PI); z.spawn('house', 95, 23.6, Math.PI); z.spawn('mill', 55, 16, Math.PI); z.spawn('marsh', 104, 84, HP);
   z.trigger('t-village', 55, 98, 12, 6, g => { g.say('village'); g.save(); });
   z.trigger('t-dog', 55, 78, 16, 3, g => g.fx('glimpse', { zone: 'village', x: 57, z: 63.5, t: 3.2, far: 1 }));
@@ -144,7 +144,7 @@ export function marsh() {
   // the dam at the far end: a slope of snow with timber steps, a lantern and a sign, so one can see where the way leads
   z.solid(25, 2, 14, 3.4, { h: 2 }); z.b.quad('snow', [17, 0, 4.1], [33, 0, 4.1], [33, 2.6, .4], [17, 2.6, .4], [0, 0, 6, 1.6], { su: 8, sv: 2 }); for (const k of [-1, 1]) z.b.quad('snow', k > 0 ? [33, 0, 4.1] : [17, 0, .4], k > 0 ? [33, 0, .4] : [17, 0, 4.1], [k > 0 ? 33 : 17, 2.6, .4], [k > 0 ? 33 : 17, 2.6, .4], [0, 0, 1.4, 1]); for (let i = 0; i < 9; i++) z.b.box('woodD', 25, i * .28, 3.95 - i * .4, 1.8, .16, .3); for (const k of [-1, 1]) { for (const [y, h] of [[4, 0], [2.3, 1.2], [.7, 2.35]]) z.b.box('woodD', 25 + k * 1.05, h, y, .08, 1, .08); z.b.limb('woodD', [25 + k * 1.05, .95, 4], [25 + k * 1.05, 3.3, .7], .035, .035, 5); }
   z.b.box('glow', 26.3, 1.05, 4.1, .16, .24, .16, { tint: [1, .7, .32], lit: 1.8, noao: true }); z.b.box('metalD', 26.3, 1.29, 4.1, .22, .05, .22); z.b.cyl('woodD', 26.3, 0, 4.1, .05, .05, 1.05, 5); z.lamp(26, 1.6, 4.9, [1, .62, .3], 1.7, 8.5, false); z.b.board(sign('HRÁZ →\nHLUCHOV', { w: 96, h: 48, bg: '#c4bda2' }), 23.2, 1.2, 4.35, 1, .5, 0, { back: 'metal' }); z.b.box('metal', 23.2, 0, 4.3, .06, 1.3, .06); z.b.card(sign('KANÁL Č. 3', { w: 96, h: 32 }), 25, 2.3, 109.28, 1, .33, Math.PI);
-  z.spawn('in', 25, 106.5, 0); z.exit('toVillage', 25, 5, L('Climb the dam to the village', 'Vylézt po hrázi do vsi'), { zone: 'village', spawn: 'marsh' }, { r: 3.2, surface: 'snow', act: g => { if (!g.f.marshOut) { g.set('marshOut'); g.chapter(8); g.say('midnight'); g.save(); } } });
+  z.spawn('in', 25, 106.5, 0); z.exit('toVillage', 25, 5, L('Climb the dam to the village', 'Vylézt po hrázi do vsi'), { zone: 'village', spawn: 'marsh' }, { r: 4.2, wide: 1.8, surface: 'snow', act: g => { if (!g.f.marshOut) { g.set('marshOut'); g.chapter(8); g.say('midnight'); g.save(); } } });
   z.trigger('t-marsh', 25, 104, 10, 6, g => { g.set('marshIn'); g.say('marsh'); g.save(); }); z.leaflet(10, 35.5, .1, 54.8);
   z.pick('tea9', 'tea', 25.6, .1, 97.3); z.kiki = { when: () => true, spin: [3, 5], lvl: 1, silent: true, lantern: 3.2 }; z.nests = [{ x: 25, z: 100 }, { x: 14, z: 60 }, { x: 36, z: 34 }]; z.steps([[25, 90], [30, 70], [28, 58], [20, 44], [22, 32], [26, 22]]);
   return z.finish();

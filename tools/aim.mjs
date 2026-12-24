@@ -1,0 +1,14 @@
+// How easy it is to hit the way out of a place, and whether it takes the word from the things beside it. node tools/aim.mjs
+import { launch, open } from './lib.mjs'; const b = await launch(), p = await open(b, 'dev');
+const r = await p.evaluate(() => {
+  three.renderer.setAnimationLoop(null); dev.start({}); G.dir.tick = () => { }; const cam = three.camera, out = { ways: {}, lost: [], things: 0 }; cam.rotation.order = 'YXZ';
+  const states = [{}, { power: 1, seal: 1, chainCut: 1 }, { power: 1, seal: 1, linexOff: 1, liftDown: 1, steam: 1, switches: 1, punch: 1, marshIn: 1, marshOut: 1, dryLight: 1, knocked: 1, dryerOpen: 1 }];
+  const look = (Z, x, z, tx, ty, tz, dy = 0, dp = 0) => { me.zone = Z.id; me.x = x; me.z = z; S.eye = 1.62; const dx = tx - x, dz = tz - z; cam.position.set(x, 1.62, z); cam.rotation.set(Math.atan2(ty - 1.62, Math.hypot(dx, dz)) + dp, Math.atan2(-dx, -dz) + dy, 0); cam.updateMatrixWorld(true); return aim(); };
+  const F0 = { ...G.f }; for (const Z of Object.values(zones)) for (const w of Z.uses.filter(u => u.to)) {
+    let hit = 0, all = 0, away = 0, back = 0; const spots = []; for (let a = 0; a < 16; a++) for (const d of [.7, 1.1, 1.6, 2.1, 2.7]) { const x = w.x + Math.cos(a * Math.PI / 8) * d, z = w.z + Math.sin(a * Math.PI / 8) * d, q = { x, z }; Z.collide(q, .3, G.f); if (Math.hypot(q.x - x, q.z - z) > .02 || !Z.los(x, z, w.x + (x - w.x) * .42 / d, w.z + (z - w.z) * .42 / d, G.f, 1.5)) continue; spots.push([x, z]); }
+    for (const s of states) { for (const k in G.f) delete G.f[k]; Object.assign(G.f, F0, s); if (Game.check(w, G.f).no) continue;
+      for (const [x, z] of spots) { for (const dy of [-.7, -.5, -.3, -.15, 0, .15, .3, .5, .7]) for (const dp of [-.5, -.25, 0, .25, .45]) { all++; const t = look(Z, x, z, w.x, 1.6, w.z, dy, dp); if (t && t.u === w) hit++; } back++; const t = look(Z, x, z, w.x, 1.6, w.z, Math.PI); if (t && t.u === w) away++; }
+      for (const u of [...Z.uses.filter(u => !u.to), ...Z.hides.map(h => ({ ...h, y: 1.1, r: 1.9, hide: 1, id: 'hide' }))]) if (Math.hypot(u.x - w.x, u.z - w.z) < 4.5 && (u.hide || !Game.check(u, G.f).no)) for (let a = 0; a < 16; a++) for (const d of [.7, 1.2, 1.7]) { const x = u.x + Math.cos(a * Math.PI / 8) * d, z = u.z + Math.sin(a * Math.PI / 8) * d, q = { x, z }; Z.collide(q, .3, G.f); if (Math.hypot(q.x - x, q.z - z) > .02) continue; out.things++; const t = look(Z, x, z, u.x, u.y, u.z); if (t && t.u === w) out.lost.push(`${Z.id}: ${u.id} -> ${w.id} from ${x.toFixed(1)},${z.toFixed(1)}`); } }
+    out.ways[Z.id + '/' + w.id] = [spots.length, Math.round(hit / all * 100) + ' %', 'backs turned ' + away + '/' + back]; }
+  return out; });
+console.log(Object.entries(r.ways).map(([k, v]) => k.padEnd(20) + v.join('  ')).join('\n')); console.log('things beside the ways looked at', r.things, 'taken over by the way', r.lost.length, '\n' + [...new Set(r.lost)].slice(0, 25).join('\n')); console.log(p.errs.join('\n')); await b.close();
