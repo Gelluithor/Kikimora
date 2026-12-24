@@ -123,10 +123,14 @@ export class Builder {
 // switch everything under a group between the near (0) and the far (1) level of detail
 export const setLod = (g, k) => g.traverse(o => { if (!o.isMesh || !o.geometry.userData.lod) return; const [a, n] = o.geometry.userData.lod[k]; o.geometry.setDrawRange(a, n); o.visible = n > 0; });
 
+// How dark the night is: what is left of the light that comes from nowhere (out of doors, in rooms), of the glow of the fog and of the lamps on the mains.
+// The torch has to be worth cranking; the only true light is the one somebody carries or switches on.
+export const NIGHT = { out: .43, room: .6, fog: .5, lamp: .85 };
 export class Zone {
   constructor(id, o = {}) {
     Object.assign(this, { id, outdoor: false, amb: [.05, .055, .07], fog: ['#07090d', 3, 26], power: 'power', size: [20, 20], surface: 'wood', reverb: .3, cold: 0, wheel: true }, o);
     this.b = new Builder(); this.solids = []; this.lamps = []; this.uses = []; this.dyns = []; this.doors = []; this.spawns = {}; this.walls = null; this.hides = []; this.stoves = []; this.sounds = [];
+    this.amb = this.amb.map(v => v * (this.outdoor ? NIGHT.out : NIGHT.room)); if (this.outdoor) this.fog = ['#' + [1, 3, 5].map(i => Math.round(parseInt(this.fog[0].slice(i, i + 2), 16) * NIGHT.fog).toString(16).padStart(2, '0')).join(''), ...this.fog.slice(1)];
     this.nests = []; this.patrol = []; this.witnesses = []; this.triggers = []; this.R = rng(id); this.group = null;
   }
   // ---- plan
@@ -224,7 +228,7 @@ export class Zone {
     const up = this.outdoor ? .72 + .28 * ny : .85 + .15 * ny; L[0] = this.amb[0] * up; L[1] = this.amb[1] * up; L[2] = this.amb[2] * up; L[3] = L[4] = L[5] = 0;
     for (const l of this.lamps) {
       const dx = l.x - x, dy = l.y - y, dz = l.z - z, d = Math.hypot(dx, dy, dz); if (d > l.r) continue;
-      const nd = (nx * dx + ny * dy + nz * dz) / (d || 1), k = l.i * (1 - (d / l.r) ** 2) ** 2 * (.22 + .78 * Math.max(0, nd)); if (k < .004) continue;
+      const nd = (nx * dx + ny * dy + nz * dz) / (d || 1), k = l.i * (l.pw && !this.outdoor ? NIGHT.lamp : 1) * (1 - (d / l.r) ** 2) ** 2 * (.22 + .78 * Math.max(0, nd)); if (k < .004) continue;
       if (this.blocked(x + nx * .08, z + nz * .08, l.x, l.z)) continue;
       const o = l.pw ? 3 : 0; L[o] += l.c[0] * k; L[o + 1] += l.c[1] * k; L[o + 2] += l.c[2] * k;
     }
