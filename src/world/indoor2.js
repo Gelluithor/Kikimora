@@ -48,7 +48,8 @@ export function school() {
   // gym
   for (const [x, y] of [[16, 13], [21, 13], [18.5, 16]]) prop.bulb(z, x, y, 4.4, { r: 8 }); z.b.box('woodL', 18.5, 0, 13.5, 1.6, .9, .5); z.b.box('linen', 18.5, .9, 13.5, 1.6, .2, .5); z.solid(18.5, 13.5, 1.6, .5, { h: 1.1 }); for (let i = 0; i < 9; i++) z.b.box('woodL', 14.24, .3 + i * .28, 17.9, 1.96, .05, .06); for (const k of [-1, 0, 1]) z.b.box('wood', 14.24 + k * .98, 0, 17.95, .07, 2.75, .1); prop.bench(z, 21.5, 17.4, 0, { w: 3 }); z.b.box('cloth', 16.5, .01, 15.4, 2, .1, 1.2); z.b.cyl('linen', 22, 2, 12, .16, .2, .9, 7, { bot: true }); z.b.limb('linen', [22, 2.9, 12], [22, 4.4, 12], .02, .02, 4); prop.poster(z, 18, 10.02, 0, 'SPARTAKIÁDA 1975', { w: 2.4, h: .7, bg: '#9c2a22', fg: '#efe5c8', y0: 2.5 });
   z.leaflet(7, 21.5, .48, 17.35); prop.shelf(z, 27.7, 14, -HP, { w: 3, t: 'planks' }); z.item('bulb', 26.2, .73, 17.2); prop.crate(z, 26.2, 17.2, 0, { s: .85 }); prop.barrel(z, 24.8, 17.4, { t: 'metalB' }); prop.sacks(z, 24.9, 10.8, 0); prop.bulb(z, 26, 13.5, 2.8, { i: .5 }); z.pick('fl5', 'flare', 24.9, .68, 10.8); prop.lockers(z, 27.7, 11.3, -HP, { n: 2, hide: 0 });
-  z.kiki = { when: F => F['doc:hook'] && !F.seal && !F.marshOut, spin: [20, 34], lvl: 1, first: 24 }; z.nests = [{ x: 16.5, z: 6 }, { x: 23, z: 16.6 }, { x: 1, z: 6 }]; z.steps([[2, 8.5], [10, 8.5], [18, 8.5], [26, 8.5], [18.5, 15], [4, 14.2], [4.4, 1.6], [13.3, 1.8], [21, 5]]);
+  // the hook wakes her; whoever walks past it wakes her with the next thing learned or taken here, nobody gets through the school without her
+  z.kiki = { when: F => (F['doc:hook'] || F['doc:seats'] || F.cubby || F['i:bulb'] || F.slides) && !F.seal && !F.marshOut, spin: [20, 34], lvl: 1, first: 24 }; z.nests = [{ x: 16.5, z: 6 }, { x: 23, z: 16.6 }, { x: 1, z: 6 }]; z.steps([[2, 8.5], [10, 8.5], [18, 8.5], [26, 8.5], [18.5, 15], [4, 14.2], [4.4, 1.6], [13.3, 1.8], [21, 5]]);
   return z.finish();
 }
 

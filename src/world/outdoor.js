@@ -123,7 +123,7 @@ export function village() {
   z.leaflet(1, 62.75, .06, 67.75); z.leaflet(2, 74.7, .1, 39.9);
   // ch8: the forty
   const r2 = rng('forty'); for (let i = 0; i < 26; i++) { const a = i / 26 * 6.28 + r2() * .1, d = 6.5 + (i % 3) * 3.1 + r2(); z.witnesses.push({ x: 55 + Math.cos(a) * d, z: 58 + Math.sin(a) * d, ry: r2() * 6, when: F => F.marshOut && F.linexOff && !F.ending, leash: 24 }); }
-  z.kiki = { when: F => (F.phone1 && !F.seal) || (F.marshOut && !F.ampOn), spin: [30, 55], lvl: 0 }; z.nests = [{ x: 36, z: 63.8 }, { x: 84, z: 60 }, { x: 60, z: 36 }, { x: 80, z: 91 }]; z.steps([[55, 90], [55, 72], [47, 60], [62, 52], [84, 70.5], [55, 40], [55, 24], [34, 36], [76, 42], [92, 68]]);
+  z.kiki = { when: F => ((F.phone1 || F.mnvIn) && !F.seal) || (F.marshOut && !F.ampOn), spin: [30, 55], lvl: 0 }; z.nests = [{ x: 36, z: 63.8 }, { x: 84, z: 60 }, { x: 60, z: 36 }, { x: 80, z: 91 }]; z.steps([[55, 90], [55, 72], [47, 60], [62, 52], [84, 70.5], [55, 40], [55, 24], [34, 36], [76, 42], [92, 68]]);
   z.sounds.push({ n: 'mill', x: 55, z: 10, vol: .5, ref: 9, when: F => !F.linexOff });
   return z.finish();
 }
