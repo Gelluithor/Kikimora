@@ -53,6 +53,7 @@ export class Builder {
       for (let i = 0; i < seg; i++) {
         const a = i / seg * 6.2832, b = (i + 1) / seg * 6.2832, A = [Math.sin(a), Math.cos(a)], B = [Math.sin(b), Math.cos(b)], k = o.uv || 1, ur = o.ur || 2;
         this.quad(t, [A[0] * r0, 0, A[1] * r0], [B[0] * r0, 0, B[1] * r0], [B[0] * r1, h, B[1] * r1], [A[0] * r1, h, A[1] * r1], [i / seg * ur, 0, (i + 1) / seg * ur, o.fitv ? 1 : h * k], o);
+        if (o.inner) { const w = .004, q = [r0 - w, r1 - w]; this.quad(o.inner, [B[0] * q[0], 0, B[1] * q[0]], [A[0] * q[0], 0, A[1] * q[0]], [A[0] * q[1], h, A[1] * q[1]], [B[0] * q[1], h, B[1] * q[1]], [0, 0, 1 / seg * ur, h * k], o); this.quad(o.inner, [A[0] * r1, h, A[1] * r1], [B[0] * r1, h, B[1] * r1], [B[0] * q[1], h, B[1] * q[1]], [A[0] * q[1], h, A[1] * q[1]], [0, 0, .1, .1], o); } // open vessels: the wall seen from inside, and its edge
         if (r1 > .001 && !o.open) this.quad(o.top || t, [A[0] * r1, h, A[1] * r1], [B[0] * r1, h, B[1] * r1], [0, h, 0], [0, h, 0], [0, 0, .5, .5], o);
         if (o.bot ?? (!o.open && !!(o.rx || o.rz))) this.quad(o.top || t, [B[0] * r0, 0, B[1] * r0], [A[0] * r0, 0, A[1] * r0], [0, 0, 0], [0, 0, 0], [0, 0, .5, .5], o);
       }
