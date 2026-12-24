@@ -14,3 +14,8 @@ In a work folder with these files, the environment (`mlx-audio`) and the measuri
 
 `cs.json` and `en.json` hold what is spoken (`say`), which may be spelled differently from the subtitle (`text`).
 Speech recognition only measures; it is not part of the game.
+
+## Recorded by a person
+
+The Czech phone voice (37 to 39) and the Czech narrator (49 to 70) are a person's own recording: `dabing/nahravky/`, with the times of the lines in the json beside it.
+`python live.py lines.json recording.wav live` cleans and cuts it (the wav is the mp3 decoded to 48 kHz); `picks.json` puts those files in place of the made ones, then steps 4 and 5 as above.

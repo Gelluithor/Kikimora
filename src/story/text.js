@@ -751,7 +751,7 @@ export const ENDINGS = {
     ['Anežka Vránová. Born on the third of March 1959. House number seventeen.', 'Anežka Vránová. Narozena třetího března 1959. Číslo popisné sedmnáct.'],
     ['In the square forty figures turn round, one after another, and for the first time in ten years look in the right direction.', 'Čtyřicet postav na návsi se jedna po druhé otočí. Poprvé po deseti letech se neodvracejí.'],
     ['Somebody stops spinning.', 'A kolovrat se zastaví.'],
-    ['In the morning the plough finds you by the linden. The driver says there has never been a village here. You give him the name. You make him write it down.', 'Ráno vás u lípy najde řidič pluhu. Tvrdí, že tady nikdy žádná vesnice nebyla. Řeknete mu to jméno. A počkáte, až si ho zapíše.'],
+    ['In the morning the plough finds you by the linden. The driver says there has never been a village here. You give him the name. You make him write it down.', 'Ráno vás u lípy najde řidič pluhu. Tvrdí, že tady žádná vesnice nebyla. Řeknete mu to jméno. A počkáte, až si ho zapíše.'],
   ],
   nameSecret: [['You hand him twelve leaflets, folded in three. He reads one. He looks at the road for a while. Then he puts it inside his coat, on the left side.', 'Podáte mu dvanáct letáků přeložených natřikrát. Jeden si přečte a chvíli se dívá na silnici. Pak si ho schová pod kabát, na levou stranu.'],
     ['He carries it there for almost eleven years. In November 1989 he pins it to the linden, and for the first time nobody tears it down.', 'Nosí ho tam skoro jedenáct let. V listopadu 1989 ho připíchne na lípu a poprvé ho nikdo nestrhne.']],
@@ -760,7 +760,7 @@ export const ENDINGS = {
     ['The van is warm. The road has been ploughed. Nobody asks you anything, and you notice how pleasant that is.', 'V dodávce je teplo a silnice je prohrnutá. Nikdo se tě na nic neptá. Překvapí tě, jak je to příjemné.'],
     ['In January you are given a better job. In spring, a flat.', 'V lednu dostaneš lepší místo. Na jaře byt.'],
     ['Sometimes at night there is a noise in the pipes. Three short, and a pause.', 'Někdy v noci se z trubek ozve klepání. Třikrát krátce, pak chvíli nic.'],
-    ['Air in the ducts, you say, to nobody.', '„To je jen vzduch v potrubí," řekneš, i když jsi doma sám.'],
+    ['Air in the ducts, you say, to nobody.', '„To je jen vzduch v potrubí," řekneš si, i když jsi doma sám.'],
     ['31 December 1979. The phone rings. An old man needs a crew for Hluchov. Behind the cold stove, somebody begins to spin.', '31. prosince 1979. Zvoní telefon. Nějaký starý pán shání četu do Hluchova. A za vyhaslými kamny se roztočí kolovrat.'],
   ],
   voice: [

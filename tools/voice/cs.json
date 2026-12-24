@@ -380,9 +380,9 @@
  {
   "who": "n",
   "key": "In the morning the plough finds you by the linden. The driver says there has never been a village here. You give him the name. You make him write it down.",
-  "text": "Ráno vás u lípy najde řidič pluhu. Tvrdí, že tady nikdy žádná vesnice nebyla. Řeknete mu to jméno. A počkáte, až si ho zapíše.",
+  "text": "Ráno vás u lípy najde řidič pluhu. Tvrdí, že tady žádná vesnice nebyla. Řeknete mu to jméno. A počkáte, až si ho zapíše.",
   "mood": "warm",
-  "say": "Ráno vás u lípy najde řidič pluhu. Tvrdí, že tady nikdy žádná vesnice nebyla. Řeknete mu to jméno. A počkáte, až si ho zapíše."
+  "say": "Ráno vás u lípy najde řidič pluhu. Tvrdí, že tady žádná vesnice nebyla. Řeknete mu to jméno. A počkáte, až si ho zapíše."
  },
  {
   "who": "n",
@@ -429,9 +429,9 @@
  {
   "who": "n",
   "key": "Air in the ducts, you say, to nobody.",
-  "text": "„To je jen vzduch v potrubí,\" řekneš, i když jsi doma sám.",
+  "text": "„To je jen vzduch v potrubí,\" řekneš si, i když jsi doma sám.",
   "mood": "grave",
-  "say": "„To je jen vzduch v potrubí,\" řekneš, i když jsi doma sám."
+  "say": "„To je jen vzduch v potrubí,\" řekneš si, i když jsi doma sám."
  },
  {
   "who": "n",

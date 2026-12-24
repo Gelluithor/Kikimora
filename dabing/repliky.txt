@@ -1,466 +1,607 @@
-﻿KIKIMORA: repliky k nadabování (čeština)
+﻿KIKIMORA: repliky k nadabování, česky i anglicky
 
-Replik: 71, dohromady zhruba 9 minut řeči.
+Replik je 71 v každém jazyce: Kolář 46, hlas v telefonu 3, vypravěčka 22.
+Číslo je u stejné repliky v obou jazycích stejné.
 
-POSTAVY
-  KOLÁŘ     Jan Kolář, dispečer, starší muž. Mluví z vysílačky a z telefonu.
-  TELEFON   cizí hlas v telefonu, muž, chladný a úřední.
-  VYPRAVĚČ  hlas v závěru hry. Teď ho mluví žena, může to být kdokoliv.
+JAK NA TO
+  1. Každá postava v každém jazyce je jedna dlouhá nahrávka. Nic nestříhej a nepojmenovávej po replikách.
+  2. Čti jen text, ne číslo ani náladu v závorce. Mezi replikami nech 2 až 3 vteřiny ticha.
+  3. Když se přeřekneš, počkej chvilku a řekni celou repliku znovu. Použije se poslední pokus.
+  4. Tři tečky v textu znamenají krátkou odmlku.
+  5. Nahrávej čistý hlas bez efektů. Vysílačku, telefon a rozhlas přidá hra sama.
 
-JAK NAHRÁVAT
-  - Každou repliku ulož jako samostatné mp3 a pojmenuj ji přesně podle seznamu.
-  - Tichá místnost, mikrofon asi 15 až 20 cm od pusy, bez hudby a bez efektů.
-  - Šum vysílačky a telefonu přidá hra sama, nahrávej čistý hlas.
-  - Nech asi půl vteřiny ticha na začátku i na konci.
-  - Text můžeš trochu upravit, aby se ti líp říkal. Napiš mi potom, co se změnilo, kvůli titulkům.
-  - Jméno Linex čti "lineks".
-  - Hotové soubory dej do jedné složky a pošli mi, kde je. Když něco chybí, zůstane tam zatím dnešní hlas.
+NAHRÁVÁNÍ
+  - Stačí telefon (Diktafon). Drž ho asi 20 cm od pusy a trochu stranou, ať do něj nefoukáš.
+  - Malý pokoj s kobercem, peřinou nebo závěsy. Vypni větrák, zavři okno, nenahrávej vedle ledničky.
+  - Mezi postavami klidně přestávka, ale jednu postavu nahraj celou na stejném místě a ve stejné vzdálenosti.
+  - Šeptané repliky šeptej blíž k telefonu, ne potichu z dálky.
+  - Formát je jedno (m4a, mp3, wav). Nepoužívej odstranění šumu ani jiné úpravy.
 
-==== Začátek hry. Vysílačka, dispečer volá četu v autě. ====
+VÝSLOVNOST
+  Linex = lineks.  V angličtině: Hluchov = Hlu-chov (ch jako v češtině), Anežka Vránová, Jan Kolář a Jirka se čtou normálně česky.
 
-01-kolar-intro-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  věcně, pracovně
-  Text:    Dispečink volá četu. Slyšíte mě? ... Výborně. Jste jediní, koho se mi tam nahoru povedlo dostat.
 
-02-kolar-intro-2.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  nesvůj, nejistě
-  Text:    Od oběda se ochladilo o pětadvacet stupňů. Půlka republiky je bez proudu. Ale s Hluchovem je to... jiné.
+============================================================
+ČÁST 1: ČESKY
+============================================================
 
-03-kolar-intro-3.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  věcně, pracovně
-  Text:    Příkaz k práci leží na bednách vedle dodávky. Vzadu si vezměte kombinačky. A hlídejte si baterku. Je na dynamo, musíte ji natáčet kličkou.
 
+######## KOLÁŘ ########
+Nahraj do souboru:  kolar-cesky   (46 replik, asi 6 min)
+Jan Kolář, noční dispečer, kolem sedmdesáti. Unavený, laskavý, něco tají. Nehraje divadlo, mluví skoro pro sebe.
 
-==== U zavřené brány s řetězem. ====
+--- Začátek hry. Vysílačka, dispečer volá četu v autě.
 
-04-kolar-chain-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  nesvůj, nejistě
-  Text:    Přes cestu je řetěz? Ten je tam... ještě z dřívějška. Přestřihněte ho, beru to na sebe.
+01  (věcně, pracovně)
+    Dispečink volá četu. Slyšíte mě? ... Výborně. Jste jediní, koho se mi tam nahoru povedlo dostat.
 
+02  (nesvůj, nejistě)
+    Od oběda se ochladilo o pětadvacet stupňů. Půlka republiky je bez proudu. Ale s Hluchovem je to... jiné.
 
-==== Hráči došli do vesnice. ====
+03  (věcně, pracovně)
+    Příkaz k práci leží na bednách vedle dodávky. Vzadu si vezměte kombinačky. A hlídejte si baterku. Je na dynamo, musíte ji natáčet kličkou.
 
-05-kolar-village-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  věcně, pracovně
-  Text:    Za chvíli uvidíte náves. Vlevo od lípy je hasičárna a v ní kamna. Hned si zatopte, nebo tam umrznete.
+--- U zavřené brány s řetězem.
 
-06-kolar-village-2.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  vystrašeně
-  Text:    A... kdybyste slyšeli klepání, nechoďte za ním. To jsou jen trubky. Staré trubky.
+04  (nesvůj, nejistě)
+    Přes cestu je řetěz? Ten je tam... ještě z dřívějška. Přestřihněte ho, beru to na sebe.
 
+--- Hráči došli do vesnice.
 
-==== Zapnuli proud v trafostanici. ====
+05  (věcně, pracovně)
+    Za chvíli uvidíte náves. Vlevo od lípy je hasičárna a v ní kamna. Hned si zatopte, nebo tam umrznete.
 
-07-kolar-power-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  s úžasem
-  Text:    Vidím to na panelu. V Hluchově se svítí. Po... po hodně dlouhé době.
+06  (vystrašeně)
+    A... kdybyste slyšeli klepání, nechoďte za ním. To jsou jen trubky. Staré trubky.
 
-08-kolar-power-2.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  věcně, pracovně
-  Text:    Je Silvestr, všichni budou v hospodě. Nechte si od předsedy podepsat výkaz a můžete domů.
+--- Zapnuli proud v trafostanici.
 
+07  (s úžasem)
+    Vidím to na panelu. V Hluchově se svítí. Po... po hodně dlouhé době.
 
-==== Hospoda je prázdná. ====
+08  (věcně, pracovně)
+    Je Silvestr, všichni budou v hospodě. Nechte si od předsedy podepsat výkaz a můžete domů.
 
-09-kolar-pubEmpty-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  vystrašeně
-  Text:    Nikdo tam není? Prostřeno pro jedenačtyřicet lidí a nikde nikdo? ... Kolik jste říkali, že je tam míst?
+--- Hospoda je prázdná.
 
-10-kolar-pubEmpty-2.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  nesvůj, nejistě
-  Text:    Najděte předsedu. Má klíč od národního výboru a tam je telefon ven. Já tu mám jenom vysílačku.
+09  (vystrašeně)
+    Nikdo tam není? Prostřeno pro jedenačtyřicet lidí a nikde nikdo? ... Kolik jste říkali, že je tam míst?
 
+10  (nesvůj, nejistě)
+    Najděte předsedu. Má klíč od národního výboru a tam je telefon ven. Já tu mám jenom vysílačku.
 
-==== Zazvonil telefon a ozvalo se jen klepání. Kolář to slyšel přes vysílačku. ====
+--- Zazvonil telefon a ozvalo se jen klepání. Kolář to slyšel přes vysílačku.
 
-11-kolar-phone1-3.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  vystrašeně
-  Text:    Kdo to byl? Kdo vám to volal? Tu ústřednu přece zrušili už v sedmdesátém.
+11  (vystrašeně)
+    Kdo to byl? Kdo vám to volal? Tu ústřednu přece zrušili už v sedmdesátém.
 
-12-kolar-phone1-4.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  naléhavě, rychle
-  Text:    Jděte na národní výbor. Prosím vás, hned.
+12  (naléhavě, rychle)
+    Jděte na národní výbor. Prosím vás, hned.
 
+--- Otevřeli trezor na národním výboru.
 
-==== Otevřeli trezor na národním výboru. ====
+13  (provinile, těžko se mu mluví)
+    Takže jste otevřeli trezor. A četli jste to. ... Poslední podpis jste radši vidět neměli.
 
-13-kolar-safe-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  provinile, těžko se mu mluví
-  Text:    Takže jste otevřeli trezor. A četli jste to. ... Poslední podpis jste radši vidět neměli.
+14  (šeptem)
+    Ticho. Poslouchejte. Slyšíte ten kolovrat? Dokud ho slyšíte, nikam nechoďte.
 
-14-kolar-safe-2.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  šeptem
-  Text:    Ticho. Poslouchejte. Slyšíte ten kolovrat? Dokud ho slyšíte, nikam nechoďte.
+--- Ve škole.
 
+15  (smutně, pomalu)
+    Do té školy chodil můj kluk. Seděl u dveří. Ani on se mě nikdy na nic nezeptal.
 
-==== Ve škole. ====
+--- Našli první část jména.
 
-15-kolar-school-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  smutně, pomalu
-  Text:    Do té školy chodil můj kluk. Seděl u dveří. Ani on se mě nikdy na nic nezeptal.
+16  (vystrašeně)
+    Vy jste našli... Neříkejte to do vysílačky. Prosím. Ještě ne.
 
+17  (smutně, pomalu)
+    Ve čtvrté třídě mají promítačku. Učitelka děti fotila. Všechny.
 
-==== Našli první část jména. ====
+--- V domě číslo 17.
 
-16-kolar-name1-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  vystrašeně
-  Text:    Vy jste našli... Neříkejte to do vysílačky. Prosím. Ještě ne.
+18  (šeptem)
+    Sedmnáctka. Běžte úvozem za kapličku. Tam kolovrat neuslyšíte. Ani ji, až půjde k vám.
 
-17-kolar-name1-2.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  smutně, pomalu
-  Text:    Ve čtvrté třídě mají promítačku. Učitelka děti fotila. Všechny.
+19  (provinile, těžko se mu mluví)
+    Jak to vím? ... Měl jsem spoustu nocí na to, abych o tom přemýšlel.
 
+--- Slyší kolovrat.
 
-==== V domě číslo 17. ====
+20  (šeptem)
+    Už se točí, že ano? Slyším ho i přes vysílačku.
 
-18-kolar-house-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  šeptem
-  Text:    Sedmnáctka. Běžte úvozem za kapličku. Tam kolovrat neuslyšíte. Ani ji, až půjde k vám.
+21  (šeptem)
+    Ona ho slyší taky. Už odchází. Běžte do kůlny.
 
-19-kolar-house-2.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  provinile, těžko se mu mluví
-  Text:    Jak to vím? ... Měl jsem spoustu nocí na to, abych o tom přemýšlel.
+--- Příchod do továrny Linex.
 
+22  (nesvůj, nejistě)
+    Linex běží sám. Nejsou tam dělníci ani zakázky a v účtech není jediná nit. A stejně už deset let plní plán.
 
-==== Slyší kolovrat. ====
+23  (nesvůj, nejistě)
+    Přes hluk strojů vaše kroky neuslyší. Jakmile je vypnete, uslyší všechno.
 
-20-kolar-wheel-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  šeptem
-  Text:    Už se točí, že ano? Slyším ho i přes vysílačku.
+--- U výtahu do sušáren.
 
-21-kolar-wheel-2.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  šeptem
-  Text:    Ona ho slyší taky. Už odchází. Běžte do kůlny.
+24  (provinile, těžko se mu mluví)
+    Tím výtahem se jede dolů k sušárnám. Já tam nikdy nikoho neposlal. Každá četa tam šla sama od sebe.
 
+25  (provinile, těžko se mu mluví)
+    Ano. Nejste první.
 
-==== Příchod do továrny Linex. ====
+--- Klepání.
 
-22-kolar-mill-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  nesvůj, nejistě
-  Text:    Linex běží sám. Nejsou tam dělníci ani zakázky a v účtech není jediná nit. A stejně už deset let plní plán.
+26  (zlomeně)
+    Slyším to. Slyším to pořád. Vždycky jsem říkal, že jsou to trubky. Že je to vzduch v potrubí.
 
-23-kolar-mill-2.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  nesvůj, nejistě
-  Text:    Přes hluk strojů vaše kroky neuslyší. Jakmile je vypnete, uslyší všechno.
+27  (smutně, pomalu)
+    Zaklepejte jí zpátky. To ještě nikdo neudělal.
 
+--- Kolář se přiznává.
 
-==== U výtahu do sušáren. ====
+28  (vystrašeně)
+    Co je uvnitř?
 
-24-kolar-lift-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  provinile, těžko se mu mluví
-  Text:    Tím výtahem se jede dolů k sušárnám. Já tam nikdy nikoho neposlal. Každá četa tam šla sama od sebe.
+29  (zlomeně)
+    Botičky. ... Ano. Ta by se zula. Byla to slušně vychovaná holka.
 
-25-kolar-lift-2.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  provinile, těžko se mu mluví
-  Text:    Ano. Nejste první.
+30  (zlomeně)
+    Zamkl jsem to já. Ředitel to nařídil a já otočil klíčem. Slyšel jsem ji. Zeptal se mě, jestli tam někdo je, a já řekl, že ne.
 
+31  (provinile, těžko se mu mluví)
+    Žádný příkaz k práci neexistuje. Nikdy neexistoval. Píšu ho sám, každý rok znovu.
 
-==== Klepání. ====
+32  (naléhavě, rychle)
+    U kanálu je moje skříňka, číslo jedenačtyřicet. Vezměte si z ní klíč. A pak utíkejte. Teď už ví, že to víte.
 
-26-kolar-knock-2.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  zlomeně
-  Text:    Slyším to. Slyším to pořád. Vždycky jsem říkal, že jsou to trubky. Že je to vzduch v potrubí.
+--- V močálu.
 
-27-kolar-knock-3.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  smutně, pomalu
-  Text:    Zaklepejte jí zpátky. To ještě nikdo neudělal.
+33  (nesvůj, nejistě)
+    To je starý rybník, máčel se v něm len. Jděte od lucerny k lucerně. Na ledě neběhejte a nechoďte těsně u sebe.
 
+--- Blíží se půlnoc.
 
-==== Kolář se přiznává. ====
+34  (naléhavě, rychle)
+    Zase je všude tma. Všechnu elektřinu stáhla do fabriky. Běžte do trafostanice a ručně odpojte přívod pro Linex. Pak půjde zapnout zesilovač.
 
-28-kolar-confess-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  vystrašeně
-  Text:    Co je uvnitř?
+35  (vystrašeně)
+    Na návsi budou stát lidé. Těch čtyřicet. Tenkrát se odvrátili. Vy se dívejte.
 
-29-kolar-confess-2.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  zlomeně
-  Text:    Botičky. ... Ano. Ta by se zula. Byla to slušně vychovaná holka.
+--- Linex je vypnutý.
 
-30-kolar-confess-3.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  zlomeně
-  Text:    Zamkl jsem to já. Ředitel to nařídil a já otočil klíčem. Slyšel jsem ji. Zeptal se mě, jestli tam někdo je, a já řekl, že ne.
+36  (naléhavě, rychle)
+    Je ticho. Po deseti letech je konečně ticho. ... A teď do rozhlasové ústředny. Pospěšte si.
 
-31-kolar-confess-4.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  provinile, těžko se mu mluví
-  Text:    Žádný příkaz k práci neexistuje. Nikdy neexistoval. Píšu ho sám, každý rok znovu.
+--- Zesilovač v rozhlase se nahřívá.
 
-32-kolar-confess-5.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  naléhavě, rychle
-  Text:    U kanálu je moje skříňka, číslo jedenačtyřicet. Vezměte si z ní klíč. A pak utíkejte. Teď už ví, že to víte.
+37  (naléhavě, rychle)
+    Elektronky se musejí nahřát, trvá to čtyřicet vteřin. Hlídejte dveře. Dokud se na ně díváte, dovnitř nemůžou.
 
+--- Kolář mluví o předchozích četách.
 
-==== V močálu. ====
+41  (provinile, těžko se mu mluví)
+    Našli jste jejich zápisky. Jirkovy. Toho, co volal na závod. I toho, co si zacpával uši. ... Ty příkazy jsem jim psal já. A nikdy jsem se nezeptal, co se s nimi stalo.
 
-33-kolar-marsh-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  nesvůj, nejistě
-  Text:    To je starý rybník, máčel se v něm len. Jděte od lucerny k lucerně. Na ledě neběhejte a nechoďte těsně u sebe.
+42  (pevně, rozhodně)
+    Zbývá jeden podpis, který ještě nepřeškrtla. Můj. Přiložte vysílačku k mikrofonu. ... Řeknu to sám.
 
+--- Rada: ohřát se u kamen.
 
-==== Blíží se půlnoc. ====
+43  (věcně, pracovně)
+    Dobře, máte oheň. U každých kamen v té vsi visí píchačky. Píchněte si. Kdyby se něco stalo, tam vás začnu hledat.
 
-34-kolar-midnight-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  naléhavě, rychle
-  Text:    Zase je všude tma. Všechnu elektřinu stáhla do fabriky. Běžte do trafostanice a ručně odpojte přívod pro Linex. Pak půjde zapnout zesilovač.
+--- Klíč od trafostanice.
 
-35-kolar-midnight-2.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  vystrašeně
-  Text:    Na návsi budou stát lidé. Těch čtyřicet. Tenkrát se odvrátili. Vy se dívejte.
+44  (nesvůj, nejistě)
+    Trafo stojí za hospodou, uličkou kolem Jednoty. Budete potřebovat tři pojistky. Jedna bývala v telefonní budce. Neptejte se proč.
 
+--- U kamen v domě.
 
-==== Linex je vypnutý. ====
+45  (smutně, pomalu)
+    Kouř ze sedmnáctky. Kdyby to měl kdo vidět, zatáhl by záclony.
 
-36-kolar-linexOff-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  naléhavě, rychle
-  Text:    Je ticho. Po deseti letech je konečně ticho. ... A teď do rozhlasové ústředny. Pospěšte si.
+--- ROZHLAS. Třetí konec: Kolářovo přiznání z vysílačky jde do rozhlasu po celé vesnici.
 
+46  (pevně, rozhodně)
+    Tady Jan Kolář. Mistr ze směny C.
 
-==== Zesilovač v rozhlase se nahřívá. ====
+47  (provinile, těžko se mu mluví)
+    Na Silvestra osmašedesát jsem zamkl sušárnu číslo tři. Uvnitř bylo dítě. Slyšel jsem, jak klepe.
 
-37-kolar-amp-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  naléhavě, rychle
-  Text:    Elektronky se musejí nahřát, trvá to čtyřicet vteřin. Hlídejte dveře. Dokud se na ně díváte, dovnitř nemůžou.
+48  (provinile, těžko se mu mluví)
+    Zeptali se mě, jestli tam někdo je. Řekl jsem, že ne. A potom jsem to podepsal.
 
+49  (zlomeně)
+    Jmenovala se Anežka Vránová. Bylo jí devět let. Byla tam a já to věděl.
 
-==== Major v telefonu nabízí podpis. ====
 
-38-telefon-major-1.mp3
-  Kdo:     TELEFON
-  Nálada:  chladně, úředně, výhružně
-  Text:    Dobrý večer. Vaši dodávku už jsme vyprostili ze sněhu. Motor běží.
+######## HLAS V TELEFONU ########
+Nahraj do souboru:  telefon-cesky   (3 repliky, do minuty)
+Major. Kolem padesáti, klidný a zdvořilý. Nikdy nezvýší hlas, právě proto z něj jde strach.
 
-39-telefon-major-2.mp3
-  Kdo:     TELEFON
-  Nálada:  chladně, úředně, výhružně
-  Text:    Na stole máte formulář. Je velice krátký.
+--- Major v telefonu nabízí podpis.
 
-40-telefon-major-3.mp3
-  Kdo:     TELEFON
-  Nálada:  chladně, úředně, výhružně
-  Text:    Nebo můžete přečíst jméno, které není v žádné evidenci, vesnici, která není na žádné mapě. Jak chcete. Je to váš nový rok.
+38  (chladně, úředně, výhružně)
+    Dobrý večer. Vaši dodávku už jsme vyprostili ze sněhu. Motor běží.
 
+39  (chladně, úředně, výhružně)
+    Na stole máte formulář. Je velice krátký.
 
-==== Kolář mluví o předchozích četách. ====
+40  (chladně, úředně, výhružně)
+    Nebo můžete přečíst jméno, které není v žádné evidenci, vesnici, která není na žádné mapě. Jak chcete. Je to váš nový rok.
 
-41-kolar-crews-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  provinile, těžko se mu mluví
-  Text:    Našli jste jejich zápisky. Jirkovy. Toho, co volal na závod. I toho, co si zacpával uši. ... Ty příkazy jsem jim psal já. A nikdy jsem se nezeptal, co se s nimi stalo.
 
-42-kolar-crews-2.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  pevně, rozhodně
-  Text:    Zbývá jeden podpis, který ještě nepřeškrtla. Můj. Přiložte vysílačku k mikrofonu. ... Řeknu to sám.
+######## VYPRAVĚČKA ########
+Nahraj do souboru:  vypravecka-cesky   (22 replik, asi 3 min)
+Vypráví závěr hry. Klidně, zblízka, jako by to říkala jednomu člověku. Může to být i muž.
 
+--- Konec 1: jméno. Vypravěč pod závěrečným obrazem.
 
-==== Rada: ohřát se u kamen. ====
+50  (klidně, jako vyprávění)
+    Je půlnoc. V celé republice stojí lidé u studených radiátorů, v ruce skleničku, a z rozhlasu hraje hymna.
 
-43-kolar-stoveTip-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  věcně, pracovně
-  Text:    Dobře, máte oheň. U každých kamen v té vsi visí píchačky. Píchněte si. Kdyby se něco stalo, tam vás začnu hledat.
+51  (klidně, jako vyprávění)
+    V Hluchově se místo ní ozve z ampliónů jméno.
 
+52  (vážně, pomalu)
+    Anežka Vránová. Narozena třetího března devatenáct set padesát devět. Číslo popisné sedmnáct.
 
-==== Klíč od trafostanice. ====
+53  (vážně, pomalu)
+    Čtyřicet postav na návsi se jedna po druhé otočí. Poprvé po deseti letech se neodvracejí.
 
-44-kolar-keyTrafo-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  nesvůj, nejistě
-  Text:    Trafo stojí za hospodou, uličkou kolem Jednoty. Budete potřebovat tři pojistky. Jedna bývala v telefonní budce. Neptejte se proč.
+54  (laskavě, s úlevou)
+    A kolovrat se zastaví.
 
+55  (laskavě, s úlevou)
+    Ráno vás u lípy najde řidič pluhu. Tvrdí, že tady žádná vesnice nebyla. Řeknete mu to jméno. A počkáte, až si ho zapíše.
 
-==== U kamen v domě. ====
+--- Dodatek k prvnímu konci (jen když hráči našli všechno). Vypravěč pod závěrečným obrazem.
 
-45-kolar-stoveHouse-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  smutně, pomalu
-  Text:    Kouř ze sedmnáctky. Kdyby to měl kdo vidět, zatáhl by záclony.
+56  (laskavě, s úlevou)
+    Podáte mu dvanáct letáků přeložených natřikrát. Jeden si přečte a chvíli se dívá na silnici. Pak si ho schová pod kabát, na levou stranu.
 
+57  (laskavě, s úlevou)
+    Nosí ho tam skoro jedenáct let. V listopadu devatenáct set osmdesát devět ho připíchne na lípu a poprvé ho nikdo nestrhne.
 
-==== ROZHLAS ====
-Třetí konec: Kolářovo přiznání z vysílačky jde do rozhlasu po celé vesnici.
+--- Konec 2: podpis. Vypravěč pod závěrečným obrazem.
 
-46-kolar-rozhlas-1.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  pevně, rozhodně
-  Text:    Tady Jan Kolář. Mistr ze směny C.
+58  (klidně, jako vyprávění)
+    Ten formulář je opravdu krátký.
 
-47-kolar-rozhlas-2.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  provinile, těžko se mu mluví
-  Text:    Na Silvestra osmašedesát jsem zamkl sušárnu číslo tři. Uvnitř bylo dítě. Slyšel jsem, jak klepe.
+59  (klidně, jako vyprávění)
+    V dodávce je teplo a silnice je prohrnutá. Nikdo se tě na nic neptá. Překvapí tě, jak je to příjemné.
 
-48-kolar-rozhlas-3.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  provinile, těžko se mu mluví
-  Text:    Zeptali se mě, jestli tam někdo je. Řekl jsem, že ne. A potom jsem to podepsal.
+60  (klidně, jako vyprávění)
+    V lednu dostaneš lepší místo. Na jaře byt.
 
-49-kolar-rozhlas-4.mp3
-  Kdo:     KOLÁŘ
-  Nálada:  zlomeně
-  Text:    Jmenovala se Anežka Vránová. Bylo jí devět let. Byla tam a já to věděl.
+61  (vážně, pomalu)
+    Někdy v noci se z trubek ozve klepání. Třikrát krátce, pak chvíli nic.
 
+62  (vážně, pomalu)
+    „To je jen vzduch v potrubí," řekneš si, i když jsi doma sám.
 
-==== Konec 1: jméno ====
-Vypravěč pod závěrečným obrazem.
+63  (vážně, pomalu)
+    Jednatřicátého prosince devatenáct set sedmdesát devět. Zvoní telefon. Nějaký starý pán shání četu do Hluchova. A za vyhaslými kamny se roztočí kolovrat.
 
-50-vypravec-konec-name-1.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  klidně, jako vyprávění
-  Text:    Je půlnoc. V celé republice stojí lidé u studených radiátorů, v ruce skleničku, a z rozhlasu hraje hymna.
+--- Konec 3: hlas. Vypravěč pod závěrečným obrazem.
 
-51-vypravec-konec-name-2.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  klidně, jako vyprávění
-  Text:    V Hluchově se místo ní ozve z ampliónů jméno.
+64  (klidně, jako vyprávění)
+    Je půlnoc. V ampliónech zapraská a ozve se starý muž. Nejdřív řekne svoje vlastní jméno.
 
-52-vypravec-konec-name-3.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  vážně, pomalu
-  Text:    Anežka Vránová. Narozena třetího března 1959. Číslo popisné sedmnáct.
+65  (vážně, pomalu)
+    Čtyřicet lidí na návsi to říká s ním. Ta slova znají už deset let.
 
-53-vypravec-konec-name-4.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  vážně, pomalu
-  Text:    Čtyřicet postav na návsi se jedna po druhé otočí. Poprvé po deseti letech se neodvracejí.
+66  (klidně, jako vyprávění)
+    Červená nit dojde k poslednímu podpisu a zastaví se. Pak ji někdo začne opatrně namotávat zpátky.
 
-54-vypravec-konec-name-5.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  laskavě, s úlevou
-  Text:    A kolovrat se zastaví.
+67  (laskavě, s úlevou)
+    Daleko odtud si noční dispečer sundá sluchátka. Na dvoře zastavilo auto a po schodech někdo jde. Vezme si sváteční kabát a odemkne jim.
 
-55-vypravec-konec-name-6.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  laskavě, s úlevou
-  Text:    Ráno vás u lípy najde řidič pluhu. Tvrdí, že tady nikdy žádná vesnice nebyla. Řeknete mu to jméno. A počkáte, až si ho zapíše.
+68  (laskavě, s úlevou)
+    U silnice za vesnicí stojí za sebou tři staré dodávky. Někdo jim z předních skel ometl sníh.
 
+69  (laskavě, s úlevou)
+    Za rok na Silvestra telefon nezazvoní. Stejně nejdeš spát. O půlnoci třikrát zaklepeš na trubku. A někde v domě ti někdo zaklepe zpátky.
 
-==== Dodatek k prvnímu konci (jen když hráči našli všechno) ====
-Vypravěč pod závěrečným obrazem.
+--- ZÁVĚR
 
-56-vypravec-konec-nameSecret-1.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  laskavě, s úlevou
-  Text:    Podáte mu dvanáct letáků přeložených natřikrát. Jeden si přečte a chvíli se dívá na silnici. Pak si ho schová pod kabát, na levou stranu.
+70  (vážně, pomalu)
+    Anežka Vránová. Třetího března devatenáct set padesát devět. Číslo popisné sedmnáct.
 
-57-vypravec-konec-nameSecret-2.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  laskavě, s úlevou
-  Text:    Nosí ho tam skoro jedenáct let. V listopadu 1989 ho připíchne na lípu a poprvé ho nikdo nestrhne.
+71  (vážně, pomalu)
+    Pro všechny, kterých se ptali a kteří řekli, že tam nikdo není.
 
 
-==== Konec 2: podpis ====
-Vypravěč pod závěrečným obrazem.
+============================================================
+ČÁST 2: ANGLICKY
+============================================================
 
-58-vypravec-konec-sign-1.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  klidně, jako vyprávění
-  Text:    Ten formulář je opravdu krátký.
 
-59-vypravec-konec-sign-2.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  klidně, jako vyprávění
-  Text:    V dodávce je teplo a silnice je prohrnutá. Nikdo se tě na nic neptá. Překvapí tě, jak je to příjemné.
+######## KOLÁŘ ########
+Nahraj do souboru:  kolar-anglicky   (46 replik, asi 6 min)
+Jan Kolář, noční dispečer, kolem sedmdesáti. Unavený, laskavý, něco tají. Nehraje divadlo, mluví skoro pro sebe.
 
-60-vypravec-konec-sign-3.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  klidně, jako vyprávění
-  Text:    V lednu dostaneš lepší místo. Na jaře byt.
+--- Začátek hry. Vysílačka, dispečer volá četu v autě.
 
-61-vypravec-konec-sign-4.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  vážně, pomalu
-  Text:    Někdy v noci se z trubek ozve klepání. Třikrát krátce, pak chvíli nic.
+01  (věcně, pracovně)
+    Dispatch to crew. Do you hear me? ... Good. You are the only car I could get up there.
 
-62-vypravec-konec-sign-5.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  vážně, pomalu
-  Text:    „To je jen vzduch v potrubí," řekneš, i když jsi doma sám.
+02  (nesvůj, nejistě)
+    It has dropped twenty-five degrees since noon. Half the country is going dark. But Hluchov is... particular.
 
-63-vypravec-konec-sign-6.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  vážně, pomalu
-  Text:    31. prosince 1979. Zvoní telefon. Nějaký starý pán shání četu do Hluchova. A za vyhaslými kamny se roztočí kolovrat.
+03  (věcně, pracovně)
+    The work order is on the crates by the van. Take the pliers from the back. And do not let that torch run down, it is a dynamo: you crank it.
 
+--- U zavřené brány s řetězem.
 
-==== Konec 3: hlas ====
-Vypravěč pod závěrečným obrazem.
+04  (nesvůj, nejistě)
+    The road is chained? That is... from before. Cut it. I will answer for it.
 
-64-vypravec-konec-voice-1.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  klidně, jako vyprávění
-  Text:    Je půlnoc. V ampliónech zapraská a ozve se starý muž. Nejdřív řekne svoje vlastní jméno.
+--- Hráči došli do vesnice.
 
-65-vypravec-konec-voice-2.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  vážně, pomalu
-  Text:    Čtyřicet lidí na návsi to říká s ním. Ta slova znají už deset let.
+05  (věcně, pracovně)
+    You will see the square. Left of the linden is the fire station. There is a stove. Light it, or the cold will do the work for anyone else who wants to.
 
-66-vypravec-konec-voice-3.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  klidně, jako vyprávění
-  Text:    Červená nit dojde k poslednímu podpisu a zastaví se. Pak ji někdo začne opatrně namotávat zpátky.
+06  (vystrašeně)
+    And... if somebody knocks, do not go to look. Pipes. Old pipes.
 
-67-vypravec-konec-voice-4.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  laskavě, s úlevou
-  Text:    Daleko odtud si noční dispečer sundá sluchátka. Na dvoře zastavilo auto a po schodech někdo jde. Vezme si sváteční kabát a odemkne jim.
+--- Zapnuli proud v trafostanici.
 
-68-vypravec-konec-voice-5.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  laskavě, s úlevou
-  Text:    U silnice za vesnicí stojí za sebou tři staré dodávky. Někdo jim z předních skel ometl sníh.
+07  (s úžasem)
+    I see you on the board. Lights in Hluchov. After... well. After a long time.
 
-69-vypravec-konec-voice-6.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  laskavě, s úlevou
-  Text:    Za rok na Silvestra telefon nezazvoní. Stejně nejdeš spát. O půlnoci třikrát zaklepeš na trubku. A někde v domě ti někdo zaklepe zpátky.
+08  (věcně, pracovně)
+    It is New Year's Eve, they will all be at the pub. Go in, tell the chairman to sign your sheet, and you can go home.
 
+--- Hospoda je prázdná.
 
-==== ZÁVĚR ====
+09  (vystrašeně)
+    Nobody? Forty-one places and nobody. ... How many places did you say?
 
-70-vypravec-jmeno.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  vážně, pomalu
-  Text:    Anežka Vránová. Třetího března 1959. Číslo popisné sedmnáct.
+10  (nesvůj, nejistě)
+    Look for the chairman. His key opens the committee building, there is a telephone line out. Mine is only a radio.
 
-71-vypravec-venovani.mp3
-  Kdo:     VYPRAVĚČ
-  Nálada:  vážně, pomalu
-  Text:    Pro všechny, kterých se ptali a kteří řekli, že tam nikdo není.
+--- Zazvonil telefon a ozvalo se jen klepání. Kolář to slyšel přes vysílačku.
+
+11  (vystrašeně)
+    Who was that? Who rang you? That exchange was taken out in seventy.
+
+12  (naléhavě, rychle)
+    Go to the committee. Go now, please.
+
+--- Otevřeli trezor na národním výboru.
+
+13  (provinile, těžko se mu mluví)
+    You opened the safe. Then you have read it. ... I would rather you had not read the last line.
+
+14  (šeptem)
+    Hush. Listen. Do you hear a wheel? Stay where you are as long as you hear it.
+
+--- Ve škole.
+
+15  (smutně, pomalu)
+    I had a boy in that school. He sat by the door. He never asked me anything either.
+
+--- Našli první část jména.
+
+16  (vystrašeně)
+    You found... Do not say it on this frequency. Please. Not yet.
+
+17  (smutně, pomalu)
+    There was a projector in the second classroom. She took the pictures, the teacher. All of them.
+
+--- V domě číslo 17.
+
+18  (šeptem)
+    Seventeen. Up the lane, past the chapel. In there she does not spin. You will not hear her coming.
+
+19  (provinile, těžko se mu mluví)
+    How do I know. ... I have had a lot of nights to think about it.
+
+--- Slyší kolovrat.
+
+20  (šeptem)
+    It is turning, isn't it. I can hear it through your set.
+
+21  (šeptem)
+    She hears it too. She is leaving. Go to the shed.
+
+--- Příchod do továrny Linex.
+
+22  (nesvůj, nejistě)
+    Linex runs by itself. No workers, no orders, no thread on the books. It has fulfilled the plan ten years running.
+
+23  (nesvůj, nejistě)
+    The machines will cover your steps. When you switch them off, they will not.
+
+--- U výtahu do sušáren.
+
+24  (provinile, těžko se mu mluví)
+    That is the lift down to the dryers. I have never told a crew to go down there. They all went on their own.
+
+25  (provinile, těžko se mu mluví)
+    Yes. There were others.
+
+--- Klepání.
+
+26  (zlomeně)
+    I hear it. I always hear it. Pipes, I used to say. Air in the ducts.
+
+27  (smutně, pomalu)
+    Knock back. Nobody ever knocked back.
+
+--- Kolář se přiznává.
+
+28  (vystrašeně)
+    What is in there?
+
+29  (zlomeně)
+    Boots. ... Yes. She would have taken her boots off. She was well brought up.
+
+30  (zlomeně)
+    I locked it. The director gave the order and I turned the key and I heard her, and he asked me, is there someone, and I said no.
+
+31  (provinile, těžko se mu mluví)
+    There is no work order. There never was. I type one every year.
+
+32  (naléhavě, rychle)
+    My locker, forty-one, by the culvert. Take the key. Then run, because now she knows that you know.
+
+--- V močálu.
+
+33  (nesvůj, nejistě)
+    That is the retting pond. They soaked the flax in it. Go from lantern to lantern. Do not run on the ice, and do not stand together.
+
+--- Blíží se půlnoc.
+
+34  (naléhavě, rychle)
+    The village has gone dark again. She has pulled it all to the mill. Cut the Linex feeder at the transformer, by hand. Then the amplifier will have power.
+
+35  (vystrašeně)
+    They will be standing in the square. The forty. They looked away once. Do not you do it.
+
+--- Linex je vypnutý.
+
+36  (naléhavě, rychle)
+    It stopped. Ten years, and it stopped. ... Go to the broadcasting room. Quickly.
+
+--- Zesilovač v rozhlase se nahřívá.
+
+37  (naléhavě, rychle)
+    The valves need to warm up. Forty seconds. Watch the door. If you look at them they cannot come in.
+
+--- Kolář mluví o předchozích četách.
+
+41  (provinile, těžko se mu mluví)
+    You found their notebooks. Jirka. The one who rang the works. The one who covered his ears. ... I typed those orders. I never asked what became of them.
+
+42  (pevně, rozhodně)
+    There is one signature she has not crossed out. Put your radio to the microphone. ... Let me say it myself.
+
+--- Rada: ohřát se u kamen.
+
+43  (věcně, pracovně)
+    Good, you have fire. There is a time clock by every stove in that village. Punch in. If something happens, that is where I will start looking for you.
+
+--- Klíč od trafostanice.
+
+44  (nesvůj, nejistě)
+    The transformer stands behind the pub, down the lane by the shop. You will need three fuses. There used to be one in the telephone box. Do not ask me why.
+
+--- U kamen v domě.
+
+45  (smutně, pomalu)
+    Smoke from number seventeen. If anyone were alive to see it, they would shut their curtains.
+
+--- ROZHLAS. Třetí konec: Kolářovo přiznání z vysílačky jde do rozhlasu po celé vesnici.
+
+46  (pevně, rozhodně)
+    This is Jan Kolář. Foreman, shift C.
+
+47  (provinile, těžko se mu mluví)
+    On New Year's Eve of sixty-eight I locked dryer number three. There was a child inside. I heard her knocking.
+
+48  (provinile, těžko se mu mluví)
+    They asked me if anyone was there. I said no. And then I signed it.
+
+49  (zlomeně)
+    Her name was Anežka Vránová. She was nine years old. There was someone there.
+
+
+######## HLAS V TELEFONU ########
+Nahraj do souboru:  telefon-anglicky   (3 repliky, do minuty)
+Major. Kolem padesáti, klidný a zdvořilý. Nikdy nezvýší hlas, právě proto z něj jde strach.
+
+--- Major v telefonu nabízí podpis.
+
+38  (chladně, úředně, výhružně)
+    Good evening. Your van has been pulled out of the snow. The engine is running.
+
+39  (chladně, úředně, výhružně)
+    There is a form on the desk. It is a very short form.
+
+40  (chladně, úředně, výhružně)
+    Or you may read out a name that is in no register, to a village that is on no map. As you wish. It is your new year.
+
+
+######## VYPRAVĚČKA ########
+Nahraj do souboru:  vypravecka-anglicky   (22 replik, asi 3 min)
+Vypráví závěr hry. Klidně, zblízka, jako by to říkala jednomu člověku. Může to být i muž.
+
+--- Konec 1: jméno. Vypravěč pod závěrečným obrazem.
+
+50  (klidně, jako vyprávění)
+    It is midnight. All over the country people are standing by cold radiators with a glass in their hand, and the radio plays the anthem.
+
+51  (klidně, jako vyprávění)
+    In Hluchov the loudspeakers say a name instead.
+
+52  (vážně, pomalu)
+    Anežka Vránová. Born on the third of March nineteen fifty-nine. House number seventeen.
+
+53  (vážně, pomalu)
+    In the square forty figures turn round, one after another, and for the first time in ten years look in the right direction.
+
+54  (laskavě, s úlevou)
+    Somebody stops spinning.
+
+55  (laskavě, s úlevou)
+    In the morning the plough finds you by the linden. The driver says there has never been a village here. You give him the name. You make him write it down.
+
+--- Dodatek k prvnímu konci (jen když hráči našli všechno). Vypravěč pod závěrečným obrazem.
+
+56  (laskavě, s úlevou)
+    You hand him twelve leaflets, folded in three. He reads one. He looks at the road for a while. Then he puts it inside his coat, on the left side.
+
+57  (laskavě, s úlevou)
+    He carries it there for almost eleven years. In November nineteen eighty-nine he pins it to the linden, and for the first time nobody tears it down.
+
+--- Konec 2: podpis. Vypravěč pod závěrečným obrazem.
+
+58  (klidně, jako vyprávění)
+    It is a very short form.
+
+59  (klidně, jako vyprávění)
+    The van is warm. The road has been ploughed. Nobody asks you anything, and you notice how pleasant that is.
+
+60  (klidně, jako vyprávění)
+    In January you are given a better job. In spring, a flat.
+
+61  (vážně, pomalu)
+    Sometimes at night there is a noise in the pipes. Three short, and a pause.
+
+62  (vážně, pomalu)
+    Air in the ducts, you say, to nobody.
+
+63  (vážně, pomalu)
+    The thirty-first of December, nineteen seventy-nine. The phone rings. An old man needs a crew for Hluchov. Behind the cold stove, somebody begins to spin.
+
+--- Konec 3: hlas. Vypravěč pod závěrečným obrazem.
+
+64  (klidně, jako vyprávění)
+    It is midnight. The loudspeakers crackle, and an old man says his own name first.
+
+65  (vážně, pomalu)
+    In the square forty mouths open and say it with him. They have known the words for ten years.
+
+66  (klidně, jako vyprávění)
+    The red thread reaches the last signature and stops. Then somebody, very carefully, begins to wind it back.
+
+67  (laskavě, s úlevou)
+    Far away, a night dispatcher takes off his headphones. There is a car in the yard, and steps on the stairs. He puts on his good coat and unlocks the door for them.
+
+68  (laskavě, s úlevou)
+    On the road out of the village stand three old vans, one behind the other. Somebody has brushed the snow off the windscreens.
+
+69  (laskavě, s úlevou)
+    A year later, on New Year's Eve, the phone does not ring. You stay up anyway. At midnight you knock on the pipe, three times. And somewhere in the building, somebody knocks back.
+
+--- ZÁVĚR
+
+70  (vážně, pomalu)
+    Anežka Vránová. The third of March nineteen fifty-nine. House number seventeen.
+
+71  (vážně, pomalu)
+    For everyone who was asked, and said no one was there.

@@ -1,1 +1,34 @@
-{"cs":{"10":"cs/10-12.wav","54":"cs/54-23.wav"},"en":{"57":"en/57-3.wav","66":"en/66-6.wav"}}
+{
+ "cs": {
+  "10": "cs/10-12.wav",
+  "54": "live/54-live.wav",
+  "37": "live/37-live.wav",
+  "38": "live/38-live.wav",
+  "39": "live/39-live.wav",
+  "49": "live/49-live.wav",
+  "50": "live/50-live.wav",
+  "51": "live/51-live.wav",
+  "52": "live/52-live.wav",
+  "53": "live/53-live.wav",
+  "55": "live/55-live.wav",
+  "56": "live/56-live.wav",
+  "57": "live/57-live.wav",
+  "58": "live/58-live.wav",
+  "59": "live/59-live.wav",
+  "60": "live/60-live.wav",
+  "61": "live/61-live.wav",
+  "62": "live/62-live.wav",
+  "63": "live/63-live.wav",
+  "64": "live/64-live.wav",
+  "65": "live/65-live.wav",
+  "66": "live/66-live.wav",
+  "67": "live/67-live.wav",
+  "68": "live/68-live.wav",
+  "69": "live/69-live.wav",
+  "70": "live/70-live.wav"
+ },
+ "en": {
+  "57": "en/57-3.wav",
+  "66": "en/66-6.wav"
+ }
+}
