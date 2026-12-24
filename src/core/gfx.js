@@ -3,7 +3,7 @@ import { Fn, attribute, uniform, texture, uv, vec2, vec3, vec4, float, cameraPro
 import { tex, layOf, cleanTex, marksTex, patchTex, MARKS } from './tex.js';
 
 export const U = {
-  power: uniform(0), snap: uniform(new THREE.Vector2(480, 270)), snapOn: uniform(1),
+  power: uniform(0), day: uniform(new THREE.Color(1, 1, 1)), snap: uniform(new THREE.Vector2(480, 270)), snapOn: uniform(1),
   threat: uniform(0), cold: uniform(0), fade: uniform(1), grain: uniform(.06), bright: uniform(1), flash: uniform(0), red: uniform(0), snow: uniform(0), wind: uniform(1), drift: uniform(new THREE.Vector2()), dither: uniform(1),
   fogC: uniform(new THREE.Color('#05070b')), fogN: uniform(2), fogF: uniform(30), mist: uniform(0), beam: uniform(new THREE.Vector4(.5, .5, 0, 1.78)),
 };
@@ -52,7 +52,7 @@ export function worldMat(name, moves = false) { // a thing that moves keeps its 
   const t = tex(name), m = new THREE.MeshLambertNodeMaterial();
   const lay = moves ? null : layOf(name), s = lay ? null : texture(t, uv()), c = lay ? Fn(() => placed(name, lay))().toVar() : s.rgb, tint = attribute('tint', 'vec3'), la = attribute('la', 'vec3'), lp = attribute('lp', 'vec3');
   m.colorNode = vec4(c.mul(tint), 1);
-  m.emissiveNode = c.mul(tint).mul(la.add(lp.mul(U.power)));
+  m.emissiveNode = c.mul(tint).mul(la.mul(U.day).add(lp.mul(U.power)));
   m.vertexNode = snapped();
   if (t.userData.alpha) { m.opacityNode = s.a; m.maskShadowNode = s.a.greaterThan(.5); m.alphaTest = .5; m.side = THREE.DoubleSide; m.transparent = false; }
   mats.set(k, m); return m;

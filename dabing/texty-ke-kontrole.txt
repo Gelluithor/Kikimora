@@ -2,7 +2,7 @@
 
 Pod sebou je vždy staré a nové znění. Ve hře je teď to nové.
 Když chceš něco jinak, napiš mi číslo v závorce a jak to má být. Oprav to klidně i přímo tady a soubor mi pošli.
-Změněných textů: 166
+Změněných textů: 167
 
 ======================================================================
 1. DOPISY A DOKUMENTY
@@ -887,47 +887,51 @@ NOVÉ:  Ráno vás u lípy najde řidič pluhu. Tvrdí, že tady nikdy žádná 
 STARÉ: Podáte mu dvanáct letáků přeložených natřikrát. Jeden si přečte. Chvíli se dívá na silnici. Pak si ho strčí pod kabát, na levou stranu.
 NOVÉ:  Podáte mu dvanáct letáků přeložených natřikrát. Jeden si přečte a chvíli se dívá na silnici. Pak si ho schová pod kabát, na levou stranu.
 
-[89] Konec „sign“ 1
+[89] Konec „nameSecret“ 2
+STARÉ: (nebylo)
+NOVÉ:  Nosí ho tam skoro jedenáct let. V listopadu 1989 ho připíchne na lípu a poprvé ho nikdo nestrhne.
+
+[90] Konec „sign“ 1
 STARÉ: Je to velmi krátký formulář.
 NOVÉ:  Ten formulář je opravdu krátký.
 
-[90] Konec „sign“ 2
+[91] Konec „sign“ 2
 STARÉ: V dodávce je teplo. Silnice je protažená. Nikdo se na nic neptá a ty si všimneš, jak je to příjemné.
 NOVÉ:  V dodávce je teplo a silnice je prohrnutá. Nikdo se tě na nic neptá. Překvapí tě, jak je to příjemné.
 
-[91] Konec „sign“ 4
+[92] Konec „sign“ 4
 STARÉ: Někdy v noci se ozve něco v trubkách. Třikrát krátce a pauza.
 NOVÉ:  Někdy v noci se z trubek ozve klepání. Třikrát krátce, pak chvíli nic.
 
-[92] Konec „sign“ 5
+[93] Konec „sign“ 5
 STARÉ: Vzduch v kanálech, řekneš do prázdna.
 NOVÉ:  „To je jen vzduch v potrubí," řekneš, i když jsi doma sám.
 
-[93] Konec „sign“ 6
+[94] Konec „sign“ 6
 STARÉ: 31. prosince 1979. Zvoní telefon. Starý muž potřebuje četu do Hluchova. Za kamny začne někdo příst.
 NOVÉ:  31. prosince 1979. Zvoní telefon. Nějaký starý pán shání četu do Hluchova. A za vyhaslými kamny se roztočí kolovrat.
 
-[94] Konec „voice“ 1
+[95] Konec „voice“ 1
 STARÉ: Je půlnoc. V ampliónech zapraská a starý muž řekne nejdřív vlastní jméno.
 NOVÉ:  Je půlnoc. V ampliónech zapraská a ozve se starý muž. Nejdřív řekne svoje vlastní jméno.
 
-[95] Konec „voice“ 2
+[96] Konec „voice“ 2
 STARÉ: Na návsi se otevře čtyřicet úst a říkají to s ním. Ta slova znají deset let.
 NOVÉ:  Čtyřicet lidí na návsi to říká s ním. Ta slova znají už deset let.
 
-[96] Konec „voice“ 3
+[97] Konec „voice“ 3
 STARÉ: Červená nit dojde k poslednímu podpisu a zastaví se. Pak ji někdo velmi opatrně začne namotávat zpátky.
 NOVÉ:  Červená nit dojde k poslednímu podpisu a zastaví se. Pak ji někdo začne opatrně namotávat zpátky.
 
-[97] Konec „voice“ 4
+[98] Konec „voice“ 4
 STARÉ: Daleko odtud si noční dispečer sundá sluchátka. Na dvoře stojí auto a na schodech jsou slyšet kroky. Oblékne si sváteční kabát a odemkne jim.
 NOVÉ:  Daleko odtud si noční dispečer sundá sluchátka. Na dvoře zastavilo auto a po schodech někdo jde. Vezme si sváteční kabát a odemkne jim.
 
-[98] Konec „voice“ 5
+[99] Konec „voice“ 5
 STARÉ: Na silnici z vesnice stojí tři staré dodávky, jedna za druhou. Někdo jim ometl sníh z předních skel.
 NOVÉ:  U silnice za vesnicí stojí za sebou tři staré dodávky. Někdo jim z předních skel ometl sníh.
 
-[99] Konec „voice“ 6
+[100] Konec „voice“ 6
 STARÉ: O rok později na Silvestra telefon nezazvoní. Stejně nejdeš spát. O půlnoci třikrát zaklepeš na trubku. A někde v domě někdo zaklepe zpátky.
 NOVÉ:  Za rok na Silvestra telefon nezazvoní. Stejně nejdeš spát. O půlnoci třikrát zaklepeš na trubku. A někde v domě ti někdo zaklepe zpátky.
 
@@ -936,151 +940,151 @@ NOVÉ:  Za rok na Silvestra telefon nezazvoní. Stejně nejdeš spát. O půlnoc
 4. ÚKOLY
 ======================================================================
 
-[100] Úkol, kapitola 1
+[101] Úkol, kapitola 1
 STARÉ: Vezmi kombinačky z červené bedýnky za dodávkou.
 NOVÉ:  Vezmi si kombinačky z červené bedýnky za dodávkou.
 
-[101] Úkol, kapitola 1
+[102] Úkol, kapitola 1
 STARÉ: Jdi po silnici podél sloupů. Na konci přestřihni kombinačkami řetěz přes cestu.
 NOVÉ:  Jdi po silnici podél sloupů. Na konci přestřihni kombinačkami řetěz, který brání v cestě.
 
-[102] Úkol, kapitola 1
+[103] Úkol, kapitola 1
 STARÉ: Zahřej se v hasičské zbrojnici (červená vrata, na návsi vlevo). Ve skladu vezmi uhlí a zápalky a zatop v kamnech ve vedlejší místnosti.
 NOVÉ:  Zahřej se v hasičárně, má červená vrata vlevo na návsi. Uhlí a zápalky jsou ve skladu, kamna ve vedlejší místnosti.
 
-[103] Úkol, kapitola 1
+[104] Úkol, kapitola 1
 STARÉ: Vezmi klíč TRAFO z věšáku na zdi, v hasičárně v místnosti s kamny.
 NOVÉ:  Abys zapnul proud, musíš se dostat do trafostanice. Klíč TRAFO visí v hasičárně na zdi v místnosti s kamny.
 
-[104] Úkol, kapitola 1
+[105] Úkol, kapitola 1
 STARÉ: Najdi 3 pojistky: ve skladu hasičárny, v telefonní budce na návsi a uvnitř trafostanice TS 04 za hospodou. Tam je pak osaď do skříňky POJISTKY.
 NOVÉ:  V trafostanici TS 04 za hospodou chybí tři pojistky. Najdi je a osaď do skříňky POJISTKY:
 
-[105] Úkol, kapitola 2
+[106] Úkol, kapitola 2
 STARÉ: Jdi do hospody U Lípy na pravé straně návsi. Měli by tam být všichni.
 NOVÉ:  Proud jde. Zajdi do hospody U Lípy na pravé straně návsi, předseda ti má podepsat výkaz.
 
-[106] Úkol, kapitola 2
+[107] Úkol, kapitola 2
 STARÉ: Hospoda je prázdná. Přečti si seznam hostů na výčepním pultu.
 NOVÉ:  V hospodě nikdo není. Zjisti, kdo tu měl být: seznam hostů leží na výčepu.
 
-[107] Úkol, kapitola 2
+[108] Úkol, kapitola 2
 STARÉ: Najdi klíč od sklepa: prohledej předsedův kabát v šatně hospody.
 NOVÉ:  Najdi předsedu. Zamčený je jen sklep a klíč od něj má předseda v kabátu. Kabát visí v šatně hospody.
 
-[108] Úkol, kapitola 2
+[109] Úkol, kapitola 2
 STARÉ: Jdi do sklepa (dveře SKLEP na konci chodby u kuchyně). V zadní místnosti stojí předseda omotaný nití. Vezmi mu z prstů klíč.
 NOVÉ:  Jdi do sklepa, dveře SKLEP jsou na konci chodby u kuchyně. Předseda je v zadní místnosti. Vezmi mu z ruky klíč od MNV.
 
-[109] Úkol, kapitola 2
+[110] Úkol, kapitola 2
 STARÉ: Vrať se nahoru do hospody a zvedni telefon, který zvoní v chodbě u sklepa.
 NOVÉ:  Nahoře v hospodě zvoní telefon, je v chodbě u dveří do sklepa. Zvedni ho.
 
-[110] Úkol, kapitola 3
+[111] Úkol, kapitola 3
 STARÉ: Odemkni předsedovým klíčem MNV. Je to budova se dvěma vlajkami na západní straně návsi.
 NOVÉ:  Jdi na MNV, je to budova se dvěma vlajkami na západní straně návsi. Odemkneš ji klíčem od předsedy.
 
-[111] Úkol, kapitola 3
+[112] Úkol, kapitola 3
 STARÉ: Otevři trezor v kanceláři předsedy. Kód je den a měsíc: přečti sdělení na stole tajemnice a zápis v zasedací síni.
 NOVÉ:  Zjisti, co vesnice tají: otevři trezor v kanceláři předsedy. Kód je den a měsíc. Přečti si vzkaz na stole tajemnice a zápis ze schůze v zasedací síni.
 
-[112] Úkol, kapitola 3
+[113] Úkol, kapitola 3
 STARÉ: Hlavní dveře jsou zašité. Vezmi nůžky u šicího stroje v kanceláři tajemnice a přestřihni nitě. Cestou se před ní schovávej.
 NOVÉ:  Někdo zašil hlavní dveře nití. Vezmi si nůžky u šicího stroje v kanceláři tajemnice, přestřihni nitě a dostaň se ven. Cestou se před ní schovávej.
 
-[113] Úkol, kapitola 4
+[114] Úkol, kapitola 4
 STARÉ: Jdi do školy na severozápad od návsi. Klíč máš z trezoru.
 NOVÉ:  V trezoru byl klíč od školy. Jdi tam, je na severozápad od návsi, a zjisti, o které holce všichni mlčí.
 
-[114] Úkol, kapitola 4
+[115] Úkol, kapitola 4
 STARÉ: Ve školní šatně si prohlédni poslední háček, ten beze jména.
 NOVÉ:  Jdi do školní šatny a prohlédni si poslední háček, ten beze jména.
 
-[115] Úkol, kapitola 4
+[116] Úkol, kapitola 4
 STARÉ: Otevři skříň v kabinetu třemi zvířátky. Přečti zasedací pořádek ve 4. třídě: kdo seděl před prázdným místem, kdo za ním a kdo chybí. Zvířátka jsou nad háčky v šatně.
 NOVÉ:  Věci té holky jsou zamčené ve skříni v kabinetu. Každé dítě mělo v šatně nad háčkem svoje zvířátko. Kdo kde seděl, najdeš v zasedacím pořádku ve 4. třídě. Nastav na skříni tři zvířátka v tomhle pořadí:
 
-[116] Úkol, kapitola 4
+[117] Úkol, kapitola 4
 STARÉ: Spusť promítačku ve 4. třídě. Chybí jí žárovka: leží na bedně v nářaďovně za tělocvičnou.
 NOVÉ:  Zjisti, kde ta holka bydlela. Učitelka děti fotila: spusť promítačku ve 4. třídě. Žárovka do ní leží na bedně v nářaďovně za tělocvičnou.
 
-[117] Úkol, kapitola 5
+[118] Úkol, kapitola 5
 STARÉ: Jdi k domu č. p. 17, úvozem za kapličkou, a strhni ze dveří rudou pečeť.
 NOVÉ:  Holka bydlela v domě č. p. 17. Jdi úvozem za kapličku a strhni ze dveří červenou pečeť.
 
-[118] Úkol, kapitola 5
+[119] Úkol, kapitola 5
 STARÉ: Zatop v kuchyni domu č. p. 17. Uhlí je v kůlně na konci chodby. Teplo uvolní přimrzlé dveře do ložnice.
 NOVÉ:  V domě mrzne a obchází tu kikimora. K zapáleným kamnům ale nejde. Zatop v kuchyni, u kamen budeš v bezpečí a teplem povolí i přimrzlé dveře do ložnice. Uhlí je v kůlně na konci chodby.
 
-[119] Úkol, kapitola 5
+[120] Úkol, kapitola 5
 STARÉ: Oprav kolovrat v kuchyni. Najdi tři díly: šňůru na stole ve světnici, šlapku na posteli v ložnici a křídlo na posteli v pokojíku.
 NOVÉ:  Do fabriky LINEX se dostaneš jen s Mariinou píchačkou. Visí vzadu v kůlně, ale hlídá ji kikimora. Odejde, až uslyší kolovrat v kuchyni. Ten je rozbitý. Najdi tři díly a oprav ho:
 
-[120] Úkol, kapitola 5
+[121] Úkol, kapitola 5
 STARÉ: Za kamny v kuchyni se uvolnila cihla. Sáhni do škvíry.
 NOVÉ:  Kolovrat se točí a kikimora odešla. Jdi do kůlny a vezmi si Mariinu píchačku. Visí na zadní zdi.
 
-[121] Úkol, kapitola 6
+[122] Úkol, kapitola 6
 STARÉ: Jdi do fabriky LINEX na severním konci vsi. Hned za vchodem si u turniketu píchni Mariinou kartou.
 NOVÉ:  Holka tu noc utekla do fabriky LINEX. Stojí na severním konci vsi. S Mariinou píchačkou se dostaneš dovnitř: píchni si u turniketu.
 
-[122] Úkol, kapitola 6
+[123] Úkol, kapitola 6
 STARÉ: Vypni v přádelně tři řady strojů. Vypínače ŘADA 1, 2 a 3 jsou u protější, pravé a levé stěny.
 NOVÉ:  Musíš výtahem dolů k sušárnám, ale všechen proud berou stroje. Vypni v hale tři řady:
 
-[123] Úkol, kapitola 6
+[124] Úkol, kapitola 6
 STARÉ: Získej klíč od sušárny. Jdi schodištěm v rohu haly do kanceláří. U ředitele zmáčkni čtyři tlačítka v pořadí, které je připsané na dopisu na jeho stole.
 NOVÉ:  K výtahu potřebuješ klíč od sušárny. Jdi po schodech v rohu haly do kanceláří. U ředitele zmáčkni čtyři tlačítka v pořadí, které je připsané na dopisu na jeho stole.
 
-[124] Úkol, kapitola 6
+[125] Úkol, kapitola 6
 STARÉ: Otevři v barvírně za halou oba ventily PÁRA 1 a 2. Jsou na opačných koncích a druhý musíš stihnout, než klesne tlak.
 NOVÉ:  Výtah potřebuje i páru. V barvírně za halou otevři ventily PÁRA 1 a PÁRA 2. Jsou na opačných koncích, k druhému si pospěš, než klesne tlak.
 
-[125] Úkol, kapitola 6
+[126] Úkol, kapitola 6
 STARÉ: Sjeď nákladním výtahem za halou dolů k sušárnám. Nahoru už nepojede, tak si tu nejdřív doděl, co chceš.
 NOVÉ:  Výtah je připravený, najdeš ho za halou. Jede jen dolů, tak si nejdřív dodělej, co tu nahoře ještě chceš.
 
-[126] Úkol, kapitola 7
-STARÉ: V chodbách leží tři mrtví montéři. Prohledej jejich těla: jeden má v náprsní kapse pojistku, druhý pod kabátem ruční kolo. Přečti si i jejich zápisky.
-NOVÉ:  Za dveřmi sušárny 3 něco klepe. Abys je otevřel, potřebuješ pojistku a ruční kolo. Mají je dva mrtví montéři v chodbách: jeden v náprsní kapse, druhý pod kabátem.
-
 [127] Úkol, kapitola 7
-STARÉ: Najdi ruční kolo ke dveřím sušárny 3. Má ho pod kabátem mrtvý montér v místnosti nejblíž výtahu.
-NOVÉ:  Pojistku máš. Teď najdi ruční kolo ke dveřím sušárny 3: má ho pod kabátem mrtvý montér v místnosti nejblíž výtahu.
+STARÉ: V chodbách leží tři mrtví montéři. Prohledej jejich těla: jeden má v náprsní kapse pojistku, druhý pod kabátem ruční kolo. Přečti si i jejich zápisky.
+NOVÉ:  Za dveřmi sušárny 3 něco klepe. Co potřebuješ, abys je otevřel, mají u sebe dva mrtví montéři. Prohledej oba, na pořadí nezáleží:
 
 [128] Úkol, kapitola 7
-STARÉ: Jdi k sušárně 3. Osaď pojistku do skříňky vedle dveří, ať se rozsvítí, a pak třikrát zaklepej zpátky.
-NOVÉ:  Jdi k sušárně 3. Osaď pojistku do skříňky vedle dveří a pak na dveře zaklepej.
+STARÉ: Najdi ruční kolo ke dveřím sušárny 3. Má ho pod kabátem mrtvý montér v místnosti nejblíž výtahu.
+NOVÉ:  Za dveřmi sušárny 3 něco klepe. Co potřebuješ, abys je otevřel, mají u sebe dva mrtví montéři. Prohledej oba, na pořadí nezáleží:
 
 [129] Úkol, kapitola 7
-STARÉ: Otevři ručním kolem dveře sušárny 3 (drž klávesu).
-NOVÉ:  Otevři ručním kolem dveře sušárny 3. Klávesu drž.
+STARÉ: Jdi k sušárně 3. Osaď pojistku do skříňky vedle dveří, ať se rozsvítí, a pak třikrát zaklepej zpátky.
+NOVÉ:  Máš pojistku i ruční kolo. Teď otevři SUŠÁRNU 3. Za jejími dveřmi pořád něco klepe:
 
 [130] Úkol, kapitola 7
+STARÉ: Otevři ručním kolem dveře sušárny 3 (drž klávesu).
+NOVÉ:  Máš pojistku i ruční kolo. Teď otevři SUŠÁRNU 3. Za jejími dveřmi pořád něco klepe:
+
+[131] Úkol, kapitola 7
 STARÉ: Vejdi do sušárny 3. Podívej se, co tam leží, a pak otevři červenou brašnu.
 NOVÉ:  Vejdi do sušárny 3, podívej se, co tam leží, a otevři červenou brašnu.
 
-[131] Úkol, kapitola 7
+[132] Úkol, kapitola 7
 STARÉ: Utíkej ke dveřím KANÁL na pravém konci chodeb. Za nimi vezmi ze skříňky 41 klíč od rozhlasové ústředny.
 NOVÉ:  Výtah už nejede, ven se dostaneš jen kanálem. Utíkej ke dveřím KANÁL na pravém konci chodeb. V té místnosti otevři skříňku 41 a vezmi z ní klíč. Bez něj vesnici neřekneš, co se stalo.
 
-[132] Úkol, kapitola 7
+[133] Úkol, kapitola 7
 STARÉ: Uteč ven: vlez do KANÁLU Č. 3. Je ve stejné místnosti jako skříňka 41.
 NOVÉ:  Máš klíč od rozhlasové ústředny. Teď vylez ven KANÁLEM Č. 3, je ve stejné místnosti jako skříňka 41.
 
-[133] Úkol, kapitola 7
+[134] Úkol, kapitola 7
 STARÉ: Jsi venku, na zamrzlém rybníku za fabrikou. Přejdi led od lucerny k lucerně a neběhej. Na druhém konci vylez po schodech na hráz do vsi.
 NOVÉ:  Jsi venku, na rybníku za fabrikou. Vrať se do vsi: jdi po ledu od lucerny k lucerně, neběhej, a na konci vylez po schodech na hráz.
 
-[134] Úkol, kapitola 8
+[135] Úkol, kapitola 8
 STARÉ: Vrať se do trafostanice TS 04 za hospodou. V místnosti vpravo vytrhni červený přívod LINEX (drž klávesu).
 NOVÉ:  Fabrika si zase stáhla všechen proud. V trafostanici TS 04 za hospodou vytrhni v místnosti vpravo červený přívod LINEX. Klávesu drž.
 
-[135] Úkol, kapitola 8
+[136] Úkol, kapitola 8
 STARÉ: Jdi na MNV. Odemkni rozhlasovou ústřednu na pravém konci chodby a zapni zesilovač.
 NOVÉ:  Teď tě může slyšet celá ves. Na MNV odemkni rozhlasovou ústřednu na pravém konci chodby a zapni zesilovač.
 
-[136] Úkol, kapitola 8
+[137] Úkol, kapitola 8
 STARÉ: Rozhodni se. Řekni do mikrofonu, kdo tam byl: jméno, datum narození a číslo domu. Nebo podepiš formulář na stole.
 NOVÉ:  Rozhodni se. Řekni do mikrofonu, kdo ta holka byla: jméno, datum narození a číslo domu. Všechno je v jejím rodném listu v Dokumentech. Nebo podepiš formulář na stole.
 
@@ -1089,122 +1093,122 @@ NOVÉ:  Rozhodni se. Řekni do mikrofonu, kdo ta holka byla: jméno, datum naroz
 5. PŘEDMĚTY A LETÁKY
 ======================================================================
 
-[137] Popis: Kombinačky
+[138] Popis: Kombinačky
 STARÉ: Přestřihnou řetěz, drát i plombu.
 NOVÉ:  Přeštípnou řetěz, drát i plombu.
 
-[138] Popis: Zápalky Solo Sušice
+[139] Popis: Zápalky Solo Sušice
 STARÉ: Půl krabičky. Suché.
 NOVÉ:  Půl krabičky, suché.
 
-[139] Popis: Klíč SKLEP
+[140] Popis: Klíč SKLEP
 STARÉ: Z kabátu předsedy.
 NOVÉ:  Byl v předsedově kabátu.
 
-[140] Popis: Klíč MNV
+[141] Popis: Klíč MNV
 STARÉ: Národní výbor. Byl zamotaný do ruky.
 NOVÉ:  Od národního výboru. Předseda ho svíral v omotané ruce.
 
-[141] Popis: Klíč ARCHIV
+[142] Popis: Klíč ARCHIV
 STARÉ: Ze stolu tajemnice.
 NOVÉ:  Byl na stole u tajemnice.
 
-[142] Popis: Klíč ŠKOLA
+[143] Popis: Klíč ŠKOLA
 STARÉ: Byl v trezoru. Kdo zamyká školu do trezoru?
 NOVÉ:  Byl v trezoru. Kdo schovává klíč od školy do trezoru?
 
-[143] Popis: Krejčovské nůžky
+[144] Popis: Krejčovské nůžky
 STARÉ: Stříhají nit. Vždycky jen nit.
 NOVÉ:  Přestřihnou nitě, kterými jsou zašité dveře.
 
-[144] Předmět
+[145] Předmět
 STARÉ: Hrací strojek
 NOVÉ:  Hrací skříňka
 
-[145] Popis: Hrací skříňka
+[146] Popis: Hrací skříňka
 STARÉ: Postav ho a nech hrát. Půjde za ním.
 NOVÉ:  Polož ho na zem a nech ho hrát. Půjde za ním.
 
-[146] Předmět
+[147] Předmět
 STARÉ: Křídlo s cívkou
 NOVÉ:  Cívka
 
-[147] Popis: Hnací šňůra
+[148] Popis: Hnací šňůra
 STARÉ: Voskovaná lněná šňůra, pořád vláčná.
 NOVÉ:  Voskovaná lněná šňůra, pořád ohebná.
 
-[148] Popis: Šlapka
+[149] Popis: Šlapka
 STARÉ: Prošlapaná jednou malou nohou vedle větší.
 NOVÉ:  Prošlapaná dvěma nohama, velkou a vedle ní malou.
 
-[149] Předmět
+[150] Předmět
 STARÉ: Mariina píchačka
 NOVÉ:  Mariina píchačka do fabriky
 
-[150] Popis: Mariina píchačka do fabriky
+[151] Popis: Mariina píchačka do fabriky
 STARÉ: LINEX n. p., závod 04. Osobní číslo 217.
 NOVÉ:  Pustí tě turniketem do fabriky LINEX. Osobní číslo 217.
 
-[151] Popis: Klíč SUŠÁRNA
+[152] Popis: Klíč SUŠÁRNA
 STARÉ: Těžký. Ohmataný jen z jedné strany.
 NOVÉ:  Těžký klíč, patří do panelu nákladního výtahu.
 
-[152] Popis: Ruční kolo
+[153] Popis: Ruční kolo
 STARÉ: Pasuje na vřeteno tlakových dveří.
 NOVÉ:  Patří na dveře sušárny 3.
 
-[153] Předmět
+[154] Předmět
 STARÉ: Pojistka výtahu
 NOVÉ:  Pojistka
 
-[154] Popis: Pojistka
+[155] Popis: Pojistka
 STARÉ: Byla v náprsní kapse mrtvého.
 NOVÉ:  Patří do skříňky u sušárny 3. Měl ji v kapse mrtvý montér.
 
-[155] Popis: Klíč ROZHLAS
+[156] Popis: Klíč ROZHLAS
 STARÉ: Rozhlasová ústředna na MNV.
 NOVÉ:  Od rozhlasové ústředny na MNV, na pravém konci chodby.
 
-[156] Leták 1
+[157] Leták 1
 STARÉ: „Oni mají tanky. My máme názvy ulic, a dnes v noci jsme sundali cedule."
 NOVÉ:  „Oni mají tanky. My máme názvy ulic a dneska v noci jsme sundali cedule."
 
-[157] Leták 2
+[158] Leták 2
 STARÉ: „Nebojte se. A když se bojíte, bojte se společně."
 NOVÉ:  „Nebojte se. A jestli se bojíte, nebuďte na to sami."
 
-[158] Leták 4
+[159] Leták 4
 STARÉ: „Napište si, co jste dnes viděli. Připište datum. Dobře to schovejte."
 NOVÉ:  „Zapište si, co jste dnes viděli. Připište datum a dobře to schovejte."
 
-[159] Leták 5
+[160] Leták 5
 STARÉ: „Skládala A. V., devět a tři čtvrtě roku."
 NOVÉ:  „Poskládala A. V., devět let a tři čtvrtě."
 
-[160] Leták 6
+[161] Leták 6
 STARÉ: „Kdo mlčí, souhlasí. Kdo souhlasí, podepíše. Kdo podepíše, zapomene."
 NOVÉ:  „Kdo mlčí, souhlasí. Kdo souhlasí, podepíše. A kdo podepíše, zapomene."
 
-[161] Leták 7
+[162] Leták 7
 STARÉ: „Budou říkat, že to nebylo tak zlé. Zeptejte se jich, kdo chybí."
 NOVÉ:  „Budou vám říkat, že to nebylo tak hrozné. Zeptejte se jich, kdo chybí."
 
-[162] Leták 8
+[163] Leták 8
 STARÉ: „Zima není argument."
 NOVÉ:  „Že je zima, není výmluva."
 
-[163] Leták 9
+[164] Leták 9
 STARÉ: „Půjčte to sousedovi. Pokud takového nemáte, buďte jím."
 NOVÉ:  „Půjčte to sousedovi, kterému věříte. A když žádného takového nemáte, buďte takovým sousedem vy."
 
-[164] Leták 10
+[165] Leták 10
 STARÉ: „Máma říká, že kamna jsou slib."
 NOVÉ:  „Maminka říká, že dokud se v kamnech topí, někdo na tebe čeká."
 
-[165] Leták 11
+[166] Leták 11
 STARÉ: „Když někdo klepe, otevřete."
 NOVÉ:  „Když někdo klepe, otevřete mu."
 
-[166] Leták 12
+[167] Leták 12
 STARÉ: „Je jich dvě stě. Počítala jsem to."
 NOVÉ:  „Je jich přesně dvě stě. Počítala jsem je."

@@ -1,6 +1,6 @@
 ﻿KIKIMORA: repliky k nadabování (čeština)
 
-Replik: 70, dohromady zhruba 9 minut řeči.
+Replik: 71, dohromady zhruba 9 minut řeči.
 
 POSTAVY
   KOLÁŘ     Jan Kolář, dispečer, starší muž. Mluví z vysílačky a z telefonu.
@@ -379,36 +379,41 @@ Vypravěč pod závěrečným obrazem.
   Nálada:  laskavě, s úlevou
   Text:    Podáte mu dvanáct letáků přeložených natřikrát. Jeden si přečte a chvíli se dívá na silnici. Pak si ho schová pod kabát, na levou stranu.
 
+57-vypravec-konec-nameSecret-2.mp3
+  Kdo:     VYPRAVĚČ
+  Nálada:  laskavě, s úlevou
+  Text:    Nosí ho tam skoro jedenáct let. V listopadu 1989 ho připíchne na lípu a poprvé ho nikdo nestrhne.
+
 
 ==== Konec 2: podpis ====
 Vypravěč pod závěrečným obrazem.
 
-57-vypravec-konec-sign-1.mp3
+58-vypravec-konec-sign-1.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  klidně, jako vyprávění
   Text:    Ten formulář je opravdu krátký.
 
-58-vypravec-konec-sign-2.mp3
+59-vypravec-konec-sign-2.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  klidně, jako vyprávění
   Text:    V dodávce je teplo a silnice je prohrnutá. Nikdo se tě na nic neptá. Překvapí tě, jak je to příjemné.
 
-59-vypravec-konec-sign-3.mp3
+60-vypravec-konec-sign-3.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  klidně, jako vyprávění
   Text:    V lednu dostaneš lepší místo. Na jaře byt.
 
-60-vypravec-konec-sign-4.mp3
+61-vypravec-konec-sign-4.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  vážně, pomalu
   Text:    Někdy v noci se z trubek ozve klepání. Třikrát krátce, pak chvíli nic.
 
-61-vypravec-konec-sign-5.mp3
+62-vypravec-konec-sign-5.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  vážně, pomalu
   Text:    „To je jen vzduch v potrubí," řekneš, i když jsi doma sám.
 
-62-vypravec-konec-sign-6.mp3
+63-vypravec-konec-sign-6.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  vážně, pomalu
   Text:    31. prosince 1979. Zvoní telefon. Nějaký starý pán shání četu do Hluchova. A za vyhaslými kamny se roztočí kolovrat.
@@ -417,32 +422,32 @@ Vypravěč pod závěrečným obrazem.
 ==== Konec 3: hlas ====
 Vypravěč pod závěrečným obrazem.
 
-63-vypravec-konec-voice-1.mp3
+64-vypravec-konec-voice-1.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  klidně, jako vyprávění
   Text:    Je půlnoc. V ampliónech zapraská a ozve se starý muž. Nejdřív řekne svoje vlastní jméno.
 
-64-vypravec-konec-voice-2.mp3
+65-vypravec-konec-voice-2.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  vážně, pomalu
   Text:    Čtyřicet lidí na návsi to říká s ním. Ta slova znají už deset let.
 
-65-vypravec-konec-voice-3.mp3
+66-vypravec-konec-voice-3.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  klidně, jako vyprávění
   Text:    Červená nit dojde k poslednímu podpisu a zastaví se. Pak ji někdo začne opatrně namotávat zpátky.
 
-66-vypravec-konec-voice-4.mp3
+67-vypravec-konec-voice-4.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  laskavě, s úlevou
   Text:    Daleko odtud si noční dispečer sundá sluchátka. Na dvoře zastavilo auto a po schodech někdo jde. Vezme si sváteční kabát a odemkne jim.
 
-67-vypravec-konec-voice-5.mp3
+68-vypravec-konec-voice-5.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  laskavě, s úlevou
   Text:    U silnice za vesnicí stojí za sebou tři staré dodávky. Někdo jim z předních skel ometl sníh.
 
-68-vypravec-konec-voice-6.mp3
+69-vypravec-konec-voice-6.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  laskavě, s úlevou
   Text:    Za rok na Silvestra telefon nezazvoní. Stejně nejdeš spát. O půlnoci třikrát zaklepeš na trubku. A někde v domě ti někdo zaklepe zpátky.
@@ -450,12 +455,12 @@ Vypravěč pod závěrečným obrazem.
 
 ==== ZÁVĚR ====
 
-69-vypravec-jmeno.mp3
+70-vypravec-jmeno.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  vážně, pomalu
   Text:    Anežka Vránová. Třetího března 1959. Číslo popisné sedmnáct.
 
-70-vypravec-venovani.mp3
+71-vypravec-venovani.mp3
   Kdo:     VYPRAVĚČ
   Nálada:  vážně, pomalu
   Text:    Pro všechny, kterých se ptali a kteří řekli, že tam nikdo není.
