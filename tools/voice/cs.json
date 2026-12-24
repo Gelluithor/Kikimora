@@ -37,9 +37,9 @@
  {
   "who": "k",
   "key": "And... if somebody knocks, do not go to look. Pipes. Old pipes.",
-  "text": "A... kdybyste slyšeli klepání, nechoďte za ním. To jsou jen trubky. Staré trubky.",
+  "text": "A... kdybyste tam slyšeli klepání, nechoďte za ním. To jsou jen trubky. Staré trubky.",
   "mood": "afraid",
-  "say": "A... kdybyste slyšeli klepání, nechoďte za ním. To jsou jen trubky. Staré trubky."
+  "say": "A... kdybyste tam slyšeli klepání, nechoďte za ním. To jsou jen trubky. Staré trubky."
  },
  {
   "who": "k",
@@ -121,9 +121,9 @@
  {
   "who": "k",
   "key": "Seventeen. Up the lane, past the chapel. In there she does not spin. You will not hear her coming.",
-  "text": "Sedmnáctka. Běžte úvozem za kapličku. Tam kolovrat neuslyšíte. Ani ji, až půjde k vám.",
+  "text": "Sedmnáctka. Běžte úvozem za kapličku. Tam kolovrat neuslyšíte. A ani ji, až půjde k vám.",
   "mood": "hush",
-  "say": "Sedmnáctka. Běžte úvozem za kapličku. Tam kolovrat neuslyšíte. Ani ji, až půjde k vám."
+  "say": "Sedmnáctka. Běžte úvozem za kapličku. Tam kolovrat neuslyšíte. A ani ji, až půjde k vám."
  },
  {
   "who": "k",
@@ -142,9 +142,9 @@
  {
   "who": "k",
   "key": "She hears it too. She is leaving. Go to the shed.",
-  "text": "Ona ho slyší taky. Už odchází. Běžte do kůlny.",
+  "text": "Ona ho taky slyší. Už odchází. Běžte do kůlny.",
   "mood": "hush",
-  "say": "Ona ho slyší taky. Už odchází. Běžte do kůlny."
+  "say": "Ona ho taky slyší. Už odchází. Běžte do kůlny."
  },
  {
   "who": "k",
@@ -177,9 +177,9 @@
  {
   "who": "k",
   "key": "I hear it. I always hear it. Pipes, I used to say. Air in the ducts.",
-  "text": "Slyším to. Slyším to pořád. Vždycky jsem říkal, že jsou to trubky. Že je to vzduch v potrubí.",
+  "text": "Slyším to. Pořád to slyším. Vždycky jsem říkal, že jsou to trubky. Že je to vzduch v potrubí.",
   "mood": "broken",
-  "say": "Slyším to. Slyším to pořád. Vždycky jsem říkal, že jsou to trubky. Že je to vzduch v potrubí."
+  "say": "Slyším to. Pořád to slyším. Vždycky jsem říkal, že jsou to trubky. Že je to vzduch v potrubí."
  },
  {
   "who": "k",
@@ -212,9 +212,9 @@
  {
   "who": "k",
   "key": "There is no work order. There never was. I type one every year.",
-  "text": "Žádný příkaz k práci neexistuje. Nikdy neexistoval. Píšu ho sám, každý rok znovu.",
+  "text": "Žádný příkaz k práci neexistuje. Nikdy neexistoval. Píšu ho sám. Každý rok znovu a znovu.",
   "mood": "guilt",
-  "say": "Žádný příkaz k práci neexistuje. Nikdy neexistoval. Píšu ho sám, každý rok znovu."
+  "say": "Žádný příkaz k práci neexistuje. Nikdy neexistoval. Píšu ho sám. Každý rok znovu a znovu."
  },
  {
   "who": "k",
@@ -254,9 +254,9 @@
  {
   "who": "k",
   "key": "The valves need to warm up. Forty seconds. Watch the door. If you look at them they cannot come in.",
-  "text": "Elektronky se musejí nahřát, trvá to čtyřicet vteřin. Hlídejte dveře. Dokud se na ně díváte, dovnitř nemůžou.",
+  "text": "Elektronky se musí nahřát, trvá to čtyřicet vteřin. Hlídejte dveře. Dokud se na ně díváte, dovnitř nemůžou.",
   "mood": "urgent",
-  "say": "Elektronky se musejí nahřát, trvá to čtyřicet vteřin. Hlídejte dveře. Dokud se na ně díváte, dovnitř nemůžou."
+  "say": "Elektronky se musí nahřát, trvá to čtyřicet vteřin. Hlídejte dveře. Dokud se na ně díváte, dovnitř nemůžou."
  },
  {
   "who": "t",
@@ -282,16 +282,16 @@
  {
   "who": "k",
   "key": "You found their notebooks. Jirka. The one who rang the works. The one who covered his ears. ... I typed those orders. I never asked what became of them.",
-  "text": "Našli jste jejich zápisky. Jirkovy. Toho, co volal na závod. I toho, co si zacpával uši. ... Ty příkazy jsem jim psal já. A nikdy jsem se nezeptal, co se s nimi stalo.",
+  "text": "Našli jste jejich zápisky. Jirkovy. Toho, co volal na závod. I toho, co si zacpával uši. ... Ty příkazy jsem jim psal já. A nikdy jsem se jich nezeptal, co se s nimi stalo.",
   "mood": "guilt",
-  "say": "Našli jste jejich zápisky. Jirkovy. Toho, co volal na závod. I toho, co si zacpával uši. ... Ty příkazy jsem jim psal já. A nikdy jsem se nezeptal, co se s nimi stalo."
+  "say": "Našli jste jejich zápisky. Jirkovy. Toho, co volal na závod. I toho, co si zacpával uši. ... Ty příkazy jsem jim psal já. A nikdy jsem se jich nezeptal, co se s nimi stalo."
  },
  {
   "who": "k",
   "key": "There is one signature she has not crossed out. Put your radio to the microphone. ... Let me say it myself.",
-  "text": "Zbývá jeden podpis, který ještě nepřeškrtla. Můj. Přiložte vysílačku k mikrofonu. ... Řeknu to sám.",
+  "text": "Zbývá ještě jeden podpis, který nepřeškrtla. Můj. Přiložte vysílačku k mikrofonu. ... Řeknu to sám.",
   "mood": "firm",
-  "say": "Zbývá jeden podpis, který ještě nepřeškrtla. Můj. Přiložte vysílačku k mikrofonu. ... Řeknu to sám."
+  "say": "Zbývá ještě jeden podpis, který nepřeškrtla. Můj. Přiložte vysílačku k mikrofonu. ... Řeknu to sám."
  },
  {
   "who": "k",

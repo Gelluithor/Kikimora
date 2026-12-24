@@ -52,7 +52,7 @@ Jan Kolář, noční dispečer, kolem sedmdesáti. Unavený, laskavý, něco taj
     Za chvíli uvidíte náves. Vlevo od lípy je hasičárna a v ní kamna. Hned si zatopte, nebo tam umrznete.
 
 06  (vystrašeně)
-    A... kdybyste slyšeli klepání, nechoďte za ním. To jsou jen trubky. Staré trubky.
+    A... kdybyste tam slyšeli klepání, nechoďte za ním. To jsou jen trubky. Staré trubky.
 
 --- Zapnuli proud v trafostanici.
 
@@ -102,7 +102,7 @@ Jan Kolář, noční dispečer, kolem sedmdesáti. Unavený, laskavý, něco taj
 --- V domě číslo 17.
 
 18  (šeptem)
-    Sedmnáctka. Běžte úvozem za kapličku. Tam kolovrat neuslyšíte. Ani ji, až půjde k vám.
+    Sedmnáctka. Běžte úvozem za kapličku. Tam kolovrat neuslyšíte. A ani ji, až půjde k vám.
 
 19  (provinile, těžko se mu mluví)
     Jak to vím? ... Měl jsem spoustu nocí na to, abych o tom přemýšlel.
@@ -113,7 +113,7 @@ Jan Kolář, noční dispečer, kolem sedmdesáti. Unavený, laskavý, něco taj
     Už se točí, že ano? Slyším ho i přes vysílačku.
 
 21  (šeptem)
-    Ona ho slyší taky. Už odchází. Běžte do kůlny.
+    Ona ho taky slyší. Už odchází. Běžte do kůlny.
 
 --- Příchod do továrny Linex.
 
@@ -134,7 +134,7 @@ Jan Kolář, noční dispečer, kolem sedmdesáti. Unavený, laskavý, něco taj
 --- Klepání.
 
 26  (zlomeně)
-    Slyším to. Slyším to pořád. Vždycky jsem říkal, že jsou to trubky. Že je to vzduch v potrubí.
+    Slyším to. Pořád to slyším. Vždycky jsem říkal, že jsou to trubky. Že je to vzduch v potrubí.
 
 27  (smutně, pomalu)
     Zaklepejte jí zpátky. To ještě nikdo neudělal.
@@ -151,7 +151,7 @@ Jan Kolář, noční dispečer, kolem sedmdesáti. Unavený, laskavý, něco taj
     Zamkl jsem to já. Ředitel to nařídil a já otočil klíčem. Slyšel jsem ji. Zeptal se mě, jestli tam někdo je, a já řekl, že ne.
 
 31  (provinile, těžko se mu mluví)
-    Žádný příkaz k práci neexistuje. Nikdy neexistoval. Píšu ho sám, každý rok znovu.
+    Žádný příkaz k práci neexistuje. Nikdy neexistoval. Píšu ho sám. Každý rok znovu a znovu.
 
 32  (naléhavě, rychle)
     U kanálu je moje skříňka, číslo jedenačtyřicet. Vezměte si z ní klíč. A pak utíkejte. Teď už ví, že to víte.
@@ -177,15 +177,15 @@ Jan Kolář, noční dispečer, kolem sedmdesáti. Unavený, laskavý, něco taj
 --- Zesilovač v rozhlase se nahřívá.
 
 37  (naléhavě, rychle)
-    Elektronky se musejí nahřát, trvá to čtyřicet vteřin. Hlídejte dveře. Dokud se na ně díváte, dovnitř nemůžou.
+    Elektronky se musí nahřát, trvá to čtyřicet vteřin. Hlídejte dveře. Dokud se na ně díváte, dovnitř nemůžou.
 
 --- Kolář mluví o předchozích četách.
 
 41  (provinile, těžko se mu mluví)
-    Našli jste jejich zápisky. Jirkovy. Toho, co volal na závod. I toho, co si zacpával uši. ... Ty příkazy jsem jim psal já. A nikdy jsem se nezeptal, co se s nimi stalo.
+    Našli jste jejich zápisky. Jirkovy. Toho, co volal na závod. I toho, co si zacpával uši. ... Ty příkazy jsem jim psal já. A nikdy jsem se jich nezeptal, co se s nimi stalo.
 
 42  (pevně, rozhodně)
-    Zbývá jeden podpis, který ještě nepřeškrtla. Můj. Přiložte vysílačku k mikrofonu. ... Řeknu to sám.
+    Zbývá ještě jeden podpis, který nepřeškrtla. Můj. Přiložte vysílačku k mikrofonu. ... Řeknu to sám.
 
 --- Rada: ohřát se u kamen.
 

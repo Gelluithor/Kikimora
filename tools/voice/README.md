@@ -17,5 +17,5 @@ Speech recognition only measures; it is not part of the game.
 
 ## Recorded by a person
 
-The Czech phone voice (37 to 39) and the Czech narrator (49 to 70) are a person's own recording: `dabing/nahravky/`, with the times of the lines in the json beside it.
+All Czech lines but number 1 (counted from 0; 02 in `dabing/repliky.txt`) are people's own recordings: `dabing/nahravky/`, with the times of the lines in the json beside it.
 `python live.py lines.json recording.wav live` cleans and cuts it (the wav is the mp3 decoded to 48 kHz); `picks.json` puts those files in place of the made ones, then steps 4 and 5 as above.
