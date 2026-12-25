@@ -1,6 +1,6 @@
 ﻿KIKIMORA: repliky k nadabování, česky i anglicky
 
-Replik je 71 v každém jazyce: Kolář 46, hlas v telefonu 3, vypravěčka 22.
+Replik je 70 v každém jazyce: Kolář 46, hlas v telefonu 3, vypravěčka 21.
 Číslo je u stejné repliky v obou jazycích stejné.
 
 JAK NA TO
@@ -310,9 +310,6 @@ Vypráví závěr hry. Klidně, zblízka, jako by to říkala jednomu člověku.
 70  (vážně, pomalu)
     Anežka Vránová. Třetího března devatenáct set padesát devět. Číslo popisné sedmnáct.
 
-71  (vážně, pomalu)
-    Pro všechny, kterých se ptali a kteří řekli, že tam nikdo není.
-
 
 ============================================================
 ČÁST 2: ANGLICKY
@@ -602,6 +599,3 @@ Vypráví závěr hry. Klidně, zblízka, jako by to říkala jednomu člověku.
 
 70  (vážně, pomalu)
     Anežka Vránová. The third of March nineteen fifty-nine. House number seventeen.
-
-71  (vážně, pomalu)
-    For everyone who was asked, and said no one was there.
