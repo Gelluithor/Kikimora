@@ -15,7 +15,7 @@ const footprints = (z, pts, small) => { const t = paint('foot', 16, 32, (x) => {
   pts.forEach(([x, y, a], i) => z.b.at(x + (i % 2 ? .13 : -.13) * Math.cos(a), .03, y + (i % 2 ? .13 : -.13) * Math.sin(a), -a, b => b.quad(small === 'hen' ? hen : t, [-.12, 0, .18], [.12, 0, .18], [.12, 0, -.18], [-.12, 0, -.18]))); };
 
 export function road() {
-  const W = 44, H = 132, z = new Zone('road', { outdoor: true, size: [W, H], amb: [.25, .28, .33], fog: ['#76818c', 1.5, 25], power: () => 0, surface: 'snow', cold: .55, reverb: .12, snow: .85 });
+  const W = 44, H = 132, z = new Zone('road', { outdoor: true, size: [W, H], amb: [.25, .28, .33], fog: ['#76818c', 1.5, 25], power: () => 0, surface: 'snow', cold: .75, reverb: .12, snow: .85 });
   const cx = q => 22 + Math.sin(q / 17) * 5 * Math.min(1, (132 - q) / 25); z.cx = cx;
   ground(z, W, H, (x, y) => Math.abs(x - cx(y)) < 2.6 ? 'road' : 'snow', .22);
   for (let q = 1; q < H; q += 2.1) for (const s of [-1, 1]) { const c = cx(q); for (let k = 0; k < 4; k++) { const x = c + s * (4.6 + k * 3.4 + z.R() * 2.2), y = q + z.R() * 2; if (x > .6 && x < W - .6) prop.spruce(z, x, y, .75 + z.R() * .6, k < 1); } if (z.R() < .4) prop.mound(z, c + s * 3.4, q, .9, .3); }
@@ -54,7 +54,7 @@ export function road() {
 }
 
 export function village() {
-  const S = 110, z = new Zone('village', { outdoor: true, size: [S, S], amb: [.23, .26, .31], fog: ['#7f8a95', 2, 27], power: PW, surface: 'snow', cold: .5, reverb: .22, snow: 1 });
+  const S = 110, z = new Zone('village', { outdoor: true, size: [S, S], amb: [.23, .26, .31], fog: ['#7f8a95', 2, 27], power: PW, surface: 'snow', cold: .95, reverb: .22, snow: 1 });
   const R = z.R;
   const kind = (x, y) => {
     const onRoad = (Math.abs(x - 55 - Math.sin(y / 9) * .8) < 2.6 && y > 14.5) || (dist2(x, y, 55, 60) < 13.5 && dist2(x, y, 55, 58) > 3.6); if (onRoad) return 'road';
@@ -131,7 +131,7 @@ export function village() {
 }
 
 export function marsh() {
-  const W = 50, H = 112, z = new Zone('marsh', { outdoor: true, size: [W, H], amb: [.21, .25, .3], fog: ['#7a8a94', 1.5, 21], power: () => 0, surface: 'snow', cold: .8, reverb: .15, snow: .5 });
+  const W = 50, H = 112, z = new Zone('marsh', { outdoor: true, size: [W, H], amb: [.21, .25, .3], fog: ['#7a8a94', 1.5, 21], power: () => 0, surface: 'snow', cold: 1.15, reverb: .15, snow: .5 });
   const shore = (x, y) => { const e = 25 + Math.sin(y / 11) * 6; return Math.abs(x - e) < 14 + Math.sin(y / 5) * 1.5 && y > 14 && y < 96; }; z.ice = (x, y) => shore(x, y) && dist2(x, y, 25, 100) > 6;
   const LN = [[25, 97], [31, 86], [20, 76], [30, 65], [35, 54], [24, 45], [16, 35], [26, 26], [25, 15]]; z.lanterns = LN.map(p => ({ x: p[0], z: p[1] }));
   ground(z, W, H, (x, y) => shore(x, y) ? 'ice' : 'snow', .2);

@@ -6,7 +6,7 @@ const PI = Math.PI;
 const FOG = ['#06080b', 2, 24];
 
 export function fire() {
-  const z = new Zone('fire', { amb: [.085, .095, .12], fog: FOG, power: PW, surface: 'stone', indoorCold: .12 });
+  const z = new Zone('fire', { amb: [.085, .095, .12], fog: FOG, power: PW, surface: 'stone', indoorCold: .2 });
   z.plan(['GGGGGGGSSSS', 'GGGGGGGSSSS', 'GGGGGGGSSSS', 'GGGGGGGSSSS', 'GGGGGGGKKKK', 'GGGGGGGKKKK', 'GGGGGGGKKKK'], { G: { floor: 'concrete', wall: 'dadoR', dado: 1, h: 3.2 }, S: { floor: 'planks', wall: 'dado', dado: 1 }, K: { floor: 'concrete', wall: 'brick' } },
     [{ x: 5, z: 7, dir: 'n', frame: 'metalD' }, { id: 'ds', x: 7, z: 2, dir: 'w', label: L('Door', 'Dveře') }, { id: 'dk', x: 7, z: 5, dir: 'w', tex: 'metaldoor', label: L('SKLAD: store', 'Sklad') }]);
   z.b.card('door', 5.5, 0, 6.98, 1, 2.1, PI); z.solid(5.5, 7.1, 1.2, .2, { h: 3 }); z.spawn('in', 5.5, 6, 0); z.exit('out', 5.5, 6.9, L('Go outside', 'Ven na náves'), { zone: 'village', spawn: 'fire' });
@@ -22,7 +22,7 @@ export function fire() {
   z.b.at(7.03, 1.25, 1, HP, b => { b.box('wood', 0, 0, 0, .9, .6, .04); ['TRAFO', 'ŠKOLA', 'MNV', 'KAPLE'].forEach((t, i) => { b.card(sign(t, { w: 48, h: 16, border: null }), -.32 + i * .215, .42, .045, .19, .07); b.box('metal', -.32 + i * .215, .36, .045, .012, .012, .05); b.box('metal', -.32 + i * .215, .36, .067, .012, .03, .008); }); });
   z.item('kTrafo', 7.083, 1.597, 1.32, { mesh: hung, ry: HP, act: g => g.say('keyTrafo') });
   z.look('board', 7.1, 1.5, .8, 'Four hooks: TRAFO, ŠKOLA, MNV, KAPLE. Three of the keys are missing.', 'Čtyři háčky: TRAFO, ŠKOLA, MNV, KAPLE. Tři klíče chybí.');
-  prop.phone(z, 8.9, 3.3, .78, 0); z.pick('tea1', 'tea', 8.2, .78, 3.2); z.leaflet(3, 10.72, .48, 3.35);
+  prop.phone(z, 8.9, 3.3, .78, 0); z.leaflet(3, 10.72, .48, 3.35);
   // store
   prop.coal(z, 10.2, 6.2, 1); z.pick('coal1', 'coal', 9.6, .28, 5.85, 2); prop.shelf(z, 9, 4.2, 0, { w: 1.8, t: 'planks', h: .9 }); z.item('matches', 8.6, .95, 4.25); z.fuse('store', 9.3, .97, 4.25); z.pick('fl1', 'flare', 9.75, .95, 4.2); prop.crate(z, 7.5, 6.55); prop.bulb(z, 9, 5.5, 2.8, { i: .8 }); z.lamp(9, 1.6, 5.4, [.35, .42, .6], .5, 3.4, false);
   z.look('flares', 9.75, 1.1, 4.2, 'A signal pistol, vz. 44, and one flare. It will not kill anything. It will make it look away.', 'Signální pistole vz. 44 a světlice. Nic nezabije. Ale přinutí to uhnout pohledem.', { when: F => !F['p:fire:fl1'] });
@@ -30,7 +30,7 @@ export function fire() {
 }
 
 export function trafo() {
-  const z = new Zone('trafo', { amb: [.075, .085, .105], fog: FOG, power: F => F.power && !F.marshOut || F.linexOff ? 1 : .0, surface: 'stone', indoorCold: .2 });
+  const z = new Zone('trafo', { amb: [.075, .085, .105], fog: FOG, power: F => F.power && !F.marshOut || F.linexOff ? 1 : .0, surface: 'stone', indoorCold: .3 });
   z.plan(['PPPPPCCC', 'PPPPPCCC', 'PPPPPCCC', 'PPPPPMMM', 'PPPPPMMM', 'PPPPPMMM'], { P: { floor: 'concrete', wall: 'dadoB', dado: 1, h: 3.6 }, C: { floor: 'concrete', wall: 'brickD', h: 3.6 }, M: { floor: 'concrete', wall: 'dadoB', dado: 1, h: 3.6 } }, [{ x: 2, z: 6, dir: 'n', frame: 'metalD' }, { x: 5, z: 4, dir: 'w' }, { x: 5, z: 1, dir: 'w', h: 2.2 }]);
   z.b.card('metaldoor', 2.5, 0, 5.98, 1, 2.1, PI); z.solid(2.5, 6.1, 1.2, .2, { h: 3 }); z.spawn('in', 2.5, 5, 0); z.exit('out', 2.5, 5.9, L('Go outside', 'Ven'), { zone: 'village', spawn: 'trafo' });
   z.b.card('grate', 5, 0, 1.5, 1, 2.2, HP, { uv: [0, 0, 4, 8] }); z.solid(5, 1.5, .1, 1, { h: .4 });
@@ -52,7 +52,7 @@ export function trafo() {
   z.b.box('metalD', 7.88, 1.1, 4.6, .2, .8, .6); z.b.card(sign('LINEX\nkWh', { w: 64, h: 48 }), 7.77, 1.62, 4.6, .4, .24, -HP); z.dyn({ x: 7.77, y: 1.32, z: 4.6 }, b => { b.cyl('metal', 0, 0, 0, .13, .13, .02, 9, { bot: true }); b.box('metalR', .1, 0, 0, .05, .03, .03); }, (o, F, dt) => { if (!F.linexOff) o.rotation.y += dt * 5; });
   z.look('meter', 7.7, 1.4, 4.6, 'The LINEX meter. The disc turns steadily. With no fuses and no mains it turns steadily.', 'Elektroměr LINEX. Kotouč se pravidelně točí. Bez pojistek a bez proudu se pravidelně točí.', { when: F => !F.marshOut });
   z.use({ id: 'linex', x: 7.6, y: 1.2, z: 3.6, hold: 5, label: L('Pull the LINEX feeder (hold)', 'Vytrhnout přívod LINEX (držet)'), when: F => F.marshOut && !F.linexOff, act: g => { g.set('linexOff'); g.sfx('powerup', 7, 4); g.sfx('scream', 7, 4); g.say('linexOff'); g.save(); } });
-  z.b.box('metalR', 7.85, .9, 3.6, .25, .5, .3); z.fuse('trafo', 7.5, .82, 5.5); prop.crate(z, 7.5, 5.5, 0, { s: .9 }); prop.bulb(z, 2.6, 3, 3.6); prop.bulb(z, 6.5, 4.5, 3.6, { i: .9 }); z.lamp(2.5, 2.5, 5, [.32, .42, .62], .6, 5, false); z.pick('bl0', 'blade', 4.6, .77, 5.5); prop.table(z, 4.4, 5.55, 0, { w: .9, d: .5 });
+  z.b.box('metalR', 7.85, .9, 3.6, .25, .5, .3); z.fuse('trafo', 7.5, .82, 5.5); prop.crate(z, 7.5, 5.5, 0, { s: .9 }); prop.bulb(z, 2.6, 3, 3.6); prop.bulb(z, 6.5, 4.5, 3.6, { i: .9 }); z.lamp(2.5, 2.5, 5, [.32, .42, .62], .6, 5, false); prop.table(z, 4.4, 5.55, 0, { w: .9, d: .5 });
   return z.finish();
 }
 
@@ -93,7 +93,7 @@ export function pub() {
   // the chairman's coat: the key looks out of the left pocket
   z.b.box('woodD', 14.02, 1.72, 8.4, .04, .1, .3); z.b.limb('metal', [14.03, 1.76, 8.4], [14.13, 1.77, 8.4], .009, .009, 5); z.b.at(14.115, 1.77, 8.4, HP, b => { coat(b, 'clothK'); b.box('clothK', .11, -.8, .072, .12, .13, .022, { noao: true, tint: [.7, .7, .7] }); b.box('black', -.11, -.8, .072, .12, .13, .022, { noao: true }); }); z.item('kCellar', 14.187, 1.14, 8.29, { mesh: hung, ry: HP, label: L('Search the chairman\'s coat', 'Prohledat kabát předsedy') }); prop.bulb(z, 16, 9.5, 2.8, { i: .8 }); prop.wardrobe(z, 17.65, 7.7, -HP); z.pick('fl2', 'flare', 16.8, .02, 11.2);
   z.look('coats', 16.5, 1.3, 11.6, 'Forty coats. Outside it is minus twenty-one, and forty coats are still here.', 'Čtyřicet kabátů. Venku je minus jednadvacet a čtyřicet kabátů visí tady.');
-  prop.toilet(z, 20.4, 11.4, PI); prop.toilet(z, 21.5, 11.4, PI); prop.sink(z, 18.3, 9.4, HP); z.b.card('win', 18.04, 1.2, 9.4, .5, .7, HP, { lit: .2 }); prop.tube(z, 20, 9.5, HP, 2.8, { i: .7 }); z.pick('tea3', 'tea', 21.6, .02, 7.6);
+  prop.toilet(z, 20.4, 11.4, PI); prop.toilet(z, 21.5, 11.4, PI); prop.sink(z, 18.3, 9.4, HP); z.b.card('win', 18.04, 1.2, 9.4, .5, .7, HP, { lit: .2 }); prop.tube(z, 20, 9.5, HP, 2.8, { i: .7 });
   z.kiki = { when: F => (F.phone1 || F.mnvIn) && !F.marshOut, spin: [45, 80], lvl: 0 }; z.nests = [{ x: 19.4, z: 4 }, { x: 20.5, z: 10 }]; z.steps([[5, 9.2], [12, 3], [5, 3.7], [18, 6], [16, 9], [3, 11]]);
   return z.finish();
 }
@@ -110,7 +110,7 @@ export function cellar() {
   z.dyn({ x: 13.4, y: 0, z: 1.1 }, b => figure(b, .1), () => { }); z.solid(13.4, 1.1, .6, .6, { h: 1.7 }); z.item('kMnv', 13.48, .945, 1.428, { mesh: hung, label: L('Unwind the key from its fingers', 'Vymotat klíč z prstů'), act: (g) => { g.sfx('powerdown', 13, 3); g.fx('scare', { k: 'dark' }); g.set('cellarDark'); } }); z.doc('witness', 13.4, 1.3, 1.5, { bare: true, label: L('Examine the figure', 'Prohlédnout postavu') });
   // three stand here, one of them comes alive when the light goes
   for (const [x, y, ry, alive] of [[16.4, 1, 0, 1], [10.2, 1.2, 0, 0], [10.2, 12, PI, 0]]) z.witnesses.push({ x, z: y, ry, leash: 40, when: F => F.pubIn && !F.phone1, wake: F => alive && F['i:kMnv'] });
-  for (const [x, y] of [[4, 3], [13, 3.4], [5, 7], [13, 7], [4, 10.6], [13, 10.6]]) prop.bulb(z, x, y, 2.4, { drop: .3, i: .85, r: 5.5 }); z.leaflet(5, 11.4, .12, 12.55); z.pick('tea4', 'tea', 6.72, 1.74, 8.37); z.pick('bl2', 'blade', 7.2, .03, 12.2);
+  for (const [x, y] of [[4, 3], [13, 3.4], [5, 7], [13, 7], [4, 10.6], [13, 10.6]]) prop.bulb(z, x, y, 2.4, { drop: .3, i: .85, r: 5.5 }); z.leaflet(5, 11.4, .12, 12.55);
   return z.finish();
 }
 const CREWS = F => F['doc:crew75'] && F['doc:crew76'] && F['doc:crew77'] && F['doc:locker41'];
@@ -140,7 +140,7 @@ export function mnv() {
   for (let r = 0; r < 3; r++) for (const x of [2.6, 6.8]) prop.bench(z, x, 10.4 + r * 1.15, 0, { w: 3 }); prop.table(z, 4.8, 8.75, 0, { w: 3.4, d: .8, cloth: 'cloth' }); prop.portrait(z, 4, 8, 0, 'lenin'); prop.portrait(z, 5.6, 8, 0, 'brezhnev'); z.b.card(sign('JEDNOMYSLNĚ', { w: 256, h: 40, bg: '#9c2a22', fg: '#efe5c8', border: null }), 4.8, 2.4, 8.05, 4, .6, 0); z.doc('minutes', 4.6, .79, 8.8); prop.tube(z, 4, 11, 0, 3.2); prop.tube(z, 9, 11, 0, 3.2); for (const x of [2, 6]) prop.window(z, x, 13.97, PI, { curtain: 'cloth' }); prop.wardrobe(z, 11.6, 13.2, -HP);
   z.look('hands', 5.6, 1, 8.7, 'A wooden box for ballots. It is full. Every paper is folded, and every paper is blank.', 'Dřevěná volební schránka. Plná. Každý lístek je přeložený a každý je prázdný.'); z.b.box('wood', 5.6, .77, 8.7, .3, .3, .25);
   // staff kitchen: the warm room
-  z.stove('mnv', 25.4, 10.4, -HP); z.clock(23, 8, 0); prop.kitchen(z, 21, 13.65, PI, { w: 1.8 }); prop.table(z, 23, 11.6, 0, { cloth: 'check', w: 1.2 }); prop.chair(z, 23, 12.3, PI); prop.tube(z, 22, 11, 0); z.pick('co3', 'coal', 25.3, .02, 11.4, 1); z.pick('tea6', 'tea', 22.8, .79, 11.6); prop.window(z, 26, 12.4, -HP, { curtain: 'check' }); prop.crate(z, 18.6, 13.4);
+  z.stove('mnv', 25.4, 10.4, -HP); z.clock(23, 8, 0); prop.kitchen(z, 21, 13.65, PI, { w: 1.8 }); prop.table(z, 23, 11.6, 0, { cloth: 'check', w: 1.2 }); prop.chair(z, 23, 12.3, PI); prop.tube(z, 22, 11, 0); z.pick('co3', 'coal', 25.3, .02, 11.4, 1); prop.window(z, 26, 12.4, -HP, { curtain: 'check' }); prop.crate(z, 18.6, 13.4);
   // broadcasting room, the end of everything
   z.b.box('metalG', 24, 0, .45, 2.8, 1.9, .6); z.solid(24, .45, 2.8, .7, { h: 1.9 }); for (let i = 0; i < 4; i++) z.b.card(paint('dial', 32, 32, x => { x.fillStyle = '#1d211d'; x.fillRect(0, 0, 32, 32); x.fillStyle = '#d9cfa8'; x.beginPath(); x.arc(16, 20, 12, 3.14, 6.28); x.fill(); x.strokeStyle = '#8a1f1a'; x.beginPath(); x.moveTo(16, 20); x.lineTo(9, 11); x.stroke(); }), 23 + i * .6, 1.35, .765, .36, .36, 0, { lit: -.8 });
   for (let i = 0; i < 6; i++) z.dyn({ x: 23 + i * .4, y: 1.9, z: .5 }, b => { b.cyl('win', 0, 0, 0, .06, .05, .2, 7); b.box('glow', 0, .04, 0, .03, .1, .03, { tint: [1, .5, .15], lit: 2, noao: true }); }, (m, F) => { m.visible = !!F.ampWarm || !!F.ampOn; });
