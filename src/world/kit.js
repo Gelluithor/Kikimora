@@ -198,10 +198,10 @@ export class Zone {
     const swing = d.swing || 1, metal = /metal/.test(d.tex || ''), pa = .135 - lap(0), pb = w - .135 + lap(1), lw = w === 1 ? pb + .029 - pa : w / 2 - .003 - pa, lv = pb - w / 2 - .003; // pa, pb: the hinges, 35 mm inside the jambs; lw, lv: from the hinge to the free edge
     const leaf = (b, l, k) => b.box({ side: 'woodD', front: d.tex || 'door', back: d.tex || 'door' }, k * (l - .029) / 2, 0, 0, l + .029, h - .05, .06, { mir: -k });
     // the handle stands off the leaf on both sides; k = which way from the hinge
-    const grip = (b, k) => { const x = k * (k > 0 ? lw : lv) * .9, y = (h - .05) * .52; for (const s of [-1, 1]) b.grip(metal, x, y, s * .03, k, s); };
+    const grip = (b, k) => { if (d.nogrip) return; const x = k * (k > 0 ? lw : lv) * .9, y = (h - .05) * .52; for (const s of [-1, 1]) b.grip(metal, x, y, s * .03, k, s); };
     // a leaf has weight: the latch gives first, then it swings, overshoots a little when it opens and knocks once against the frame when it shuts
     const move = (o, t, dt) => { const u = o.userData; if (u.a === undefined) { u.a = t; u.v = 0; u.t = t; return u.a; } if (u.t !== t) { u.t = t; u.w = u.a === 0 ? .14 : 0; } if (u.w > 0) { u.w -= dt; return u.a; } if (u.a === t && !u.v) return t; for (let n = Math.ceil(dt / .012), s = dt / n; n--;) { u.v += ((t - u.a) * (t ? 17 : 24) - u.v * (t ? 5.4 : 5.2)) * s; u.a += u.v * s; if (!t && u.a * u.s <= 0) { u.a = 0; u.v *= -.22; if (Math.abs(u.v) < .3) u.v = 0; } } if (t) u.s = Math.sign(t); if (Math.abs(t - u.a) < .002 && Math.abs(u.v) < .02) { u.a = t; u.v = 0; } return u.a; };
-    this.dyn({ x: n ? d.x + pa : d.x, y: 0, z: n ? d.z : d.z + w - pa, ry }, b => { leaf(b, lw, 1); grip(b, 1); // seen from behind the picture turns over, the handle stays off the hinge
+    D.lw = lw; D.leaf = this.dyn({ x: n ? d.x + pa : d.x, y: 0, z: n ? d.z : d.z + w - pa, ry }, b => { leaf(b, lw, 1); grip(b, 1); // seen from behind the picture turns over, the handle stays off the hinge
     }, (o, F, dt) => { o.rotation.y = ry + move(o, F[flag] ? -1.5 * swing : 0, dt); });
     if (w > 1) this.dyn({ x: n ? d.x + pb : d.x, y: 0, z: n ? d.z : d.z + w - pb, ry }, b => { leaf(b, lv, -1); grip(b, -1); },
       (o, F, dt) => { o.rotation.y = ry + move(o, F[flag] ? 1.5 * swing : 0, dt); });
