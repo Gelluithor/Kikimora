@@ -142,11 +142,11 @@ function goTo(m) {
   const a = me.zone, b = m.zone, kind = !m.spawn ? null : a === 'mill' && b === 'offices' ? 'up' : (a === 'offices' && b === 'mill') || (a === 'pub' && b === 'cellar') ? 'down' : a === 'cellar' && b === 'pub' ? 'up' : a === 'mill' && b === 'dryers' ? 'lift-' : a === 'dryers' && b === 'mill' ? 'lift+' : a === 'dryers' && b === 'marsh' ? 'crawl' : a === 'marsh' && b === 'village' ? 'climb' : (a === 'road' && b === 'village') || (a === 'village' && b === 'road') ? 'walk' : null; if (V.pass.on) endPass();
   if (kind) { me.loading = 1; me.crouch = 0; S.vx = S.vz = 0; S.threat = 0; if (kind === 'up' || kind === 'down') audio.play('stone', { vol: .5 }); for (const id of [...audio.loops.keys()]) if (id.startsWith('z:') || ['wind', 'room', 'dread', 'whisp'].includes(id)) audio.loop(id, '', null); audio.hold(.12); V.pass.begin(kind, () => { endPass(); go(); U.fade.value = 1; }); U.fade.value = Math.max(U.fade.value, .99); return; }
   if (m.quick) { me.warm = 100; me.charge = 100; go(); U.fade.value = 1; return; }
-  if (m.spawn) { me.loading = 1; S.doorT = 1.05; audio.play(m.snd === 'snow' ? 'snow0' : m.snd === 'metal' ? 'bigdoor' : 'door', { vol: .8 }); ui.doorAnim(m.snd, LEAVES[m.zone === 'village' ? me.zone : m.zone]); setTimeout(() => mine() && go(), 1150); setTimeout(() => mine() && audio.play('doorshut', { vol: .5 }), 1600); }
+  if (m.spawn) { me.loading = 1; S.doorT = 1.05; audio.play(m.snd === 'snow' ? 'snow0' : m.snd === 'metal' ? 'bigdoor' : 'door', { vol: .8 }); const at = m.zone === 'village' ? me.zone : m.zone; ui.doorAnim(m.snd, LEAVES[at], DOUBLE.includes(at)); setTimeout(() => mine() && go(), 1150); setTimeout(() => mine() && audio.play('doorshut', { vol: .5 }), 1600); }
   else { me.warm = Math.max(me.warm, 80); me.charge = 100; me.down = 0; S.dead = 0; ui.card.className = ''; go(); U.fade.value = 1; }
 }
 // which door stands in front of you while the next place is put together
-const LEAVES = { fire: 'metaldoorR', trafo: 'metaldoor', pub: 'doorR', cellar: 'door', mnv: 'doorG', school: 'doorG', house: 'door', mill: 'metaldoorR' };
+const LEAVES = { fire: 'metaldoorR', trafo: 'metaldoor', pub: 'doorR', cellar: 'door', mnv: 'doorG', school: 'doorG', house: 'door', mill: 'metaldoorR' }, DOUBLE = ['mnv', 'mill'];
 function endPass() { V.pass.stop(); audio.loop('pass', '', null); audio.hold(1); document.body.classList.remove('stage'); }
 // stairs and the lift: the world is put away, one thing stands in the black and the camera moves by itself
 function passView(dt, rdt) {

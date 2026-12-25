@@ -1,0 +1,6 @@
+// Every way into a building seen from the square and from inside, side by side. node tools/entries.mjs
+import { launch, open, SHOT } from './lib.mjs'; const b = await launch(), p = await open(b, 'dev', { width: 480, height: 400 }), Z = (process.argv[2] || 'fire,trafo,pub,mnv,school,house,mill').split(',');
+await p.evaluate(() => { dev.start({ power: 1, orderRead: 1, seal: 1, mnvOut: 1, said: 1 }); G.dir.tick = () => { }; ui.hud.style.display = 'none'; ui.subtitle = () => { }; S.talk = []; });
+for (const z of Z) for (const side of ['out', 'in']) {
+  const o = await p.evaluate(([z, side]) => { S.talk = []; const [A, u] = side === 'out' ? ['village', zones.village.uses.find(u => u.id === z)] : [z, zones[z].uses.find(u => u.id === 'out')], s = zones[A].spawns[side === 'out' ? z : 'in']; if (!s) return Object.keys(zones[A]).join(); const [sx, sz] = Array.isArray(s) ? s : [s.x, s.z], d = Math.hypot(sx - u.x, sz - u.z) || 1, r = side === 'out' ? 3.4 : 2.9, x = u.x + (sx - u.x) / d * r, y = u.z + (sz - u.z) / d * r; dev.tp(A, x, y, Math.atan2(x - u.x, y - u.z), 0); return ''; }, [z, side]); if (o) console.log(z, side, o);
+  await p.waitForTimeout(800); await p.screenshot({ path: `${SHOT}ent-${z}-${side}.png` }); } console.log(p.errs.join('\n')); await b.close();

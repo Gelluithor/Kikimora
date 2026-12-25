@@ -45,9 +45,9 @@ export class UI {
   toastMsg(m) { const e = el('div', '', esc(T(m))); this.toast.append(e); setTimeout(() => e.classList.add('off'), 3600); setTimeout(() => e.remove(), 4400); }
   subtitle(who, text, secs) { this.log.push([who, text]); if (this.log.length > 14) this.log.shift(); this.sub.innerHTML = `<b>${esc(who)}</b> ${esc(text)}`; this.sub.className = 'on'; clearTimeout(this._st); this._st = setTimeout(() => this.sub.className = '', secs * 1000); }
   // the Resident Evil courtesy: a door, opening, while the next room is put in place
-  doorAnim(snd, leaf = 'door', ms = 1500) { // a frame in the dark, the real door in it: the handle goes down, the leaf swings away and you walk through
+  doorAnim(snd, leaf = 'door', two = false, ms = 1500) { // a frame in the dark, the real door in it: the handle goes down, the leaf swings away and you walk through
     this.door.innerHTML = ''; clearTimeout(this._dt); this._dt = setTimeout(() => { this.door.className = ''; this.door.innerHTML = ''; }, ms); if (snd === 'snow' || snd === 'stone') { this.door.className = 'on snow'; return; }
-    const w = el('div', 'dway ' + (snd === 'metal' || /metal/.test(leaf) ? 'm' : 'w'), '<s></s><div class="dleaf"><canvas></canvas><i></i><b></b></div><u></u>'), c = w.querySelector('canvas'), im = tex(leaf).image; c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0); this.door.append(w); this.door.className = 'on'; w.offsetWidth; w.classList.add('go');
+    const w = el('div', 'dway ' + (snd === 'metal' || /metal/.test(leaf) ? 'm' : 'w') + (two ? ' two' : ''), '<s></s>' + '<div class="dhalf"><div class="dleaf"><canvas></canvas><i></i><b></b></div></div>'.repeat(two ? 2 : 1) + '<u></u>'), im = tex(leaf).image; for (const c of w.querySelectorAll('canvas')) { c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0); } this.door.append(w); this.door.className = 'on'; w.offsetWidth; w.classList.add('go');
   }
   chapter(n) { if (this.card.classList.contains('end')) return; const c = CHAPTERS[n]; this.card.innerHTML = `<small>${tr('31 December 1978', '31. prosince 1978')} &nbsp; ${c.time}</small><h2>${esc(T(c.t))}</h2>`; this.card.className = 'on'; clearTimeout(this._ct); this._ct = setTimeout(() => { if (this.card.className === 'on') this.card.className = ''; }, 5200); }
   // ------ overlays
