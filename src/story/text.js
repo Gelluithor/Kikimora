@@ -84,8 +84,9 @@ Nálepka na předním skle je z roku 1977.`] },
 
 1.  STREET LIGHTING   (Osvětlení)
 2.  SCHOOL            (Škola)
-3.  PUB               (Hostinec)
-4.  COMMITTEE         (MNV)
+3.  SHOP              (Jednota)
+4.  PUB               (Hostinec)
+5.  COMMITTEE         (MNV)
 
 Wrong order trips the main breaker.
 
@@ -97,8 +98,9 @@ Added in pencil:
 
 1.  OSVĚTLENÍ
 2.  ŠKOLA
-3.  HOSTINEC
-4.  MNV
+3.  JEDNOTA
+4.  HOSTINEC
+5.  MNV
 
 Při chybném pořadí vypadne hlavní jistič.
 
@@ -707,7 +709,7 @@ export const GOALS = [
   { c: 1, f: 'stove:fire', z: 'fire', t: ['Get warm in the fire station, the red gate left of the square. Coal and matches are in the store (SKLAD), the stove is in the next room.', 'Zahřej se v hasičárně, má červená vrata vlevo na návsi. Uhlí a zápalky jsou ve skladu, kamna ve vedlejší místnosti.'] },
   { c: 1, f: 'i:kTrafo', z: 'fire', t: ['To switch the power on you need to get into the transformer station. The TRAFO key hangs in the fire station, on the wall in the room with the stove.', 'Abys zapnul proud, musíš se dostat do trafostanice. Klíč TRAFO visí v hasičárně na zdi v místnosti s kamny.'] },
   { c: 1, f: 'fusesIn', z: 'trafo', t: ['The transformer station TS 04 behind the pub needs three fuses. Find them and fit them in the box marked POJISTKY:', 'V trafostanici TS 04 za hospodou chybí tři pojistky. Najdi je a osaď do skříňky POJISTKY:'], list: [['fuse:store', ['in the fire station store (SKLAD)', 've skladu hasičárny']], ['fuse:booth', ['in the phone box on the square', 'v telefonní budce na návsi']], ['fuse:trafo', ['in the transformer station itself', 'přímo v trafostanici']]] },
-  { c: 1, f: 'power', z: 'trafo', t: ['Switch on the four lines in the transformer station. The order is on the paper on its wall.', 'Zapni v trafostanici čtyři linky. Správné pořadí je na papíru na zdi.'] },
+  { c: 1, f: 'power', z: 'trafo', t: ['Switch on the five lines in the transformer station. The order is on the paper on its wall.', 'Zapni v trafostanici pět linek. Správné pořadí je na papíru na zdi.'] },
   { c: 2, f: 'pubIn', z: 'pub', t: ['The power is on. Go to the pub U Lípy on the right side of the square and have the chairman sign your sheet.', 'Proud jde. Zajdi do hospody U Lípy na pravé straně návsi, předseda ti má podepsat výkaz.'] },
   { c: 2, f: 'doc:guests', z: 'pub', t: ['Nobody is in the pub. Find out who was supposed to be here: the guest list is on the bar.', 'V hospodě nikdo není. Zjisti, kdo tu měl být: seznam hostů leží na výčepu.'] },
   { c: 2, f: 'i:kCellar', z: 'pub', t: ['Find the chairman. The only locked door is the cellar and he has the key in his coat, in the pub cloakroom (ŠATNA).', 'Najdi předsedu. Zamčený je jen sklep a klíč od něj má předseda v kabátu. Kabát visí v šatně hospody.'] },

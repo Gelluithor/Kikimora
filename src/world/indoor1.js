@@ -36,14 +36,14 @@ export function trafo() {
   z.b.card('grate', 5, 0, 1.5, 1, 2.2, HP, { uv: [0, 0, 4, 8] }); z.solid(5, 1.5, .1, 1, { h: .4 });
   z.b.box('metalG', 6.6, 0, 1.4, 1.7, 1.9, 1.5); for (let i = 0; i < 3; i++) { z.b.cyl('white', 6.1 + i * .5, 1.9, 1.4, .09, .05, .4, 7); z.b.limb('metalD', [6.1 + i * .5, 2.3, 1.4], [6.1 + i * .5, 3.6, 1.1], .02, .02, 4); } for (let i = 0; i < 8; i++) z.b.box('metalD', 5.73, .3, .8 + i * .17, .08, 1.3, .06); z.lamp(6.6, 2.7, 1.4, [1, .2, .1], .7, 4, false);
   // breaker panel along the west wall
-  const br = [['ŠKOLA', 'skola'], ['OSVĚTLENÍ', 'svetla'], ['MNV', 'mnv'], ['HOSTINEC', 'pub']], order = ['svetla', 'skola', 'pub', 'mnv'], N = { skola: L('ŠKOLA (school)', 'ŠKOLA'), svetla: L('OSVĚTLENÍ (street lighting)', 'OSVĚTLENÍ'), mnv: L('MNV (committee)', 'MNV'), pub: L('HOSTINEC (pub)', 'HOSTINEC') };
-  z.b.box('metalG', .12, .3, 2.4, .24, 2.2, 3.4); z.solid(.12, 2.4, .3, 3.4, { h: 2.4 });
-  br.forEach(([t, id], i) => { const q = 1.2 + i * .8; z.b.card(sign(t, { w: 96, h: 24, bg: '#d0c8ac' }), .25, 1.72, q, .6, .16, HP); z.b.box('metalD', .26, 1.1, q, .06, .5, .24);
+  const br = [['ŠKOLA', 'skola'], ['OSVĚTLENÍ', 'svetla'], ['MNV', 'mnv'], ['HOSTINEC', 'pub'], ['JEDNOTA', 'jednota']], order = ['svetla', 'skola', 'jednota', 'pub', 'mnv'], N = { skola: L('ŠKOLA (school)', 'ŠKOLA'), svetla: L('OSVĚTLENÍ (street lighting)', 'OSVĚTLENÍ'), mnv: L('MNV (committee)', 'MNV'), pub: L('HOSTINEC (pub)', 'HOSTINEC'), jednota: L('JEDNOTA (shop)', 'JEDNOTA') };
+  z.b.box('metalG', .12, .3, 2.4, .24, 2.2, 3.8); z.solid(.12, 2.4, .3, 3.8, { h: 2.4 });
+  br.forEach(([t, id], i) => { const q = .96 + i * .72; z.b.card(sign(t, { w: 96, h: 24, bg: '#d0c8ac' }), .25, 1.72, q, .6, .16, HP); z.b.box('metalD', .26, 1.1, q, .06, .5, .24);
     z.dyn({ x: .32, y: 1.35, z: q }, b => { b.box('metalR', .08, -.03, 0, .2, .06, .07); }, (o, F, dt) => { const on = (F.brk || '').includes(id) || F.power; o.userData.a = (o.userData.a ?? .7) + ((on ? -.7 : .7) * -1 - (o.userData.a ?? .7)) * Math.min(1, dt * 12); o.rotation.z = o.userData.a; });
     z.dyn({ x: .27, y: 1.98, z: q }, b => b.box('glow', 0, 0, 0, .05, .07, .07, { tint: [.3, 1, .4], lit: 1.5, noao: true }), (m, F) => { m.visible = !!((F.brk || '').includes(id) || F.power) && !F.marshOut || !!F.linexOff; });
     z.use({ id: 'brk-' + id, x: .35, y: 1.35, z: q, label: L('Throw switch: ' + N[id][0], 'Zapnout: ' + N[id][1]), when: F => !F.power && F.fusesIn && !(F.brk || '').includes(id), act: g => {
       const cur = (g.f.brk || '').split(',').filter(Boolean); if (order[cur.length] !== id) { g.set('brk', ''); g.sfx('trip', 0, 2); g.noise('trafo', 0, 2, 9); return g.toast('The main breaker trips.', 'Vypadl hlavní jistič.'); }
-      cur.push(id); g.set('brk', cur.join(',')); g.sfx('breaker', 0, 2); if (cur.length === 4) { g.set('power'); g.sfx('powerup', 2, 2); g.chapter(2); g.say('power'); g.save(); } } }); });
+      cur.push(id); g.set('brk', cur.join(',')); g.sfx('breaker', 0, 2); if (cur.length === order.length) { g.set('power'); g.sfx('powerup', 2, 2); g.chapter(2); g.say('power'); g.save(); } } }); });
   z.b.card(sign('POJISTKY', { w: 96, h: 24 }), 5.03, 1.95, 5.4, .5, .13, HP); z.b.box('metalD', 5.1, 1.2, 5.4, .14, .7, .8);
   z.use({ id: 'fusebox', x: 5.15, y: 1.5, z: 5.4, hold: 1.5, label: L('Fit the fuses', 'Osadit pojistky'), when: F => !F.fusesIn, lockIf: F => (F.fuses || 0) < 3 && L(`Three empty sockets. You have ${F.fuses || 0} of 3 fuses.`, `Tři prázdné patice. Máš ${F.fuses || 0} ze 3 pojistek.`), act: g => { g.set('fusesIn'); g.sfx('breaker', 5, 5); } });
   z.dyn({ x: 5.2, y: 1.35, z: 5.4 }, b => { for (let i = 0; i < 3; i++) b.cyl('white', 0, 0, -.25 + i * .25, .05, .05, .14, 7); }, (m, F) => { m.visible = !!F.fusesIn; });
