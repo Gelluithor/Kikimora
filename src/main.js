@@ -310,7 +310,7 @@ function findTarget() {
   if (me.hidden) return { kind: 'unhide', label: tr('Step out', 'Vylézt') };
   for (const p of G.players.values()) if (p.id !== me.id && p.zone === me.zone && p.down > 0) test(p.x, .9, p.z, 2.6, { kind: 'revive', p, hold: 3, key: 'r' + p.id, label: tr('Cut them free: ', 'Vyprostit: ') + p.name, bias: -2 }, 2);
   for (const u of Z.uses) { const c = Game.check(u, F); if (c.no) continue; const big = u.to || u.door ? 1.7 : 1; let label = T(u.label); if (u.door && !u.act) label = F[u.door.flag] ? tr('Close', 'Zavřít') : label; test(u.x, u.y, u.z, u.r, { kind: 'use', u, c, key: Z.id + '/' + u.id, hold: c.tip ? 0 : u.hold, label, bias: u.door && F[u.door.flag] ? 1.2 : u.to ? .9 : u.door ? .3 : u.id[0] === 'l' && u.look ? .35 : 0 }, big, u.wide); }
-  for (const h of Z.hides) { const who = inside(h); test(h.x, 1.1, h.z, 1.9, { kind: 'hide', h, who, key: 'h' + h.x + h.z, label: who ? tr('Occupied: ', 'Obsazeno: ') + who.name : h.kind === 'locker' ? tr('Hide in the locker', 'Schovat se do skříňky') : tr('Hide in the wardrobe', 'Schovat se do skříně'), bias: .4 }, 1.6); }
+  for (const h of Z.hides) { const who = inside(h); test(h.hx ?? h.x, 1.1, h.hz ?? h.z, 1.9, { kind: 'hide', h, who, key: 'h' + h.x + h.z, label: who ? tr('Occupied: ', 'Obsazeno: ') + who.name : h.kind === 'locker' ? tr('Hide in the locker', 'Schovat se do skříňky') : tr('Hide in the wardrobe', 'Schovat se do skříně'), bias: .4 }, 1.6, h.wide); }
   return best;
 }
 const inside = h => [...G.players.values()].find(p => p.id !== me.id && p.zone === me.zone && p.hidden && dist2(p.x, p.z, h.x, h.z) < .5);
