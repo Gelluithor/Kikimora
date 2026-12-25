@@ -20,7 +20,7 @@ Speech recognition only measures; it is not part of the game.
 All Czech lines are people's own recordings; the computer made Czech above is only a spare: `dabing/nahravky/`, with the times of the lines in the json beside it.
 `python live.py lines.json recording.wav live` cleans and cuts it (the wav is the mp3 decoded to 48 kHz); `picks.json` puts those files in place of the made ones, then steps 4 and 5 as above.
 
-Line 13 (Kolář, "Dokud ho slyšíte, pospěšte si.") is joined from two of his recordings: line 13 up to 6.42 s and the last words of line 35 (6.92 to 7.72 s), 0.06 s apart, at the same level.
+Lines 2, 3, 6 and 13 (Kolář) were recorded again: `kolar-cesky-03.mp3`. Line 13 is whispered and has its own softer curve (`kolar-cesky-03-sepot.json`); its end is new, "tak můžete jít", and the subtitle follows it.
 
 The narrator and the telephone are cleaned by `python clean.py telefon-a-vypravec-cesky.json recording.wav live` instead of `live.py`: she is heard without any radio, so clicks and hiss between the words have to go completely.
 Line 62: the recording ends the word "Hluchova" after "Hluch". The rest is hers too: "o" from "Hluchově" (line 50) and "va" from "slova" (line 64), see `join` in the json.

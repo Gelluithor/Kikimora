@@ -93,9 +93,9 @@
  {
   "who": "k",
   "key": "Hush. Listen. Do you hear a wheel? While you can still hear it, hurry.",
-  "text": "Ticho. Poslouchejte. Slyšíte ten kolovrat? Dokud ho slyšíte, pospěšte si.",
+  "text": "Ticho. Poslouchejte. Slyšíte ten kolovrat? Dokud ho slyšíte, tak můžete jít.",
   "mood": "hush",
-  "say": "Ticho. Poslouchejte. Slyšíte ten kolovrat? Dokud ho slyšíte, pospěšte si."
+  "say": "Ticho. Poslouchejte. Slyšíte ten kolovrat? Dokud ho slyšíte, tak můžete jít."
  },
  {
   "who": "k",
