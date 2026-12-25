@@ -1,10 +1,25 @@
+import { BOARD, TAKEN } from '../story/chess.js';
 import { sign, paint, yarn, warp, painters, dirty } from '../core/tex.js';
 import { portraitTex, WHO } from '../core/pictures.js';
 const H = Math.PI / 2, HP2 = H;
 const sol = (z, x, y, w, d, ry, o) => { const q = Math.abs(Math.round(ry / H)) % 2; return z.solid(x, y, q ? d : w, q ? w : d, o); };
 const R = (z, a, b) => a + (b - a) * z.R();
 
+const SQ = .058, piece = (b, c) => { // turned wood, as few sides as will do
+  const w = c < 'a', t = w ? 'white' : 'black', o = { tint: w ? [1, .93, .74] : [1.3, 1.05, .95] }, k = c.toLowerCase(), h = { p: .034, r: .036, n: .03, b: .054, q: .068, k: .072 }[k], r = k === 'p' ? .015 : .019, C = (y, r0, r1, l, n = 6) => b.cyl(t, 0, y, 0, r0, r1, l, n, o);
+  C(0, r, r * .85, .009); C(.009, r * .62, k === 'r' ? r * .6 : r * .36, h - .009);
+  if (k === 'p') { C(h, .006, .011, .008); C(h + .008, .011, .004, .009); } else if (k === 'r') C(h, .017, .017, .016); else if (k === 'b') { C(h, .008, .013, .008); C(h + .008, .013, .001, .018); }
+  else if (k === 'n') { b.box(t, 0, h - .006, .002, .014, .034, .019, o); b.box(t, 0, h + .014, -.012, .013, .014, .026, o); b.box(t, 0, h + .028, .006, .01, .009, .006, o); }
+  else if (k === 'q') { C(h, .009, .018, .015); C(h + .015, .009, .004, .009); } else { C(h, .009, .016, .014); b.box(t, 0, h + .014, 0, .006, .022, .006, o); b.box(t, 0, h + .021, 0, .017, .006, .006, o); }
+};
 export const prop = {
+  // chessboard with a position; White sits on the +z side before ry
+  chess(z, x, y, h, ry = 0) {
+    const tex = paint('chess', 144, 144, (c, w) => { c.fillStyle = '#3a2212'; c.fillRect(0, 0, w, w); c.fillStyle = '#2a180d'; c.fillRect(6, 6, 132, 132); for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) { c.fillStyle = (r + f) % 2 ? '#3c2415' : '#8a6538'; c.fillRect(8 + f * 16, 8 + r * 16, 16, 16); } }); // the row at the top is the eighth: a8 light, a1 dark
+    z.b.at(x, h, y, ry, b => { const W = SQ * 4.5, T = .022; b.box('woodD', 0, 0, 0, W * 2, T, W * 2); b.quad(tex, [-W, T + .001, W], [W, T + .001, W], [W, T + .001, -W], [-W, T + .001, -W], [0, 0, 1, 1]);
+      BOARD.split('/').forEach((l, r) => { let f = 0; for (const c of l) { if (c > '0' && c < '9') { f += +c; continue; } b.at((f - 3.5) * SQ, T + .001, (r - 3.5) * SQ, c < 'a' ? 0 : Math.PI, q => piece(q, c)); f++; } });
+      let n = [0, 0]; for (const c of TAKEN) { const s = c < 'a' ? 0 : 1, i = n[s]++; b.at((s ? 1 : -1) * (W + .05 + (i % 2) * .012), 0, (s ? .12 : -.18) + i * .055, i, q => piece(q, c)); } }); // what has been taken stands beside the board, by the one who took it
+  },
   table(z, x, y, ry = 0, { w = 1.6, d = .8, h = .76, t = 'wood', cloth } = {}) {
     z.b.at(x, 0, y, ry, b => { b.box(t, 0, h - .05, 0, w, .05, d); for (const [a, c] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) b.box('woodD', a * (w / 2 - .07), 0, c * (d / 2 - .07), .06, h - .05, .06, { nobot: true }); if (cloth) { { // one piece of cloth: the top and four hanging sides share their corners, both faces are cloth
       const X = w / 2 + .025, Z = d / 2 + .025, e = .018, T = h + .012, B = h - .21, c = [[-X, Z], [X, Z], [X, -Z], [-X, -Z]], k = [[-X - e, Z + e], [X + e, Z + e], [X + e, -Z - e], [-X - e, -Z - e]]; b.quad(cloth, [-X, T, Z], [X, T, Z], [X, T, -Z], [-X, T, -Z], [0, 0, w * 2, d * 2], { su: 2 });

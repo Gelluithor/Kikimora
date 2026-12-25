@@ -144,6 +144,10 @@ export class Zone {
       const e = y0 ? .03 : 0, ex = (bx - ax) * e, ez = (bz - az) * e, vs = r.dado ? Math.max(2.8, h) : (r.vs || 2), len = (1 + (la + lb) * e) / (r.us || 2), u0 = (ax + az - e * la) / (r.us || 2); ax -= ex * la; az -= ez * la; bx += ex * lb; bz += ez * lb; // over a door the wall laps its neighbours, so vertex wobble opens no seam; at a corner it must not, the lap would stand in the next room
       b.quad(t, [ax, y0, az], [bx, y0, bz], [bx, y1, bz], [ax, y1, az], [u0, y0 / vs, u0 + len, y1 / vs], { sv: y1 - y0 > 1.5 ? 2 : 1, ao: s => { const y = y0 + (y1 - y0) * s; return .55 + .45 * Math.min(1, y / .9) - .25 * clamp((y - h + .6) / .6); }, tint: r.tint });
     };
+    // the taller room's wall steps 12 mm in front of the lower ceiling behind it. The whole straight wall steps together: a step in the middle of a corridor looked like a room pushed out of line
+    const HT = r => r ? rooms[r].h || def : 9, memo = new Map(), step = (dir, i, j, g) => { // g 0: the room at (i, j) looks at the wall, 1: the one across it
+      const n = dir === 'n', me = k => n ? at(i + k, j - g) : at(i - g, j + k), ot = k => n ? at(i + k, j - 1 + g) : at(i - 1 + g, j + k), r = me(0); if (!r) return 0; const run = k => me(k) === r && ot(k) !== r; let a = 0; while (run(a - 1)) a--; const key = `${dir}${g}:${n ? i + a : i},${n ? j : j + a}`; if (memo.has(key)) return memo.get(key);
+      let v = 0; for (let k = a; run(k); k++) if (HT(r) > HT(ot(k))) v = .012; memo.set(key, v); return v; };
     for (let j = 0; j <= H; j++) for (let i = 0; i <= W; i++) {
       const c = at(i, j);
       if (c) {
@@ -157,13 +161,13 @@ export class Zone {
         const o2 = dir === 'n' ? at(i, j - 1) : at(i - 1, j); if (o2 === c) continue;
         const key = `${dir}${i},${j}`, d = dm.get(key), dh = d ? (d.h || 2.1) : 0;
         // c sees the wall from inside its cell, o2 from the other side
-        const hc = c ? rooms[c].h || def : 9, ho = o2 ? rooms[o2].h || def : 9, e = hc > ho ? .012 : 0, q = ho > hc ? .012 : 0; // the taller room's wall steps in front of the lower ceiling behind it
+        const e = step(dir, i, j, 0), q = step(dir, i, j, 1);
         const S = (r2, x, y) => at(x, y) === r2 ? 1 : 0;
         if (dir === 'n') { if (c) wall(c, i, j + e, i + 1, j + e, dh, undefined, S(c, i - 1, j), S(c, i + 1, j)); if (o2) wall(o2, i + 1, j - q, i, j - q, dh, undefined, S(o2, i + 1, j - 1), S(o2, i - 1, j - 1)); }
         else { if (c) wall(c, i + e, j + 1, i + e, j, dh, undefined, S(c, i, j + 1), S(c, i, j - 1)); if (o2) wall(o2, i - q, j, i - q, j + 1, dh, undefined, S(o2, i - 1, j - 1), S(o2, i - 1, j + 1)); }
-        // where a stepped wall ends beside one that is not, close the 12 mm slit between them
-        // (only there: a filler standing in the middle of a flush wall shows through it as a row of black dots)
-        const stepped = (r2, u) => { const k = u ? 1 : -1, g = r2 === c ? 0 : 1, A = dir === 'n' ? [i + k, j - g] : [i - g, j + k], B = dir === 'n' ? [i + k, j - 1 + g] : [i - 1 + g, j + k]; if (at(...A) !== r2) return at(...B) !== r2; const o = at(...B); return o !== r2 && (rooms[r2].h || def) > (o ? rooms[o].h || def : 9); };
+        // where a stepped wall ends at an outer corner, close the 12 mm slit
+        // (only there: a filler standing in the middle of a wall shows through it as a row of black dots)
+        const stepped = (r2, u) => { const k = u ? 1 : -1, g = r2 === c ? 0 : 1, A = dir === 'n' ? [i + k, j - g] : [i - g, j + k], B = dir === 'n' ? [i + k, j - 1 + g] : [i - 1 + g, j + k]; if (at(...A) !== r2) return at(...B) !== r2; return at(...B) !== r2; };
         for (const [r2, s, g] of [[c, e, 1], [o2, q, -1]]) if (r2 && s) for (const u of [0, 1]) { if (stepped(r2, u)) continue; const A = dir === 'n' ? [i + u, j - .002 * g] : [i - .002 * g, j + u], B = dir === 'n' ? [i + u, j + s * g] : [i + s * g, j + u]; b.quad(rooms[r2].wall, [A[0], dh, A[1]], [B[0], dh, B[1]], [B[0], rooms[r2].h || def, B[1]], [A[0], rooms[r2].h || def, A[1]], [0, 0, .01, 1], { two: 1, tint: rooms[r2].tint }); }
         if (!d) { this.edges.set(key, 1); }
       }
