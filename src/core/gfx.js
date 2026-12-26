@@ -4,7 +4,7 @@ import { tex, layOf, cleanTex, marksTex, patchTex, MARKS } from './tex.js';
 
 export const U = {
   power: uniform(0), day: uniform(new THREE.Color(1, 1, 1)), snap: uniform(new THREE.Vector2(480, 270)), snapOn: uniform(1),
-  threat: uniform(0), cold: uniform(0), fade: uniform(1), grain: uniform(.06), bright: uniform(1), flash: uniform(0), red: uniform(0), snow: uniform(0), wind: uniform(1), drift: uniform(new THREE.Vector2()), dither: uniform(1),
+  threat: uniform(0), cold: uniform(0), fade: uniform(1), grain: uniform(.06), bright: uniform(1), flash: uniform(0), red: uniform(0), rip: uniform(0), snow: uniform(0), wind: uniform(1), drift: uniform(new THREE.Vector2()), dither: uniform(1),
   fogC: uniform(new THREE.Color('#05070b')), fogN: uniform(2), fogF: uniform(30), mist: uniform(0), beam: uniform(new THREE.Vector4(.5, .5, 0, 1.78)),
 };
 // ---- fog. It is the edge of the world: at fogF metres everything has exactly the colour of the sky behind it, so whatever lies beyond need not exist.
@@ -93,7 +93,9 @@ export async function initGfx(container, opts = {}) {
     const q = screenUV, d = q.sub(.5), rr = dot(d, d);
     const ab = d.mul(rr).mul(U.threat.mul(.09).add(.006));
     const wob = vec2(sin(q.y.mul(34).add(time.mul(7))).mul(U.threat).mul(.0022), 0);
-    const base = q.add(wob);
+    const tick = mod(floor(time.mul(24)), 61), h1 = v => fract(sin(v.mul(12.71).add(tick.mul(3.17))).mul(4375.85)); // the fright: bands of the picture torn sideways, a new tear 24 times a second
+    const row = h1(floor(q.y.mul(26))), tear = vec2(row.sub(.5).mul(smoothstep(.62, .95, h1(floor(q.y.mul(9)).add(50)))).mul(U.rip).mul(.34), 0);
+    const base = q.add(wob).add(tear);
     let c = vec3(src.sample(base.add(ab)).r, src.sample(base).g, src.sample(base.sub(ab)).b).mul(U.bright);
     const l = luminance(c);
     c = mix(c, vec3(l).mul(vec3(1.05, .93, .86)), U.threat.mul(.55));          // blood drains out when she is close
@@ -105,6 +107,8 @@ export async function initGfx(container, opts = {}) {
     const frost = smoothstep(.16, .5, rr.add(fract(sin(dot(floor(screenCoordinate.xy.div(3)), vec2(41.3, 17.9))).mul(9631.1)).mul(.13))).mul(U.cold);
     srgb.assign(mix(srgb, vec3(.62, .72, .82), frost.mul(.55)));
     srgb.assign(mix(srgb, vec3(.35, .02, .02), U.red.mul(.6)));
+    const sp = fract(floor(screenCoordinate.xy.div(4)).mul(vec2(.1031, .1030)).add(tick.mul(.0973))).toVar(), sk = dot(sp, sp.yx.add(33.33)), sn = fract(sp.x.add(sp.y).add(sk.mul(2)).mul(sp.x.add(sk)).mul(7.31)).toVar(), band = smoothstep(.8, .97, h1(floor(q.y.mul(70)).add(9))); // coarse static of a set with the aerial torn out, with streaks
+    srgb.addAssign(sn.sub(.5).mul(U.rip.mul(.62)).add(sn.mul(band).mul(U.rip).mul(.7)));
     srgb.addAssign(U.flash);
     const o = floor(srgb.mul(31).add(bayer(screenCoordinate.xy))).div(31);     // 15-bit colour
     return vec4(tclamp(mix(srgb, o, U.dither), 0, 1).mul(float(1).sub(U.fade)), 1);

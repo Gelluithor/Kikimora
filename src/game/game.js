@@ -16,7 +16,7 @@ export class Game {
   // ---------------------------------------------------------------- host: rules
   // the numbers of the shift are not a part of the flags: what happened before a lost shift happened all the same
   keep() { if (!this.own || !this.running || this.f.ending) return; const s = Game.saved(); if (!s) return; s.st = this.st; try { localStorage.setItem(SAVE, JSON.stringify(s)); } catch { } }
-  begin(save, diff) { this.st = save && save.st ? { ...fresh(), ...save.st } : fresh(save); this.own = !!save; this.f = save ? { ...save.f } : { ch: 0, 'n:flare': 0, 'n:blade': 1, 'n:tea': 0, 'n:coal': 0, fuses: 0 }; this.diff = diff ?? (save ? save.diff : 1); this.running = true; this.over = 0; this.timers = []; this.lure = null; this.checkpoint = save ? { f: { ...save.f }, at: save.at } : null; this.dir.reset(save ? 18 : 30); this.zt = {}; for (const p of this.players.values()) this.place(p, save ? save.at : null); if (!save) { this.chapter(1); this.checkpoint = { f: { ...this.f }, at: null }; } this.v.flags(); }
+  begin(save, diff) { this.st = save && save.st ? { ...fresh(), ...save.st } : fresh(save); this.own = !!save; this.f = save ? { ...save.f } : { ...((diff ?? 1) === 3 ? { jach: 1 } : {}), ch: 0, 'n:flare': 0, 'n:blade': 1, 'n:tea': 0, 'n:coal': 0, fuses: 0 }; this.diff = diff ?? (save ? save.diff : 1); this.running = true; this.over = 0; this.timers = []; this.lure = null; this.checkpoint = save ? { f: { ...save.f }, at: save.at } : null; this.dir.known = null; this.dir.reset(save ? 18 : 30); this.zt = {}; for (const p of this.players.values()) this.place(p, save ? save.at : null); if (!save) { this.chapter(1); this.checkpoint = { f: { ...this.f }, at: null }; } this.v.flags(); }
   place(p, at) { p.down = 0; p.hidden = 0; if (at) this.emit({ t: 'goto', zone: at.zone, x: at.x + (p.id - 1) * .5, z: at.z, yaw: at.yaw || 0 }, p.id); else this.emit({ t: 'goto', zone: START.zone, spawn: START.spawn, quick: 1 }, p.id); }
   join(id) { const p = this.player(id); this.net.send({ t: 'full', f: this.f, diff: this.diff, run: this.running, ps: [...this.players.values()].map(q => ({ id: q.id, name: q.name, down: q.down })) }, id); if (this.running) { const h = this.players.get(1); this.place(p, h.zone ? { zone: h.zone, x: h.x, z: h.z, yaw: h.yaw } : null); } }
   emit(m, to) { if (to === undefined) { this.net.send(m); this.v.event(m); } else if (to === this.net.id) this.v.event(m); else this.net.send(m, to); }
@@ -25,7 +25,7 @@ export class Game {
   item(id) { this.set('i:' + id); this.sfx('pick'); this.emit({ t: 'item', id }); }
   doc(id, who) { this.set('doc:' + id); this.emit({ t: 'doc', id }, who); if (who !== undefined) for (const p of this.players.values()) if (p.id !== who) this.emit({ t: 'note', id }, p.id); }
   leaf(n) { this.emit({ t: 'leaf', n }); }
-  say(id) { if (this.f['said:' + id] && id !== 'wrong') return; this.set('said:' + id); this.emit({ t: 'say', id }); }
+  say(id) { if ((this.f['said:' + id] && id !== 'wrong') || (this.f.jach && id === 'stoveTip')) return; /* there is no clock to speak of */ this.set('said:' + id); this.emit({ t: 'say', id }); }
   toast(en, cs) { this.emit({ t: 'toast', m: [en, cs] }); }
   tip(who, en, cs) { this.emit({ t: 'tip', m: [en, cs] }, who); }
   fx(n, a = {}) { if (n === 'ending') a = { ...a, st: this.st }; this.emit({ t: 'fx', n, a }); }
@@ -35,7 +35,7 @@ export class Game {
   later(s, fn) { this.timers.push({ s, fn, z: this._z }); }
   chapter(n) { if ((this.f.ch || 0) >= n) return; this.set('ch', n); this.emit({ t: 'chapter', n }); }
   save(manual) { // the clock takes one card at a time
-    const now = performance.now(); if (manual && now - (this.punched ?? -1e9) < 8000) return; if (manual) this.punched = now; const p = this._who || this.players.get(1); if (!p || !p.zone) return; if (manual) this.st.saves++; const at = { zone: p.zone, x: p.x, z: p.z, yaw: p.yaw }; this.checkpoint = { f: { ...this.f }, at }; try { localStorage.setItem(SAVE, JSON.stringify({ f: this.f, at, diff: this.diff, when: Date.now(), st: this.st })); this.own = true; } catch { } this.emit({ t: 'saved', manual: manual ? 1 : 0 }); if (manual) this.sfx('punch', p.x, p.z); }
+    if (this.f.jach) return; /* in Jáchymov nothing is written down; a game saved on another difficulty stays as it was */ const now = performance.now(); if (manual && now - (this.punched ?? -1e9) < 8000) return; if (manual) this.punched = now; const p = this._who || this.players.get(1); if (!p || !p.zone) return; if (manual) this.st.saves++; const at = { zone: p.zone, x: p.x, z: p.z, yaw: p.yaw }; this.checkpoint = { f: { ...this.f }, at }; try { localStorage.setItem(SAVE, JSON.stringify({ f: this.f, at, diff: this.diff, when: Date.now(), st: this.st })); this.own = true; } catch { } this.emit({ t: 'saved', manual: manual ? 1 : 0 }); if (manual) this.sfx('punch', p.x, p.z); }
 
   find(key) { const [z, id] = key.split('/'), Z = this.zones[z]; return [Z, Z && Z.uses.find(u => u.id === id)]; }
   static check(u, F) { if (u.when && !u.when(F)) return { no: 1 }; if (u.door && F[u.door.flag]) return {}; const l = u.lockIf && u.lockIf(F); if (l) return { tip: l }; if (u.need && !F['i:' + u.need]) return { tip: u.lockMsg }; return {}; }
@@ -48,12 +48,12 @@ export class Game {
     if (u.to) { const now = performance.now(); if (p.loading || now - (p.went ?? -1e9) < 1200) return; p.went = now; p.lastExit = { x: u.x, z: u.z, spawn: u.to.spawn }; this.emit({ t: 'goto', zone: u.to.zone, spawn: u.to.spawn, snd: u.surface }, pid); }
     this._who = null;
   }
-  grab(p, by) {
-    if (p.down > 0 || p.safeT > 0 || this.over) return; this.st.caught++; this.emit({ t: 'fx', n: 'grab', a: { id: p.id, by } }); this.sfxAt(p.zone, 'grab', p.x, p.z); const k = this.dir.k;
-    if ((this.f['n:blade'] || 0) > 0) { this.inc('n:blade', -1); this.st.cut++; p.safeT = 3.5; p.hidden = 0; this.emit({ t: 'fx', n: 'cutfree', a: { id: p.id } }); if (by === 'k' && k) this.dir.set(k, KS.STUN, [10, 8, 6][this.diff]), k.t = [10, 8, 6][this.diff], k.cut = 1; return; }
+  grab(p, by, n) { // n: which of the bound ones
+    if (p.down > 0 || p.safeT > 0 || this.over) return; this.st.caught++; this.emit({ t: 'fx', n: 'grab', a: { id: p.id, by, n } }); this.sfxAt(p.zone, by === 'w' ? 'maul' : 'grab', p.x, p.z); const k = this.dir.k;
+    if ((this.f['n:blade'] || 0) > 0) { this.inc('n:blade', -1); this.st.cut++; p.safeT = 3.5; p.hidden = 0; this.emit({ t: 'fx', n: 'cutfree', a: { id: p.id, by } }); if (by === 'k' && k) this.dir.set(k, KS.STUN, [10, 8, 6, 4][this.diff]), k.t = [10, 8, 6, 4][this.diff], k.cut = 1; return; }
     this.down(p); if (by === 'k' && k) { this.dir.set(k, KS.BACK, 40); k.grace = 9; }
   }
-  down(p) { if (p.down > 0) return; p.down = this.solo ? 3 : [80, 60, 45][this.diff]; this.emit({ t: 'down', id: p.id, s: p.down }); this.checkOver(); }
+  down(p) { if (p.down > 0) return; p.down = this.solo ? 3 : [80, 60, 45, 30][this.diff]; this.emit({ t: 'down', id: p.id, s: p.down }); this.checkOver(); }
   checkOver() { const l = [...this.players.values()].filter(p => p.zone); if (l.length && l.every(p => p.down > 0) && !this.over) { this.over = 4.6; this.st.lost++; this.emit({ t: 'over' }); } }
   revive(pid, id) { const p = this.players.get(id), q = this.players.get(pid); if (!p || !(p.down > 0) || !q || q.down > 0 || q.zone !== p.zone || dist2(p.x, p.z, q.x, q.z) > 3) return; p.down = 0; p.safeT = 5; this.sfxAt(p.zone, 'cut', p.x, p.z); this.emit({ t: 'up', id }); }
   action(pid, m) {
@@ -66,7 +66,7 @@ export class Game {
   }
   step(dt) { // fixed 20 Hz
     if (!this.running) return; const F = this.f;
-    if (this.over) { this.over -= dt; if (this.over <= 0) { this.over = 0; const c = this.checkpoint; this.f = { ...c.f }; for (const k of ['n:blade']) this.f[k] = Math.max(this.f[k] || 0, 1); this.timers = []; this.lure = null; this.zt = {}; this.dir.reset(22); this.net.send({ t: 'full', f: this.f, diff: this.diff, run: true, ps: [...this.players.values()].map(q => ({ id: q.id, name: q.name, down: 0 })) }); this.v.flags(); for (const p of this.players.values()) this.place(p, c.at); } return; }
+    if (this.over) { this.over -= dt; if (this.over <= 0) { this.over = 0; if (F.jach) { const lost = this.st.lost; this.begin(null, 3); this.st.lost = lost; this.net.send({ t: 'full', f: this.f, diff: 3, run: true, ps: [...this.players.values()].map(q => ({ id: q.id, name: q.name, down: 0 })) }); for (const p of this.players.values()) this.place(p, null); return; } /* death is a new beginning */ const c = this.checkpoint; this.f = { ...c.f }; for (const k of ['n:blade']) this.f[k] = Math.max(this.f[k] || 0, 1); this.timers = []; this.lure = null; this.zt = {}; this.dir.reset(22); this.net.send({ t: 'full', f: this.f, diff: this.diff, run: true, ps: [...this.players.values()].map(q => ({ id: q.id, name: q.name, down: 0 })) }); this.v.flags(); for (const p of this.players.values()) this.place(p, c.at); } return; }
     for (const t of [...this.timers]) { t.s -= dt; if (t.s <= 0) { this.timers.splice(this.timers.indexOf(t), 1); this._z = t.z; t.fn(); } }
     if (this.lure) { this.lure.t -= dt; this.lure.cd -= dt; }
     if (!F.ending) { const s = this.st; s.crew = Math.max(s.crew, this.players.size); for (const p of this.players.values()) { if (!p.zone || p.down > 0) { p.was = null; continue; } if (p.hidden) s.hid += dt; const w = p.was, d = w && w.zone === p.zone ? dist2(w.x, w.z, p.x, p.z) : 9; if (d < 1.2 && !p.hidden) s.dist += d; p.was = { zone: p.zone, x: p.x, z: p.z }; } }

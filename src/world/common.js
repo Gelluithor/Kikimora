@@ -45,8 +45,8 @@ Object.assign(Zone.prototype, {
     this.use({ id: 'get-' + id, x, y: y + .05, z, r: o.r || 2.1, label: o.label || L('Take: ' + ITEMS[id][0][0], 'Vzít: ' + ITEMS[id][0][1]), when: F => !F[flag] && (!when || when(F)), act: (g, w) => { g.item(id); if (o.act) o.act(g, w); } });
   },
   pick(id, kind, x, y, z, n = 1, o = {}) { // consumable
-    const flag = `p:${this.id}:${id}`; this.dyn({ x, y, z, ry: (x * 7 + z * 3) % 6 }, itemMesh[kind], (m, F) => { m.visible = !F[flag] && (!o.when || o.when(F)); }, { glint: true, rest: true });
-    this.use({ id: 'p-' + id, x, y: y + .05, z, label: L(`Take: ${CONSUM[kind][0]}`, `Vzít: ${CONSUM[kind][1]}`), when: F => !F[flag] && (!o.when || o.when(F)), act: g => { g.set(flag); g.inc('n:' + kind, n); g.sfx('pick'); g.toast(`+${n} ${CONSUM[kind][0]}`, `+${n} ${CONSUM[kind][1]}`); } });
+    const flag = `p:${this.id}:${id}`; this.dyn({ x, y, z, ry: (x * 7 + z * 3) % 6 }, itemMesh[kind], (m, F) => { m.visible = !F[flag] && !(F.jach && kind === 'tea') && (!o.when || o.when(F)); }, { glint: true, rest: true });
+    this.use({ id: 'p-' + id, x, y: y + .05, z, label: L(`Take: ${CONSUM[kind][0]}`, `Vzít: ${CONSUM[kind][1]}`), when: F => !F[flag] && !(F.jach && kind === 'tea') && (!o.when || o.when(F)), act: g => { g.set(flag); g.inc('n:' + kind, n); g.sfx('pick'); g.toast(`+${n} ${CONSUM[kind][0]}`, `+${n} ${CONSUM[kind][1]}`); } });
   },
   fuse(id, x, y, z, o = {}) { const flag = 'fuse:' + id; this.dyn({ x, y, z }, itemMesh.fuse, (m, F) => { m.visible = !F[flag]; }, { glint: true, rest: true }); this.use({ id: 'fuse-' + id, x, y, z, label: L('Take: ceramic fuse', 'Vzít: keramická pojistka'), when: F => !F[flag], act: g => { g.set(flag); g.inc('fuses', 1); g.sfx('pick'); g.toast(`Fuses: ${g.f.fuses}/3`, `Pojistky: ${g.f.fuses}/3`); }, ...o }); },
   doc(id, x, y, z, o = {}) {
@@ -72,7 +72,8 @@ Object.assign(Zone.prototype, {
     this.b.at(x + Math.sin(ry) * .02, 1.15, z + Math.cos(ry) * .02, ry, b => { b.box('metalG', 0, 0, .1, .34, .52, .2); b.card(paint('clockface', 48, 48, (c, w, h) => { c.fillStyle = '#5b6a52'; c.fillRect(0, 0, w, h); c.fillStyle = '#d6cfb4'; c.beginPath(); c.arc(24, 24, 20, 0, 7); c.fill(); c.strokeStyle = '#1a1916'; c.lineWidth = 2; c.beginPath(); c.moveTo(24, 24); c.lineTo(24, 8); c.moveTo(24, 24); c.lineTo(15, 14); c.stroke(); for (let i = 0; i < 12; i++) { c.fillStyle = '#1a1916'; c.fillRect(23 + Math.sin(i * .5236) * 17, 23 + Math.cos(i * .5236) * 17, 2, 2); } }), 0, .24, .222, .24, .24, 0, { lit: .25 }); b.box('metalD', 0, .22, .205, .28, .28, .02); b.box('metalD', 0, .07, .21, .22, .08, .03); b.box('black', 0, .1, .222, .16, .025, .02); b.box('clothW', .02, .115, .232, .09, .05, .004); });
     this.b.card(sign('PÍCHAČKY', { w: 96, h: 24 }), x + Math.sin(ry) * .035, 1.75, z + Math.cos(ry) * .035, .5, .13, ry);
     const X = x + Math.sin(ry) * .2, Z = z + Math.cos(ry) * .2; (this.clocks ||= []).push([X, Z]);
-    this.use({ id: 'clock' + (o.id || ''), x: X, y: 1.4, z: Z, label: L('Punch in (save)', 'Píchnout si (uložit)'), act: g => g.save(true) });
+    this.use({ id: 'clock' + (o.id || ''), x: X, y: 1.4, z: Z, label: L('Punch in (save)', 'Píchnout si (uložit)'), when: F => !F.jach, act: g => g.save(true) });
+    this.use({ id: 'clockj' + (o.id || ''), x: X, y: 1.4, z: Z, label: L('Look at the time clock', 'Podívat se na píchačky'), when: F => !!F.jach, act: (g, w) => g.tip(w, 'The clock stands still and the card box is empty. Nobody writes down who came here.', 'Hodiny stojí a přihrádka na lístky je prázdná. Kdo sem přišel, to nikdo nezapisuje.') });
   },
   shelfItems(x, z, y, ry, n = 5) { const t = ['white', 'metalR', 'metalB', 'linen', 'metalG', 'metalY']; this.b.at(x, y, z, ry, b => { for (let i = 0; i < n; i++) { const k = t[this.R() * 6 | 0], h = .12 + this.R() * .16; this.R() < .5 ? b.cyl(k, (i - n / 2 + .5) * .2, 0, 0, .05, .045, h, 6) : b.box(k, (i - n / 2 + .5) * .2, 0, 0, .12, h, .1); } }); },
   steps(pts) { this.patrol = pts.map(p => ({ x: p[0], z: p[1] })); },

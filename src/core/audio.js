@@ -92,7 +92,7 @@ const LOOPS = new Set(['wheel', 'wind', 'room', 'hum', 'fire', 'loom', 'mill', '
 function finish(d, once) { if (once) hp(d, 18); let m = 0; for (const v of d) m += v; m /= d.length; for (let i = 0; i < d.length; i++) d[i] -= m; if (once) { const n = Math.min(d.length >> 2, SR * .03 | 0); for (let i = 0; i < n; i++) d[d.length - 1 - i] *= i / n; } return d; }
 export const synth = k => finish((FX[k] || MUS[k])(), !!FX[k] && !LOOPS.has(k));
 // everything ends here: a gentle squeeze, then a wall, so a scream on top of a chase never tears
-export function output(c, to) { const i = c.createGain(), a = c.createDynamicsCompressor(), g = c.createGain(), l = c.createDynamicsCompressor(); a.threshold.value = -14; a.ratio.value = 5; g.gain.value = .62; l.threshold.value = -5; l.knee.value = 0; l.ratio.value = 20; l.attack.value = .001; l.release.value = .12; i.connect(a); a.connect(g); g.connect(l); l.connect(to); return i; }
+export function output(c, to) { const i = c.createGain(), a = c.createDynamicsCompressor(), g = c.createGain(), l = c.createDynamicsCompressor(); a.threshold.value = -14; a.ratio.value = 5; g.gain.value = .62; l.threshold.value = -5; l.knee.value = 0; l.ratio.value = 20; l.attack.value = .001; l.release.value = .12; i.connect(a); a.connect(g); g.connect(l); l.connect(to); i.wall = l; return i; }
 const SOFT = (() => { const c = new Float32Array(257); for (let i = 0; i < 257; i++) c[i] = Math.tanh((i / 128 - 1) * 2.2) / Math.tanh(2.2); return c; })();
 const line = (text, phone) => { const d = speak(text, phone ? 92 : 104, 1.02, phone ? .3 : .13); return norm(phone ? phoneFx(d) : radioFx(norm(d, .6)), .5); };
 export const voice = k => line(k.slice(1), k[0] === 'p');
@@ -108,7 +108,7 @@ export class Audio {
   async init(progress) {
     this.ctx = new (window.AudioContext || window.webkitAudioContext)(); const c = this.ctx;
     this.master = output(c, c.destination);
-    this.sfx = c.createGain(); this.sfx.connect(this.master); this.mus = c.createGain(); this.duck = c.createGain(); this.mus.connect(this.duck); this.duck.connect(this.master); this.vox = c.createGain(); this.vox.connect(this.master); this.talk = c.createGain(); this.talk.connect(this.master); this.ear = { x: 0, y: 0, z: 0 }; this.send = c.createGain(); this.conv = c.createConvolver(); this.send.connect(this.conv); this.conv.connect(this.sfx);
+    this.hot = c.createGain(); this.hot.connect(this.master.wall); /* past the squeeze, but never past the wall */ this.sfx = c.createGain(); this.sfx.connect(this.master); this.mus = c.createGain(); this.duck = c.createGain(); this.mus.connect(this.duck); this.duck.connect(this.master); this.vox = c.createGain(); this.vox.connect(this.master); this.talk = c.createGain(); this.talk.connect(this.master); this.ear = { x: 0, y: 0, z: 0 }; this.send = c.createGain(); this.conv = c.createConvolver(); this.send.connect(this.conv); this.conv.connect(this.sfx);
     const R = c.sampleRate; const ir = c.createBuffer(2, R * 1.8 | 0, R); for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k); let y = 0; for (let i = 0; i < d.length; i++) { y += (noise() - y) * .4; d[i] = y * Math.exp(-i / R * 3.6); } } this.conv.buffer = ir;
     this.ready = true; this.setVol(); const score = this.open('music').then(p => { this.score = p; this.need('lullaby'); if (this.want) this.need(this.want[0]); return true; }, () => { this.bare = 1; return false; });
     try { const p = await this.open('fx'), K = Object.keys(p.list); let n = 0; await Promise.all([0, 1, 2, 3, 4, 5].map(async () => { while (K.length) { await this.decode(p, K.shift()); progress && progress(++n / (n + K.length)); } })); this.real = true; } catch (e) { console.warn('recorded sounds are missing, using the synthesiser', e); }
@@ -129,7 +129,7 @@ export class Audio {
     } catch { }
     if (!total) open(); if (!alive) here(); await effects;
   }
-  setVol() { if (!this.ctx) return; this.master.gain.value = this.vol.master; this.mus.gain.value = this.vol.music * .8; this.sfx.gain.value = this.vol.sfx; this.vox.gain.value = this.vol.voice ?? 1; this.talk.gain.value = this.vol.talk ?? 1; }
+  setVol() { if (!this.ctx) return; this.master.gain.value = this.vol.master; this.mus.gain.value = this.vol.music * .8; this.sfx.gain.value = this.vol.sfx; this.hot.gain.value = this.vol.master * this.vol.sfx * 1.35; this.vox.gain.value = this.vol.voice ?? 1; this.talk.gain.value = this.vol.talk ?? 1; }
   resume() { if (this.ctx && this.ctx.state !== 'running') this.ctx.resume(); }
   // everything of the music goes down to v, for scenes that should be silent
   hold(v) { if (this.ctx) { this.duck.gain.cancelScheduledValues(this.ctx.currentTime); this.duck.gain.setTargetAtTime(v, this.ctx.currentTime, v < 1 ? .15 : .7); } }
@@ -140,9 +140,14 @@ export class Audio {
     out.connect(this.sfx); const s = c.createGain(); s.gain.value = o.verb ?? this.reverb ?? .3; out.connect(s); s.connect(this.send); n.s = s; return n;
   }
   play(k, o = {}) {
-    if (!this.ready) return null; let b = this.b[k] || this.b[k + (Math.random() * 3 | 0)] || this.need(k); if (!b) return null;
+    if (!this.ready) return null; let b = this.b[k] || this.b[k + (Math.random() * 3 | 0)] || this.b[k.replace(/\d$/, '')] || this.need(k); if (!b) return null;
     if (b.kin) { let i; do i = Math.random() * (b.kin + 1) | 0; while (i === this.last[k]); this.last[k] = i; b = this.b[i ? k + '~' + i : k] || b; } // never the same step twice
     const s = this.ctx.createBufferSource(); s.buffer = b; s.playbackRate.value = (o.rate || 1) * (1 + (Math.random() - .5) * (o.vary ?? .08)); const n = this.chain(o); s.connect(n.g); s.start(this.ctx.currentTime + (o.delay || 0), b.from || b.skip || 0, b.span || b.duration); s.onended = () => { n.g.disconnect(); n.s.disconnect(); }; return { s, ...n };
+  }
+  // the fright: the whole world falls silent for a moment, then it comes, alone and much louder than anything else in the game; the world returns slowly
+  jump(k, wait, secs) {
+    if (!this.ready || !this.b[k]) return false; const c = this.ctx, t = c.currentTime, on = t + wait; for (const [g, v] of [[this.sfx, this.vol.sfx], [this.vox, this.vol.voice ?? 1], [this.duck, 1]]) { g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, .012); g.gain.setTargetAtTime(v, on + secs, .45); }
+    const b = this.b[k], s = c.createBufferSource(); s.buffer = b; s.connect(this.hot); s.start(on, b.skip || 0); s.onended = () => s.disconnect(); return true;
   }
   loop(id, k, o) { // o null stops
     const L = this.loops.get(id); if (!this.ready) return; const t = this.ctx.currentTime;
