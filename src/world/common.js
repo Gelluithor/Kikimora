@@ -71,7 +71,7 @@ Object.assign(Zone.prototype, {
   clock(x, z, ry = 0, o = {}) { // time clock: the save point
     this.b.at(x + Math.sin(ry) * .02, 1.15, z + Math.cos(ry) * .02, ry, b => { b.box('metalG', 0, 0, .1, .34, .52, .2); b.card(paint('clockface', 48, 48, (c, w, h) => { c.fillStyle = '#5b6a52'; c.fillRect(0, 0, w, h); c.fillStyle = '#d6cfb4'; c.beginPath(); c.arc(24, 24, 20, 0, 7); c.fill(); c.strokeStyle = '#1a1916'; c.lineWidth = 2; c.beginPath(); c.moveTo(24, 24); c.lineTo(24, 8); c.moveTo(24, 24); c.lineTo(15, 14); c.stroke(); for (let i = 0; i < 12; i++) { c.fillStyle = '#1a1916'; c.fillRect(23 + Math.sin(i * .5236) * 17, 23 + Math.cos(i * .5236) * 17, 2, 2); } }), 0, .24, .222, .24, .24, 0, { lit: .25 }); b.box('metalD', 0, .22, .205, .28, .28, .02); b.box('metalD', 0, .07, .21, .22, .08, .03); b.box('black', 0, .1, .222, .16, .025, .02); b.box('clothW', .02, .115, .232, .09, .05, .004); });
     this.b.card(sign('PÍCHAČKY', { w: 96, h: 24 }), x + Math.sin(ry) * .035, 1.75, z + Math.cos(ry) * .035, .5, .13, ry);
-    const X = x + Math.sin(ry) * .2, Z = z + Math.cos(ry) * .2;
+    const X = x + Math.sin(ry) * .2, Z = z + Math.cos(ry) * .2; (this.clocks ||= []).push([X, Z]);
     this.use({ id: 'clock' + (o.id || ''), x: X, y: 1.4, z: Z, label: L('Punch in (save)', 'Píchnout si (uložit)'), act: g => g.save(true) });
   },
   shelfItems(x, z, y, ry, n = 5) { const t = ['white', 'metalR', 'metalB', 'linen', 'metalG', 'metalY']; this.b.at(x, y, z, ry, b => { for (let i = 0; i < n; i++) { const k = t[this.R() * 6 | 0], h = .12 + this.R() * .16; this.R() < .5 ? b.cyl(k, (i - n / 2 + .5) * .2, 0, 0, .05, .045, h, 6) : b.box(k, (i - n / 2 + .5) * .2, 0, 0, .12, h, .1); } }); },

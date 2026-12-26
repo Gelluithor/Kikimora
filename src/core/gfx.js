@@ -113,7 +113,9 @@ export async function initGfx(container, opts = {}) {
   return three;
 }
 
+// 240 lines of the first PlayStation or 360 in the manner of the second, nothing else
 export function setRes(lines) {
+  lines = lines === 240 ? 240 : 360;
   const w = innerWidth, h = innerHeight, k = lines / h, W = Math.max(2, Math.round(w * k)), H = lines;
   three.renderer.setPixelRatio(1); three.renderer.setSize(W, H, false);
   three.camera.aspect = w / h; three.camera.updateProjectionMatrix();
