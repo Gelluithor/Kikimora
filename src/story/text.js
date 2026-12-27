@@ -80,29 +80,27 @@ Za sklem je vidět termoska, dva páry rukavic a na palubní desce příkaz k pr
 
 Nálepka na předním skle je z roku 1977.`] },
   procedure: { s: 'print', t: ['Switching procedure TS 04', 'Postup zapnutí TS 04'], b: [
-`After an outage bring the lines up in this order:
+`After an outage switch on all five lines, one by one. Rules for the order:
 
-1.  STREET LIGHTING   (Osvětlení)
-2.  SCHOOL            (Škola)
-3.  SHOP              (Jednota)
-4.  PUB               (Hostinec)
-5.  COMMITTEE         (MNV)
+-  SCHOOL (Škola) is followed at once by the SHOP (Jednota).
+-  Exactly two lines go between STREET LIGHTING (Osvětlení) and the PUB (Hostinec).
+-  The COMMITTEE (MNV) must wait until the PUB is on.
+-  The PUB is never first.
 
-Wrong order trips the main breaker.
+The main breaker tests the order only after the fifth line. If it is wrong, it trips and you start again.
 
 LINEX has its own feeder. It is never switched off from here.
 
 Added in pencil:
 "It is never switched off. I have tried."`,
-`Po výpadku zapínejte linky v tomto pořadí:
+`Po výpadku zapněte postupně všech pět linek. Pravidla pro pořadí:
 
-1.  OSVĚTLENÍ
-2.  ŠKOLA
-3.  JEDNOTA
-4.  HOSTINEC
-5.  MNV
+-  Hned po ŠKOLE se zapíná JEDNOTA.
+-  Mezi OSVĚTLENÍM a HOSTINCEM se zapínají právě dvě linky.
+-  MNV musí počkat, až poběží HOSTINEC.
+-  HOSTINEC se nikdy nezapíná jako první.
 
-Při chybném pořadí vypadne hlavní jistič.
+Hlavní jistič prověří pořadí až po páté lince. Když je chybné, vypadne a začíná se znovu.
 
 LINEX má vlastní přívod. Ten se odtud nevypíná.
 
@@ -709,7 +707,7 @@ export const GOALS = [
   { c: 1, f: 'stove:fire', z: 'fire', t: ['Get warm in the fire station, the red gate left of the square. Coal and matches are in the store (SKLAD), the stove is in the next room.', 'Zahřej se v hasičárně, má červená vrata vlevo na návsi. Uhlí a zápalky jsou ve skladu, kamna ve vedlejší místnosti.'] },
   { c: 1, f: 'i:kTrafo', z: 'fire', t: ['To switch the power on you need to get into the transformer station. The TRAFO key hangs in the fire station, on the wall in the room with the stove.', 'Abys zapnul proud, musíš se dostat do trafostanice. Klíč TRAFO visí v hasičárně na zdi v místnosti s kamny.'] },
   { c: 1, f: 'fusesIn', z: 'trafo', t: ['The transformer station TS 04 behind the pub needs three fuses. Find them and fit them in the box marked POJISTKY:', 'V trafostanici TS 04 za hospodou chybí tři pojistky. Najdi je a osaď do skříňky POJISTKY:'], list: [['fuse:store', ['in the fire station store (SKLAD)', 've skladu hasičárny']], ['fuse:booth', ['in the phone box on the square', 'v telefonní budce na návsi']], ['fuse:trafo', ['in the transformer station itself', 'přímo v trafostanici']]] },
-  { c: 1, f: 'power', z: 'trafo', t: ['Switch on the five lines in the transformer station. The order is on the paper on its wall.', 'Zapni v trafostanici pět linek. Správné pořadí je na papíru na zdi.'] },
+  { c: 1, f: 'power', z: 'trafo', t: ['Switch on the five lines in the transformer station. Work out the order from the rules on the paper on its wall. Only the fifth switch shows whether it was right.', 'Zapni v trafostanici pět linek. Pořadí odvoď z pravidel na papíru na zdi. Jestli bylo správné, se ukáže až po páté páce.'] },
   { c: 2, f: 'pubIn', z: 'pub', t: ['The power is on. Go to the pub U Lípy on the right side of the square and have the chairman sign your sheet.', 'Proud jde. Zajdi do hospody U Lípy na pravé straně návsi, předseda ti má podepsat výkaz.'] },
   { c: 2, f: 'doc:guests', z: 'pub', t: ['Nobody is in the pub. Find out who was supposed to be here: the guest list is on the bar.', 'V hospodě nikdo není. Zjisti, kdo tu měl být: seznam hostů leží na výčepu.'] },
   { c: 2, f: 'i:kCellar', z: 'pub', t: ['Find the chairman. The only locked door is the cellar and he has the key in his coat, in the pub cloakroom (ŠATNA).', 'Najdi předsedu. Zamčený je jen sklep a klíč od něj má předseda v kabátu. Kabát visí v šatně hospody.'] },
