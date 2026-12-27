@@ -1,6 +1,6 @@
 {
   "name": "kikimora",
-  "version": "1.7.30",
+  "version": "1.7.31",
   "description": "",
   "scripts": {
     "dev": "vite",

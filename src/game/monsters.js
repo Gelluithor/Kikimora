@@ -1,11 +1,11 @@
 import * as THREE from 'three/webgpu';
-import { abs, dot, float, normalize, normalView, positionView, sin, smoothstep, time, vec3, vec4 } from 'three/tsl';
+import { abs, dot, float, normalize, normalView, positionView, sin, smoothstep, time, uniform, vec3, vec4 } from 'three/tsl';
 import { Builder, setLod } from '../world/kit.js';
 import { dynMat } from '../core/gfx.js';
 import { kikiParts, woundBody, woundArm, over, sleeve, HELMET, avatarParts } from './bodies.js';
 import { clamp, angDiff, dist2, damp, lerp } from '../core/util.js';
 
-let gm = null; const ghostMat = () => { if (gm) return gm; const m = gm = new THREE.MeshBasicNodeMaterial(), rim = float(1).sub(abs(dot(normalize(normalView), normalize(positionView.negate())))); m.colorNode = vec4(vec3(1, .62, .22).mul(sin(time.mul(3.2)).mul(.18).add(.82)), smoothstep(.38, .92, rim).mul(.95).add(.06)); m.transparent = true; m.depthTest = m.depthWrite = false; m.fog = false; return m; };
+let gm = null; const ghostMat = () => { if (gm) return gm; const m = gm = new THREE.MeshBasicNodeMaterial(), rim = float(1).sub(abs(dot(normalize(normalView), normalize(positionView.negate())))); m.colorNode = vec4(vec3(1, .62, .22).mul(sin(time.mul(3.2)).mul(.18).add(.82)), smoothstep(.38, .92, rim).mul(.95).add(.06).mul(uniform(1).onObjectUpdate(({ object }) => object.parent?.userData.k ?? 1))); m.transparent = true; m.depthTest = m.depthWrite = false; m.fog = false; return m; };
 // ---------- rig: named pivots, each with its own little mesh
 export class Rig {
   constructor(parts, glow = {}) {
