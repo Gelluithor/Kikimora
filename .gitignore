@@ -4,3 +4,4 @@ build/
 .mana/
 shots/
 .DS_Store
+dist-patch/

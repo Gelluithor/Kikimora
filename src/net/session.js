@@ -1,9 +1,9 @@
 // One interface for solo, host and guest. Star topology: the host owns the world, guests send intent.
 import * as MR from './mana-rooms.js';
-import { getRoomsUrl, getInviteUrl, getInitialRoomCode, GAME_ID } from './room.js';
-const api = () => globalThis.ManaRooms || MR.default || MR;
+import { getRoomsUrl, getInviteUrl, getInitialRoomCode, launchCode, CODE, GAME_ID } from './room.js';
+const api = () => globalThis.ManaRooms || MR.default || MR; // on patch.gg vite.config.js puts patch-rooms.js and patch-room.js in place of the two
 const enc = new TextEncoder(), dec = new TextDecoder();
-export { getInviteUrl, getInitialRoomCode };
+export { getInviteUrl, getInitialRoomCode, launchCode, CODE };
 export const PROTO = 5;
 export class Session {
   constructor() { this.role = 'solo'; this.id = 1; this.room = null; this.onmsg = null; this.onbin = null; this.onjoin = null; this.onleave = null; this.onclose = null; }

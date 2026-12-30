@@ -39,6 +39,9 @@ export function getInviteUrl(code) {
 	return url.href;
 }
 
+export const CODE = { len: 4, ch: "a-z", tip: ["Four letters from your partner:", "Čtyři písmena od parťáka:"], err: ["The code has four letters.", "Kód má čtyři písmena."] };
+export const launchCode = async () => getInitialRoomCode();
+
 function getClient() {
 	const api = typeof globalThis !== "undefined" ? globalThis.ManaRooms : undefined;
 	if (!api) throw new Error("ManaRooms is not loaded. Include mana-rooms.js before using room.js.");

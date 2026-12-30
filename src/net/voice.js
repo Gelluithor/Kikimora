@@ -1,7 +1,7 @@
 // Talking to the others, as loud as they are near. 16 kHz, 40 ms at a time, IMA ADPCM (four bits a sample), over the unreliable channel of the room.
 // Guests send to the host, the host passes the packet on to those who can hear it. Nothing is stored anywhere.
 import { clamp } from '../core/util.js';
-export const VOICE = 3, RATE = 16000, FRAME = 640, HEAD = 7, RANGE = 22;
+export const VOICE = 3, RATE = 16000, FRAME = 640, HEAD = 7, RANGE = 22, LAG = import.meta.env?.MODE === 'patch' ? .15 : .09; /* s of sound kept in hand: the way over patch.gg is less even */
 const STEP = [7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143, 157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658, 724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024, 3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899, 15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767], MOVE = [-1, -1, -1, -1, 2, 4, 6, 8];
 const next = (s, c) => { const q = STEP[s.i]; let d = q >> 3; if (c & 4) d += q; if (c & 2) d += q >> 1; if (c & 1) d += q >> 2; s.p = Math.max(-32768, Math.min(32767, c & 8 ? s.p - d : s.p + d)); s.i = Math.max(0, Math.min(88, s.i + MOVE[c & 7])); return s.p; };
 export function pack(x, s, who, seq) { // s = { p, i }, carried from frame to frame; every packet can be read on its own
@@ -34,7 +34,7 @@ export class Voice {
   hear(b) {
     const c = this.audio.ctx; if (!c || c.state !== 'running' || !this.vol) return; const x = unpack(b); if (!x) return; let p = this.peers.get(b[1]);
     if (!p) { if (this.peers.size > 7) return; const f = c.createBiquadFilter(), g = c.createGain(), n = c.createPanner(); f.type = 'lowpass'; f.frequency.value = 7000; g.gain.value = 0; n.panningModel = 'HRTF'; n.distanceModel = 'inverse'; n.refDistance = 2.6; n.rolloffFactor = .9; f.connect(g).connect(n).connect(this.audio.talk); n.connect(this.audio.send); p = { f, g, n, seq: -1, next: 0, last: 0, hot: 0 }; this.peers.set(b[1], p); this.place(b[1], this.where && this.where(b[1]), 1); }
-    const t = c.currentTime, step = p.seq < 0 ? 1 : b[2] - p.seq & 255; if (!step || (step > 128 && t < p.next + 1)) return; /* twice or too late */ p.seq = b[2]; p.hot = performance.now() + 260; if (step > 1 && step < 5) p.next += (step - 1) * FRAME / RATE; const cut = p.next < t + .005 || p.next > t + .45; if (cut) p.next = t + .09;
+    const t = c.currentTime, step = p.seq < 0 ? 1 : b[2] - p.seq & 255; if (!step || (step > 128 && t < p.next + 1)) return; /* twice or too late */ p.seq = b[2]; p.hot = performance.now() + 260; if (step > 1 && step < 5) p.next += (step - 1) * FRAME / RATE; const cut = p.next < t + .005 || p.next > t + .45; if (cut) p.next = t + LAG;
     const k = Math.round(c.sampleRate / RATE * FRAME), o = c.createBuffer(1, k, c.sampleRate), d = o.getChannelData(0), q = FRAME / k, l = cut || step > 1 ? 0 : p.last; for (let i = 0; i < k; i++) { const s = i * q, j = s | 0, a = j ? x[j - 1] : l; d[i] = a + (x[j] - a) * (s - j); } p.last = x[FRAME - 1]; if (l === 0) for (let i = 0; i < 200; i++) d[i] *= i / 200; const s = c.createBufferSource(); s.buffer = o; s.connect(p.f); s.start(p.next); p.next += FRAME / RATE;
   }
   // w: null = cannot be heard, { near: 1 } = in the lobby, { x, y, z, d, wall }

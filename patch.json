@@ -1,0 +1,11 @@
+{
+  "project": "gelluithor/kikimora",
+  "version": "1.7.33",
+  "channel": "public",
+  "files": "dist-patch",
+  "recipe": {
+    "permissions": [
+      "microphone"
+    ]
+  }
+}
