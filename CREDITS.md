@@ -1,6 +1,6 @@
 # Credits
 
-**Licence**: Kikimora is free software under the [GNU General Public License, version 3](https://www.gnu.org/licenses/gpl-3.0.html) (GPL-3.0-only). What others made keeps the licence named beside it below; `src/net/mana-rooms.js` is the client of the Mana Rooms kit and belongs to its authors.
+**Licence**: Kikimora is free software under the [GNU General Public License, version 3](https://www.gnu.org/licenses/gpl-3.0.html) (GPL-3.0-only). What others made keeps the licence named beside it below. The client of Mana Rooms (`src/net/mana-rooms.js`) belongs to its authors and is not part of this repository: `mana rooms init` makes it. Without it the game plays alone.
 
 **Voices**: the characters were designed, and English was spoken, with [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) by OpenBMB (Apache 2.0). It allows commercial use. Made on our own computer, chosen from several takes, cut and levelled; the game adds the radio, the telephone and the loudspeakers. Computer made: these voices were invented from a written description, no person was imitated. The Czech lines are living people's own recordings made for this game.
 

@@ -31,7 +31,7 @@ function open(opts, isHost) {
   room.close = bye; addEventListener('pagehide', bye); timer = setInterval(pump, GAP);
   (async () => {
     try {
-      const P = globalThis.patch; if (!P || !P.rooms) throw { code: 'no_server' };
+      await null; /* the caller first says who listens */ const P = globalThis.patch; if (!P || !P.rooms) throw { code: 'no_server' };
       const q = isHost ? await P.rooms.create({ max: opts.max || 4 }) : await P.rooms.join(opts.code); if (room.state === 'closed') return q.leave(); r = q; room.code = r.code;
       r.on('message', got); r.on('close', e => finish(e && e.code === 'left' ? 'closed' : 'socket')); r.on('error', e => console.info('room', e && e.code)); r.on('status', () => { if (r.status === 'connected') back(peers.values()); });
       r.on('stream', (b, from) => { const p = peers.get(from); if (!p || !p.ready || room.state !== 'open') return; b = b instanceof Uint8Array ? b : new Uint8Array(b); if (b[0] && b[0] !== room.id) return; emit('onmessage', p.n, b.slice(1), false); });

@@ -5,3 +5,5 @@ build/
 shots/
 .DS_Store
 dist-patch/
+# the client of Mana Rooms is not ours to publish: `mana rooms init` makes it
+src/net/mana-rooms.js
